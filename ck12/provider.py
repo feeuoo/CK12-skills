@@ -53,7 +53,7 @@ class Provider:
 
     def _request(self, messages):
         data = {"model": self._model, "stream": False, "messages": messages,
-                "max_tokens": 180, "temperature": 0.2}
+                "max_tokens": 520, "temperature": 0.2}
         try:
             payload = json.dumps(data, ensure_ascii=False).encode("utf-8")
         except UnicodeError:

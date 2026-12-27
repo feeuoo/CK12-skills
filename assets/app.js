@@ -18,7 +18,7 @@ const preference={
   "兴趣":["运动","音乐","自然","生活账单"],"支持":["暂停","鼓励","缩小步骤"],
   "反馈":["正合适","太快","需要反例","题面不清"],"习惯":["自主","愿意请家长陪伴"]
 };
-const storageKey="ck12.student.v1", empty=()=>({events:[],errors:[],prefs:{},feedback:[],plan:[]});
+const storageKey="ck12.student.v1", empty=()=>({events:[],errors:[],prefs:{},feedback:[],plan:[],drill:[]});
 let state=empty(),current,used=false,finished=false,index=0,failed=false;
 const sharedOrigin=location.hostname.endsWith(".github.io");
 if(sharedOrigin){
@@ -213,9 +213,10 @@ $("saveMistake").onclick=()=>{
   $("response").textContent="已加入错题本。先订正，核对后再看解析。";remember();
 };
 function renderLog(){
+  window.CKDrill?.log();
   $("mistakes").replaceChildren();$("history").replaceChildren();
   const activeErrors=state.errors.filter(e=>graph.has(e.node));
-  if(!activeErrors.length)item("mistakes","暂时没有错题。答错后可主动收录。");
+  if(!activeErrors.length&&!state.drill?.length)item("mistakes","暂时没有错题。答错后可主动收录。");
   for(let e of [...activeErrors].reverse()){
     let q=CK.bank.find(q=>q.id===e.id);
     let p=item("mistakes",e.title+"　"+e.status+"　"+e.cause+"　复测 "+e.review+"\n"+e.prompt+"\n"+(e.solution||e.hint)+"\n");
@@ -278,39 +279,6 @@ $("tick").onclick=()=>{
   state.events.push({date:day(),node:node().id,tick:val("done"),block:val("block")});remember();
   $("encourage").textContent=["完成了一步。明天试着少用一条提示。","已经开始。下次把目标再缩小。","今天先休息，准备好再开始。"][$("done").selectedIndex];
 };
-const resources=[...CK.sources,...CK.books];let shown=25;
-options("kind",["全部",...new Set(resources.map(r=>r.kind))].map(k=>[k,k]));
-function search(){
-  let words=val("search").trim().toLowerCase().split(/\s+/);
-  let hits=resources.filter(r=>(val("kind")==="全部"||r.kind===val("kind"))&&words.every(w=>Object.values(r).join(" ").toLowerCase().includes(w)));
-  $("total").textContent=hits.length+" 条资料，当前显示 "+Math.min(hits.length,shown)+" 条";$("resources").replaceChildren();
-  for(let r of hits.slice(0,shown)){
-    let p=item("resources","\n"+[r.kind,r.stage,r.subject,r.year,r.region].join("　")+"\n"+r.note+"　"+r.rights);
-    let a=document.createElement("a");a.textContent=r.title+" ↗";
-    if(/^https?:\/\//i.test(r.url))a.href=r.url;
-    a.rel="noopener noreferrer";a.target="_blank";p.prepend(a);
-    if(r.basis?.startsWith("https://")){
-      let original=document.createElement("a");original.textContent="核对发布页";original.href=r.basis;
-      original.rel="noopener noreferrer";original.target="_blank";p.append("\n",original);
-    }
-    if(r.question_pages&&r.url.endsWith(".pdf")){
-      for(let [code,range] of Object.entries(r.question_pages)){
-        if(!Array.isArray(range)||!Number.isInteger(range[0]))continue;
-        let jump=document.createElement("a");
-        const mixed=r.mixed_pages||[];
-        const start=Array.from({length:range[1]-range[0]+1},(_,i)=>range[0]+i).find(i=>!mixed.includes(i));
-        if(start===undefined)continue;
-        jump.href=r.url+"#page="+start;jump.target="_blank";jump.rel="noopener noreferrer";
-        jump.textContent=(CK.subjects.find(s=>s.code===code)?.name||code)+" 第 "+range.join("–")+" 页";
-        if(mixed.some(i=>i>=range[0]&&i<=range[1]))jump.textContent+="（含混排，跳至第 "+start+" 页）";
-        p.append("　",jump);
-      }
-    }
-  }
-  $("more").hidden=shown>=hits.length;
-}
-$("search").oninput=$("kind").onchange=()=>{shown=25;search();};
-$("more").onclick=()=>{shown+=25;search();};
 for(const code of ["ch","math","eng","phy","chem","bio","pol","his","geo"]){
   const pool=CK.bank.filter(q=>graph.get(q.node)?.stage==="普高"&&graph.get(q.node).subject===code);
   if(!pool.length)continue;
@@ -326,9 +294,9 @@ for(const code of ["ch","math","eng","phy","chem","bio","pol","his","geo"]){
   }
   card.append(label,title,bar);$("examGrid").append(card);
 }
-$("examSources").onclick=()=>{$("kind").value="真题";$("search").value="普高";shown=25;location.hash="library";};
+$("examSources").onclick=()=>openExamLibrary();
 function page(){
-  let id=location.hash.slice(1);if(!["learn","log","plan","library","exam"].includes(id))id="learn";
+  let id=location.hash.slice(1);if(!["learn","log","plan","library","exam","drill"].includes(id))id="learn";
   for(let el of document.querySelectorAll("main>section"))el.hidden=el.id!==id;
   for(let el of document.querySelectorAll("nav a"))el.classList.toggle("active",el.hash==="#"+id);
   if(id==="library")search();if(id==="log")renderLog();if(id==="plan")showPlan();

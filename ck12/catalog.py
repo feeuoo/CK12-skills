@@ -4,7 +4,7 @@ from . import dataset, ROOT
 
 def records():
     rows = {}
-    for name in ("sources", "books", "textbooks", "exams", "standards"):
+    for name in ("sources", "books", "textbooks", "exams", "standards", "editions", "courses"):
         if not (ROOT / "data" / (name + ".json")).exists():
             continue
         own = set()

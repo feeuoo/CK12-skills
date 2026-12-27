@@ -37,3 +37,4 @@ Thumbs.db
 *.sqlite3
 *.exe
 *.dll
+*.pack

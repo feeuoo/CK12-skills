@@ -49,7 +49,10 @@
 <li>核对目的地并勾选同意后，点击「发送并追问一步」。继续回答时会附本题最近三轮对话，逐次确认。系统同时附学段、目标和提示偏好，不发送图片、整本资料、错题本或成绩记录。想发给另一家服务商时重新核对草稿。</li>
 <li>问完点击「清除设置与对话」。关闭面板仍会在本页保留，刷新后需重新设置。清除页面无法撤销已经发给供应商的请求。请核查其数据留存、地区、年龄和学校规定。</li>
 </ol>
-<h2 id="s3">服务商参考</h2>
+<h2 id="s3">怎样选择回应方式</h2>
+<p>“根据我的话调整”会区分询问概念、检查步骤和更正读题。还可以选“先讲清为什么”或“只提示一步”。选择“生成互动自测网页”，兼容模型按情境、预测、解释和挑战给出四行内容，页面用固定模板制成可下载的互动卡。预测留在浏览器里，导出不包含预测框的输入。请先核对 AI 生成的文字有无误解、隐私或提前泄题。回复不合要求时换一种问法。</p>
+<p><a href="../skills/ck12/assets/lab.html">图文实验室</a>不需要 API，包含四个可以操作的例子。本机离线小模型只从课程追问中选择，无法直接创作自测网页。制作特定章节的全新 PPT、公式表或演示网页，需要在具备文件工具的 AI 中加载 CK12，并按<a href="media.html">多媒体示例</a>制作。学习桌可直接下载一次函数样例。</p>
+<h2 id="s4">服务商参考</h2>
 <ul>
 <li><a href="https://api-docs.deepseek.com/">DeepSeek</a> 使用 https://api.deepseek.com ，选择账号已开通的模型。</li>
 <li><a href="https://platform.kimi.com/docs/api/chat">Kimi</a> 中国站使用 https://api.moonshot.cn/v1 ，其他区域请核对实际地址。</li>
@@ -57,7 +60,7 @@
 <li><a href="https://platform.openai.com/docs/api-reference/chat">OpenAI</a> 使用 https://api.openai.com/v1 。遵循<a href="https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety">密钥安全指南</a>，长期凭证请走下方本机服务。</li>
 <li>其他兼容网关须支持 Bearer 认证、非流式文本和 messages 消息格式。只使用可信地址，勿将密钥交给公共转发站。服务商可能限制跨域或特定模型的参数，预设地址不代表已经实测你的账号。</li>
 </ul>
-<h2 id="s4">将长期密钥留在本机</h2>
+<h2 id="s5">将长期密钥留在本机</h2>
 <p>在完整解压的项目目录打开终端。将示例中的模型名改为账号实际可用的名称，根地址也可以替换为其他服务商。不要把密钥粘贴到命令行参数、项目文件或聊天里。</p>
 <pre><code class="language-console">python -m ck12.desk --api-base https://api.deepseek.com --api-model deepseek-flash
 </code></pre>
@@ -66,7 +69,7 @@
 <pre><code class="language-console">python -m ck12.desk --model ck12-qwen --model-port 18923
 </code></pre>
 <p>离线模式下，拍题页点「从这一步开始」会把确认后的题面和尝试交给本机模型选择提示方向。个人 API 面板的外部请求需要单独确认。AI 问答只协助思考，不代替教材、教师或评分标准。自动检查可以拦截部分直接答案和信息索取，不能保证问句正确。</p>
-<h2 id="s5">连接失败</h2>
+<h2 id="s6">连接失败</h2>
 <ul>
 <li>401 或 403 通常需要核实凭证、模型权限、地域或余额。429 先检查频率和额度。</li>
 <li>若浏览器无法连接，核对地址、网络和跨域许可。可用本机转发，避免关闭浏览器安全设置。</li>
@@ -74,7 +77,7 @@
 <li>如不慎公开密钥，应在供应商控制台撤销并更换，检查用量。清空浏览器记录不能使密钥失效。</li>
 </ul>
 <p>设置方式参考 <a href="https://github.com/linshenkx/prompt-optimizer">Prompt Optimizer</a> 的模型选择、测试与桌面连接思路。CK12 独立实现，未内置任何账户或公共密钥。</p>
-</article><aside class="sections"><strong>本页目录</strong><a href="#s1">先选连接方式</a><a href="#s2">第一次连接</a><a href="#s3">服务商参考</a><a href="#s4">将长期密钥留在本机</a><a href="#s5">连接失败</a></aside></div></main>
+</article><aside class="sections"><strong>本页目录</strong><a href="#s1">先选连接方式</a><a href="#s2">第一次连接</a><a href="#s3">怎样选择回应方式</a><a href="#s4">服务商参考</a><a href="#s5">将长期密钥留在本机</a><a href="#s6">连接失败</a></aside></div></main>
 <footer class="wrap line"><a href="../guide.html">指南目录</a>
 <a href="#top">回到顶部 ↑</a><a href="../index.html">返回学习桌</a></footer>
 </body></html>

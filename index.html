@@ -3,13 +3,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
 <title>CK12 学习桌</title><link href="assets/style.css" rel="stylesheet">
-<script defer src="assets/content.js"></script><script defer src="assets/app.js"></script><link rel="stylesheet" href="assets/ai.css"><script defer src="assets/ai.js"></script></head>
+<script defer src="assets/content.js"></script><script defer src="assets/library.js"></script><script defer src="assets/app.js"></script><script defer src="assets/math/katex.min.js"></script><script defer src="assets/drill.js"></script><link rel="stylesheet" href="assets/ai.css"><script defer src="assets/ai.js"></script></head>
 <body><header><div class="wrap bar"><a class="logo" href="#learn">CK<span>12</span> <small>学习桌</small></a>
-<nav><a href="#learn">自主练习</a><a target="_blank" rel="noopener" href="coach.html">拍题辅导</a><a href="#exam">高中备考</a><a href="#log">错题与复盘</a><a href="#plan">计划与打卡</a><a href="#library">资料库</a><a target="_blank" rel="noopener" href="guide.html">使用指南</a></nav></div></header>
+<nav><a href="#learn">自主练习</a><a target="_blank" rel="noopener" href="coach.html">拍题辅导</a><a href="#drill">真题练习</a><a href="#exam">高中备考</a><a href="#log">错题与复盘</a><a href="#plan">计划与打卡</a><a href="#library">资料库</a><a target="_blank" rel="noopener" href="guide.html">使用指南</a></nav></div></header>
 <main class="wrap">
 <section id="learn">
 <div class="lead"><div><span class="flag">自主练习　/　一次一步</span><h1>今天，想弄懂哪一步？</h1></div><div id="memory" class="status">仅本次会话</div></div>
 <div class="choices"><label>学段<select id="stage"><option>小学</option><option selected>初中</option><option value="普高">高中</option></select></label><label>学科<select id="subject"></select></label><label>学习目标<select id="topic"></select></label><label>AI 任务<select id="mode"></select></label></div>
+<div class="line"><a href="skills/ck12/assets/lab.html" target="_blank" rel="noopener">图文实验室 · 分数 / 一次函数 / 阅读 / 英语 ↗</a><div><a href="skills/ck12/assets/linear.pptx" download>讲解 PPT</a>　<a href="skills/ck12/assets/linear.xlsx" download>互动 Excel</a></div></div>
 <p id="route" class="note"></p>
 <div class="grid"><article class="sheet">
 <div class="line"><span id="tag" class="flag"></span><a target="_blank" rel="noopener" href="coach.html">拍照或输入自己的题 ↗</a><button id="swap" class="light">换一道</button></div>
@@ -31,6 +32,31 @@
 </div></aside></div>
 <div id="dialog" class="sheet" hidden><label>将以下内容发给 AI，接着说你的思路<textarea id="prompt" rows="9" readonly></textarea></label><button id="copyText">复制</button> <span id="copied"></span></div>
 </section>
+<section id="drill" hidden>
+<div class="lead"><div><span class="flag">分题练习　/　先做再核对</span><h1>从哪一题开始？</h1></div><a href="read/drill.html" target="_blank" rel="noopener">题源、难度与考频说明 ↗</a></div>
+<div class="choices" id="filters">
+<label>题目来源<select id="dKind"><option value="review">中考 · 题意重编</option><option value="exam">高考 · 真题整理</option><option value="practice">分科 · 专项练习</option></select></label>
+<label>学段<select id="dStage"></select></label><label>学科<select id="dCode"></select></label><label>年份 / 年级<select id="dYear"></select></label>
+<label>试卷或题包<select id="dPack"></select></label><label>知识点<select id="dTopic"></select></label>
+<label>估计难度<select id="dTier"></select></label><label>样本考频<select id="dRate"></select></label></div>
+<div class="line"><label class="grow">题目<select id="dItem"></select></label><button id="dNext" class="light">下一题</button></div>
+<div class="grid"><article class="sheet"><div class="flag" id="dLabel"></div>
+<div id="dLoad" hidden><p>外部题包有第三方整理的题面和参考解。请先确认有权使用。点击读取将访问 GitHub 原始文件，不会向 AI 发送内容。</p>
+<button id="dFetch">读取该题包</button> <a id="dRaw" target="_blank" rel="noreferrer">查看来源文件</a>
+<label>或在本机打开同一版本文件<input id="dFile" type="file" accept=".tex,.json,.pack"></label></div>
+<p id="dStatus" role="status"></p><div id="dWork" hidden>
+<div id="dStem" class="mathText"></div><div id="dOptions"></div>
+<label>我的答案或思路<textarea rows="2" id="dAnswer" placeholder="客观题只填答案，推导可写在纸上。"></textarea></label>
+<div class="line"><button id="dCheck">提交核对</button><button class="light" id="dHint">先给个提示</button></div>
+<div class="reply" role="status" id="dResult"></div><div id="dFeedback" hidden>
+<h3>参考答案</h3><div id="dKey" class="mathText"></div><details id="dSolution"><summary>展开解析，核对第一处分歧</summary><div id="dAnalysis" class="mathText"></div></details>
+<label>我卡在<select id="dCause"><option>待核对</option><option>读题</option><option>概念</option><option>方法</option><option>运算</option><option>表达</option></select></label>
+<p id="dAdvice"></p><div class="line"><button id="dSave">加入错题本</button><button id="dRetry" class="light">遮住答案重做</button></div></div>
+</div></article>
+<aside><div class="side"><span class="flag">对照与迁移</span><h2 id="dFreq"></h2><p id="dMeta"></p><a id="dSource" target="_blank" rel="noreferrer">查看原卷</a><p id="dPair"></p><button id="dSwitch">同知识点再练</button></div>
+<div class="side"><h3>换一种讲法</h3><label id="dAdultLine" hidden><input id="dAdult" type="checkbox"> 已有家长或教师在场指导</label><button id="dAI">请 AI 帮我看这一步</button><p class="note">只放入知识点和自己的尝试，发送前可以补充题意。AI 不会自动收到题包或答案。</p>
+<a href="skills/ck12/assets/lab.html" target="_blank" rel="noopener">打开图文实验室 ↗</a></div></aside></div>
+</section>
 <section id="exam" hidden>
 <div class="lead"><div><span class="flag">高中备考　/　九科分层练习</span><h1>今天要突破哪一道关？</h1></div><a href="read/gaokao.html" target="_blank" rel="noopener">从小学到高中，怎样准备 ↗</a></div>
 <p>先选一门你在学的科目。基础题检查概念，独立题检查依据，迁移题换一个陌生情境。以下均为原创练习，每门展示一个知识点。</p>
@@ -42,7 +68,7 @@
 <label><input id="persist" type="checkbox"> 仅个人设备，已获必要的本人和监护人同意，允许此浏览器本地保存（明文）</label>
 <button id="feedback">更新本次偏好</button> <button class="light" id="export">导出学习记录</button> <button id="erase" class="light">清空本机记录</button>
 <p id="saved" aria-live="polite"></p></div>
-<h2>错题本</h2><div id="mistakes"></div><h2>最近的练习与打卡</h2><div id="history"></div></section>
+<h2>错题本</h2><div id="drillLog"></div><div id="mistakes"></div><h2>最近的练习与打卡</h2><div id="history"></div></section>
 <section id="plan" hidden><h1>把一周拆成今天的一步</h1><div class="grid"><article class="sheet">
 <label>本月目标（从自主练习页选取）<select id="goal"><option>独立解释一个知识点</option><option>换情境独立做对两次</option><option>向同伴讲清一个方法</option></select></label>
 <label>一周可用分钟数，周一至周日，先扣除上课、活动和休息<input id="slots" value="20,15,0,20,15,30,20"></label>

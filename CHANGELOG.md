@@ -1,5 +1,12 @@
 # 版本记录
 
+## v0.3.0　按知识点刷题，带着自己的思路问 AI
+
+- [AI 辅导](skills/ck12/references/dialogue.md)根据学生的原话区分概念不清、步骤出错和需要换一种表达的情形。新增[图文辅导示例](skills/ck12/references/media.md)，可动手试分数、一次函数、英语衔接和阅读证据。一次函数另附[公式探究表](skills/ck12/assets/linear.xlsx)与[可编辑课件](skills/ck12/assets/linear.pptx)。
+- [真题练习](https://feeuoo.github.io/CK12-skills/index.html#drill)支持先独立作答、按需提示、核对解析、选择错因、加入错题本和同知识点再练。向 AI 提问前可以核对题意和个人尝试。
+- 随包提供 40 道根据公开中考数学卷重编的练习及原创解析。高考数学 584 项、其他八科 1,159 项与分科练习 12,706 项只随包提供索引，题面按需从第三方或同版本本地文件读取。[题源说明](docs/drill.md)列出估计难度和样本考频的适用范围。
+- [资料库](https://feeuoo.github.io/CK12-skills/index.html#library)增加[教材分册与用书目录](docs/editions.md) 2,357 条、[近十年中高考索引](docs/papers.md) 17,668 条和[国家平台、B 站与高校慕课](docs/courses.md) 100 条。数字按各表分别统计，跨平台、跨地区可能重复。
+
 ## v0.2.0　三学段自主学习、拍题和个人 API
 
 - 面向小学、初中和普通高中，覆盖 40 个学段与学科组合、153 个诊断目标、97 条先修关系。新增高中九科 27 道原创分层练习。

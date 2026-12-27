@@ -16,6 +16,9 @@ import threading
 
 from . import ROOT, dataset, kb
 from .provider import Provider
+from .packs import verified
+
+PACKS = {p["sha"]: p for p in dataset("packs")}
 
 NODES = {n["id"]: n for n in dataset("graph")}
 MATERIALS = kb.sources()
@@ -54,7 +57,7 @@ def guided_question(model, port, node, messages):
             not all(isinstance(m,dict) and isinstance(m.get("content"),str) for m in messages)):
         raise ValueError("请检查问题")
     last=messages[-1]["content"]
-    strategy=choose(model,port,node,messages[1]["content"],last)
+    last=last.split("我试过　")[-1].split("本轮　")[0]
     subject=next(s for s in dataset("subjects") if s["code"]==node["subject"])
     previous={m["content"] for m in messages if m.get("role")=="assistant"}
     cues={"条件":subject["question"].split("？")[0]+"？",
@@ -66,6 +69,34 @@ def guided_question(model, port, node, messages):
                     表示="把等号想成平衡的天平，两端的变化要有什么关系？",
                     检查="对照前后两行，等号左右各做了什么运算？",
                     反例="如果只改变一边，你能举出一个等式不再成立的例子吗？")
+    if node["id"] in ("math.frac","math.equiv","math.addfrac"):
+        cues.update(条件="分之前，两张纸条一样长吗？",表示="画两条同样长的纸条，一条四等分，一条八等分，哪条的每份更长？",
+                    检查="分母告诉我们分成几份，还是取了几份？",反例="如果两块饼大小不同，还能只看分母比较每一份吗？")
+    if node["id"]=="math.line":
+        cues.update(条件="把横坐标取成零，纵坐标还和斜率有关吗？",表示="画一张表，横坐标每次增加一，纵坐标改变多少？",
+                    检查="看直线与纵轴的交点，它和你写的截距相同吗？",反例="如果斜率变成零，还属于一次函数吗？")
+    if node["id"]=="eng.cohesion":
+        cues.update(条件="读完前句，你原本预期会发生什么？",表示="把两句分别概括成一个动作，后一句符合预期吗？",
+                    检查="你选的词表示转折还是结果？",反例="只把后半句改成符合预期的结果，连接词还一样吗？")
+    if re.search("更正|改成|说错|我说的是",last):
+        return "收到，按你更正的条件重新看。上一行需要先改动哪一项？"
+    if re.search("读错|看错|不是这个意思",last):
+        return "先撤回刚刚那一步。请指出要替换的条件或字词，好吗？"
+    if re.search("我好笨|太难|好累|不想学|好烦",last):
+        return "这一步卡住很正常。想先歇一会儿，还是只找一个能确定的条件？"
+    if re.search("不要画|不想画|看不懂图",last):
+        return "这次不用画图。用自己的话说，题目最后想让你找什么？"
+    if any(re.search("不想画|不要画|看不懂图",m["content"]) for m in messages if m.get("role")=="user"):
+        cues["表示"]="换成一句口头说明，哪一个量在变，哪一个保持不变？" if node["subject"]=="math" else subject["question"].split("？")[0]+"？"
+    strategy=choose(model,port,node,messages[1]["content"],last)
+    if re.search("还是不懂|听不懂|看不懂|不明白|还是不会|举个例子|画一下|没懂",last):
+        if cues["表示"] not in previous:
+            return cues["表示"]
+        if node["id"]=="math.line":
+            return "试一个小例子。每本书两元，另付一次运费，多买一本会多付多少钱？"
+        if node["id"]=="math.frac":
+            return "同一张饼，分给两人或四人，怎样分每个人能多吃一点？"
+        strategy="反例"
     preferred=messages[0]["content"]
     for word,pick in (("画图或列表","表示"),("反例让我比较","反例"),("检查上一步","检查")):
         if word in preferred and cues[pick] not in previous:
@@ -160,6 +191,15 @@ class Desk(BaseHTTPRequestHandler):
                                "library":(self.server.root/"index.sqlite3").exists()})
         if route=="/favicon.ico":
             return self.reply(b"",204,"image/x-icon")
+        pack=re.fullmatch(r"/packs/([a-f0-9]{64})\.pack",route)
+        if pack and pack[1] in PACKS:
+            if self.headers.get("Sec-Fetch-Site")!="same-origin":
+                return self.reply({},403)
+            try:
+                content=verified(self.server.root/"packs"/(pack[1]+".pack"),PACKS[pack[1]])
+                return self.reply(content,kind="text/plain; charset=utf-8")
+            except (ValueError,OSError):
+                return self.reply({},404)
         found=re.fullmatch(r"/material/([0-9a-f]{64})\.pdf",route)
         if found:
             if self.headers.get("Sec-Fetch-Site") not in ("same-origin","none"):
@@ -179,7 +219,8 @@ class Desk(BaseHTTPRequestHandler):
         if not path.is_relative_to(ROOT) or not path.is_file():
             return self.reply({},404)
         rel=path.relative_to(ROOT).as_posix()
-        static = rel in ("index.html","coach.html","guide.html","examples/fractions.pdf")
+        static = rel in ("index.html","coach.html","guide.html","examples/fractions.pdf",
+                         "skills/ck12/assets/lab.html","skills/ck12/assets/linear.xlsx","skills/ck12/assets/linear.pptx")
         public_folder = rel.startswith(("assets/","read/","examples/"))
         if not static and not (public_folder and path.suffix in {".html",".js",".css",".png",".gz"}):
             return self.reply({},404)
@@ -211,7 +252,10 @@ class Desk(BaseHTTPRequestHandler):
                 if STOP.search(re.sub(r"\s","",str(messages))):
                     return self.reply({"stop":True})
                 if self.server.guided:
-                    question=guided_question(self.server.model,self.server.model_port,NODES[body["node"]],messages)
+                    node=NODES[body["node"]]
+                    if body.get("topic"):
+                        node={**node,"title":str(body["topic"])[:55],"id":"drill"}
+                    question=guided_question(self.server.model,self.server.model_port,node,messages)
                     return self.reply({"reply":question,"guided":True})
                 return self.reply({"reply":provider.ask(messages)})
             if self.path=="/find":

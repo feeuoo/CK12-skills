@@ -14,7 +14,8 @@ BLOB = "https://github.com/feeuoo/CK12-skills/blob/main/"
 DATA_LINKS = {
     "graph": "graph.html", "bank": "../index.html#learn",
     "modes": "../guide.html#tasks", "subjects": "../guide.html#subjects",
-    **{name: "../index.html#library" for name in ("books", "textbooks", "sources", "standards", "exams")},
+    "packs": "../index.html#drill", "review": "../index.html#drill",
+    **{name: "../index.html#library" for name in ("books", "textbooks", "sources", "standards", "exams","editions","courses","papers")},
 }
 
 
@@ -129,8 +130,8 @@ def article(source, origin):
 
 
 def guide(titles):
-    first = ["gaokao", "api", "dialogues", "peers", "vision", "learning", "privacy", "curriculum", "graph"]
-    library = ["resources", "textbooks", "exams", "coverage", "kb"]
+    first = ["dialogue", "media", "drill", "gaokao", "api", "dialogues", "peers", "vision", "learning", "privacy", "curriculum", "graph"]
+    library = ["courses", "editions", "papers","resources", "textbooks", "exams", "coverage", "kb"]
     groups = [("先看怎么学", first), ("教材与真题", library)]
     content = ["""<div class="lead"><div><span class="flag">使用指南　/　学生自学</span>
 <h1>从一道题开始</h1></div></div>

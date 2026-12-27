@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>动手看规律 · CK12</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 5vw 52px;max-width:1000px;font:17px/1.75 system-ui,sans-serif;color:#152f34;background:#f5f2e9}
+nav,header,footer,.two{display:flex;gap:18px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}strong{font:700 30px Georgia}a,summary{color:#126351;text-underline-offset:5px;cursor:pointer}
+[aria-current]{color:#973917;font-weight:700}section{margin:28px auto;padding:clamp(15px,4vw,40px);background:#fffefb;border:1px solid #e1dccb;border-radius:16px}
+h1{line-height:1.35;font-size:clamp(24px,4vw,34px);margin:12px 0}small{font-size:14px;letter-spacing:2px;color:#8c421f}
+.two>*{flex:1 1 275px;min-width:0}svg{width:100%;display:block}label{display:block;font-weight:bold;margin:12px 0}input{width:100%;accent-color:#006952;display:block;min-height:30px}
+button{border:1px solid #196854;color:#145448;background:#f0f7ee;padding:10px 16px;border-radius:12px;font:inherit;cursor:pointer}button:hover,button[aria-pressed=true]{background:#175849;color:white}details,p.response{padding:14px;background:#f4efe1;border-left:4px solid #c36132;margin:14px 0}table{width:100%;border-collapse:collapse;text-align:center}td,th{padding:5px;border-bottom:1px solid #cdcaba}
+.strip{display:flex;height:72px;gap:3px;margin:10px 0 20px}.strip i{background:#edeadd;flex:1;border:1px solid #878774}.strip .paint{background:#157061}.strip .rust{background:#b44a1b}
+#sentences button{display:block;width:100%;margin:12px 0;text-align:left}
+</style>
+<header><strong>CK12 <small>动手看规律</small></strong><nav><a href="#fraction">分数</a><a href="#line">一次函数</a><a href="#evidence">阅读证据</a><a href="#english">英语衔接</a></nav></header>
+<section id="fraction"><small>小学数学　/　保持整体一样大</small>
+<h1>分得越多，每一份越大吗？</h1><p>两条同样长的纸条。上面分成 4 份，下面分成 8 份。先猜哪一条的第一份更长。</p>
+<b>第一条 · 1/4</b><div id="top" class="strip"></div>
+<b id="part"></b><div id="bottom" class="strip"></div>
+<label>把第二条平均分成 <output id="count"></output> 份<input id="cuts" type="range" min="2" max="12" value="8"></label>
+<p id="compare" class="response" aria-live="polite"></p>
+<details><summary>试着讲给别人听</summary>整体一样长时，平均分的份数越多，每份越短。把下面分成 12 份，几份合起来和上面涂色的一份一样长？<details><summary>核对</summary>3 份。3/12 和 1/4 一样长。</details></details></section>
+<section id="line" hidden><small>初中数学　/　一次函数</small><h1>哪一个数决定直线有多陡？</h1>
+<p>虚线始终是 y = 2x + 1。先猜一猜，只改 b，实线会转动吗？</p>
+<div class="two"><div><svg id="plot" viewBox="0 0 340 340" role="img" aria-labelledby="rule">
+<defs><pattern id="grid" width="20" height="20" x="10" y="10" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#dfded2" stroke-width="1.3"/></pattern><clipPath id="frame"><rect x="10" y="10" width="320" height="320"/></clipPath></defs>
+<rect x="10" y="10" width="320" height="320" fill="url(#grid)"/><path d="M10 170H330m-5 -4l5 4 -5 4M170 330V10m-4 5l4 -5 4 5" stroke="currentColor" fill="none"/>
+<g font-size="13" fill="currentColor"><text x="316" y="189">x</text><text x="180" y="20">y</text><text x="155" y="186">0</text><text x="188" y="186">1</text><text x="155" y="154">1</text></g>
+<g clip-path="url(#frame)"><line id="dynamic" x1="10" x2="330" stroke="#086554" stroke-width="4"/><line x1="10" x2="330" y1="470" y2="-170" stroke="#c46e40" stroke-dasharray="7,5" stroke-width="2.5"/><circle id="intercept" cx="170" r="5" fill="#963210"/></g></svg></div>
+<div><h2 id="rule" aria-live="polite"></h2><label>斜率 k　<output id="sk"></output><input id="k" type="range" min="-3" max="3" value="2"></label><label>截距 b　<output id="sb"></output><input id="b" type="range" min="-4" max="4" value="1"></label>
+<table aria-label="数值对照"><tr><th>x</th><td>−1</td><td>0</td><td>1</td></tr><tr><th>y</th><td id="left"></td><td id="mid"></td><td id="right"></td></tr></table>
+<p id="observe" class="response"></p></div></div>
+<details><summary>挑战 · 让实线经过 (0, −2)，又与虚线平行</summary>先看与 y 轴的交点。再比较 x 每增加 1，y 的变化量。<button id="judge">检验我的图</button><p id="advice" role="status"></p></details>
+<nav><a href="linear.pptx" download>下载可编辑讲解 PPT</a><a href="linear.xlsx" download>下载 Excel 探究表</a></nav></section>
+<section id="evidence" hidden><small>阅读　/　分清观察和推断</small><h1>哪句话最能说明风变大了？</h1><p>点选一句证据，再判断它能说明什么。</p>
+<div id="sentences"><button>① 天边的云灰蒙蒙的。</button><button>② 起初只有叶尖颤动，后来连粗树枝也摇摆起来。</button><button>③ 小安把书包抱在胸前。</button></div>
+<p id="support" class="response" aria-live="polite">先找一处能比较前后变化的细节。</p>
+<details><summary>换个结论再试</summary>能凭这三句断定已经下雨了吗？<details><summary>核对</summary>不能。还需要雨滴落下等更直接的证据。</details></details></section>
+<section id="english" hidden><small>英语　/　逻辑衔接</small><h1>后一句和预期一致吗？</h1><p>Leo trained hard. <b id="gap">_____</b>, <span id="clause"></span></p>
+<nav><button id="however">However</button><button id="therefore">Therefore</button><button id="flip">只换后半句</button></nav><p class="response" id="why" role="status"></p></section>
+<footer><button id="reset">从头试一次</button><span>离线可用 · 不保存作答</span></footer>
+<script>
+const el=id=>document.getElementById(id);
+function strip(id,count,paint){
+ el(id).replaceChildren(...Array.from({length:count},(_,i)=>{let x=document.createElement("i");if(!i)x.className=paint;return x}));
+}
+function fraction(){
+ const n=+el("cuts").value;strip("top",4,"paint");strip("bottom",n,"rust");
+ el("part").textContent="第二条 · 1/"+n;el("count").textContent=n;
+ el("compare").textContent="第二条的每份"+(n===4?"和第一条的一样长":n>4?"比第一条的短":"比第一条的长")+"。试着让两处涂色一样长。";
+}
+function line(){
+ const k=+el("k").value,b=+el("b").value;
+ for(const [id,v] of Object.entries({sk:k,sb:b,left:b-k,mid:b,right:k+b}))el(id).textContent=v;
+ el("rule").textContent="y = "+(k===0?b:(k===1?"":k===-1?"−":k)+"x"+(b>0?" + "+b:b<0?" − "+(-b):""));
+ el("dynamic").setAttribute("y1",170-20*(b-8*k));el("dynamic").setAttribute("y2",170-20*(b+8*k));
+ el("intercept").setAttribute("cy",170-20*b);
+ el("observe").textContent="红点是 (0, "+b+")。"+(k===0?"现在是常数函数，不属于一次函数。":"x 每增加 1，y 就"+(k>0?"增加 ":"减少 ")+Math.abs(k)+"。");
+ el("advice").textContent="";
+}
+el("judge").onclick=()=>el("advice").textContent=+el("b").value!==-2?"红点还没到指定位置。":+el("k").value!==2?"交点对了。再比较两条线的斜率。":"做到了。你能解释为什么这两条直线永远不相交吗？";
+el("cuts").oninput=fraction;el("b").oninput=el("k").oninput=line;
+const sentences=Array.from(el("sentences").children);
+sentences.forEach((button,i)=>button.onclick=()=>{
+ sentences.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+ el("support").textContent=["云的颜色告诉你天色，哪里能读出风力的变化？","起初和后来形成对比。由叶尖到粗枝，支持风力增强的推断。","也许是为了护住书包。能找到更直接的自然现象吗？"][i];
+});
+let turn;
+function english(change){
+ turn=change;el("clause").textContent=turn?"he improved his time.":"he missed the final.";
+ el("gap").textContent="_____";el("why").textContent="先想想努力训练通常会带来什么结果。";
+}
+el("flip").onclick=()=>english(!turn);
+for(const [i,id] of ["however","therefore"].entries())el(id).onclick=()=>{
+ el("gap").textContent=el(id).textContent;el("why").textContent=!!i===turn?(turn?"前句给出原因，后句说结果。":"结果出乎预期，前后形成转折。")+" 换后半句再试。":"读读后半句。它顺着上句的意思，还是出乎意料？";
+};
+function start(){
+ const tab=["line","evidence","english"].includes(location.hash.slice(1))?location.hash.slice(1):"fraction";
+ document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==tab);
+ document.querySelectorAll("header a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+tab));
+ document.querySelectorAll("details").forEach(d=>d.open=false);
+ sentences.forEach(b=>b.removeAttribute("aria-pressed"));el("support").textContent="先找一处能比较前后变化的细节。";
+ for(const x of ["k","b","cuts"])el(x).value=el(x).defaultValue;
+ fraction();line();english(false);window.scrollTo(0,0);
+}
+el("reset").onclick=window.onhashchange=start;start();
+</script></html>

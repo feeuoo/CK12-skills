@@ -1,6 +1,8 @@
 # 上线前，怎样知道 CK12 真能帮学生学习
 
-**v0.2.0 自动验证入口**　先安装 requirements.txt 和 requirements-reader.txt，执行 python -m ck12.build 和 python -m ck12.reader。重建文档会检查本地相对链接。执行 python -m unittest discover -s tests。使用 Playwright 与 Edge 时把项目根目录加入 PYTHONPATH，依次运行 tests/browser_qa.py、tests/browser_coach.py、tests/browser_api.py。最后一项使用虚构 HTTPS 网关，无法证明任一付费账号可用。拍题测试可加 --root 指向自备库、--model 指向本机模型别名。
+**v0.3.0 追加验证**　执行 tests/browser_drill.py --root 后接个人资料库路径，检查 104 个题包、重编题、错题复测、互动卡和图文示例。无参数仅测图文实验室、内置题、复测及错误题包拦截，完整缓存测试需要 --root。在线可用 --url 后接学习桌网址，测试指定的两份公开题包。正式考试与隐私拦截需使用虚构数据。
+
+**基础自动验证入口**　先安装 requirements.txt 和 requirements-reader.txt，执行 python -m ck12.build 和 python -m ck12.reader。重建文档会检查本地相对链接。执行 python -m unittest discover -s tests。使用 Playwright 与 Edge 时把项目根目录加入 PYTHONPATH，依次运行 tests/browser_qa.py、tests/browser_coach.py、tests/browser_api.py。最后一项使用虚构 HTTPS 网关，无法证明任一付费账号可用。拍题测试可加 --root 指向自备库、--model 指向本机模型别名。
 
 本页是**待执行的验收脚本**。下列预期结果供人工比对，不代表某台设备、模型或在线平台已经通过。请成年人用虚构数据测试。每一项都标成“通过、未通过、未测、不适用”之一。缺少依赖或账号属于“未测”，不能凭其他环境的结果判通过。
 

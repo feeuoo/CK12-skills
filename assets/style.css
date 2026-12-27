@@ -24,3 +24,12 @@ article.sheet{border-top:5px solid var(--green)}#question{font-size:clamp(21px,2
 #examGrid .sheet{margin:0;padding:20px 22px}
 #examGrid .line{gap:6px}
 #examGrid button{flex:1;padding:9px 6px}
+#drill :is(label,select,article,aside,#dOptions,button){min-width:0;max-width:100%}
+#drill .grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+#dStem,#dAnalysis,#dKey{margin:12px 0 18px;font-size:18px}
+.mathText{overflow-wrap:anywhere;white-space:pre-wrap;overflow-x:auto;text-align:left}
+.mathText math{font-size:1.13em}
+#dOptions button{display:block;margin-bottom:8px;width:100%}
+#dLoad a{display:inline-block}#dFile{font-size:14px}
+#dLabel,#dStatus,#dPair,.item{overflow-wrap:anywhere}
+@media(max-width:800px){#drill .grid{grid-template-columns:minmax(0,1fr)}}

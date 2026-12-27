@@ -1,10 +1,10 @@
 # CK12-skills　先让我试一步
 
-**[打开在线学习桌](https://feeuoo.github.io/CK12-skills/?lang=zh)**　·　**[拍题辅导](https://feeuoo.github.io/CK12-skills/coach.html)**　·　[个人 API 设置](https://feeuoo.github.io/CK12-skills/read/api.html)　·　[查书与真题](https://feeuoo.github.io/CK12-skills/#library)　·　[在线指南](https://feeuoo.github.io/CK12-skills/guide.html)
+**[打开在线学习桌](https://feeuoo.github.io/CK12-skills/?lang=zh)**　·　**[直接刷题](https://feeuoo.github.io/CK12-skills/index.html#drill)**　·　**[拍题辅导](https://feeuoo.github.io/CK12-skills/coach.html)**　·　[个人 API 设置](https://feeuoo.github.io/CK12-skills/read/api.html)　·　[查教材、真题与课程](https://feeuoo.github.io/CK12-skills/index.html#library)　·　[在线指南](https://feeuoo.github.io/CK12-skills/guide.html)
 
 **小学打基础，初中查漏补缺，高中面向高考练独立推理和迁移。** [进入高中九科专项](https://feeuoo.github.io/CK12-skills/#exam)，按自己的实际选科练习。
 
-![状态](https://img.shields.io/badge/状态-试用版_0.2.0-14604C)
+![状态](https://img.shields.io/badge/状态-试用版_0.3.0-14604C)
 ![课程](https://img.shields.io/badge/课程-中国国家课程导航-175456)
 ![部署](https://img.shields.io/badge/部署-离线练习与在线对话-B35527)
 [![许可](https://img.shields.io/badge/许可-查看权利说明-6D644C)](LICENSE)
@@ -19,7 +19,7 @@
 
 **学生**决定从哪里开始、需要多少提示、什么时候独立再试。**家长**可以陪孩子选材料、看懂错因、约定下一步。**教师**可以导出课时任务单、分层练习和单独的教师卷。
 
-**目录**　[学习流程](#学习流程) · [技能清单](#技能清单) · [快速开始](#快速开始) · [资料与学友](#资料与学友) · [反馈与更新](#反馈与更新) · [常见问题](#常见问题) · [验收与风险](#验收与风险)
+**目录**　[学习流程](#学习流程) · [刷题与辅导](#刷题与辅导) · [技能清单](#技能清单) · [快速开始](#快速开始) · [资料与学友](#资料与学友) · [反馈与更新](#反馈与更新) · [常见问题](#常见问题) · [验收与风险](#验收与风险)
 
 ## 学习流程
 
@@ -38,6 +38,24 @@ flowchart LR
 ```
 
 项目重点参考 [Anthropic 的教师技能及评测框架](https://github.com/anthropics/k12-teacher-skills)。在这里，备课变成学生选目标，课前推演变成学生先试，分层由近期表现决定，理解检查一次只追问一个判断。详见[四项改写与工具映射](docs/design.md)。
+
+## 刷题与辅导
+
+1. 打开[真题练习](https://feeuoo.github.io/CK12-skills/index.html#drill)，按学科、年份、知识点或估计难度选题。先写自己的答案或第一步。卡住时点「先给个提示」。
+2. 想换一种讲法时，点「请 AI 帮我看这一步」。先核对待发送内容，用自己的话补充题意。可以直接问“为什么分母变大，一份反而更小？”也可以要求“只指出我第一次出错的位置”。AI 不会自动收到整份题包或答案。
+3. 提交后展开解析，比较第一处不同，选出错因并加入[错题本](https://feeuoo.github.io/CK12-skills/index.html#log)。遮住答案重做，再用「同知识点再练」试另一题。
+
+|练习来源|收录情况|怎样打开|
+|---|---|---|
+|中考数学题意重编|福建 2022–2026、江西 2025 公开卷改编 40 题，附原创提示和解析|随学习包提供，可离线作答，按卷页与题号查原题|
+|高考真题整理|数学 2017–2026 年 584 项，其他八科 2017–2024 年 1,159 项|核对来源和权限后点「读取该题包」，或打开同版本本地文件|
+|分科专项练习|12,706 项练习，单独列出|同样按需读取第三方题包，或匹配本地文件|
+
+高考与分科统计只计算可检索的题目索引。第三方整理可能有缺图、转写和答案错误，先核对原卷。**样本考频**表示可用样本中出现该知识点的年份数，难度为估计值，两者都不能预测下一场考试。详见[题源、难度与考频说明](docs/drill.md)。
+
+**讲解听不懂时，换一种方法试。** 例如先猜怎样让直线向下平移 2 个单位，再打开[一次函数实验](https://feeuoo.github.io/CK12-skills/skills/ck12/assets/lab.html#line)调一个参数。还可以试[分数](https://feeuoo.github.io/CK12-skills/skills/ck12/assets/lab.html#fraction)、[英语衔接](https://feeuoo.github.io/CK12-skills/skills/ck12/assets/lab.html#english)或[阅读证据](https://feeuoo.github.io/CK12-skills/skills/ck12/assets/lab.html#evidence)。
+
+[下载公式探究表](https://feeuoo.github.io/CK12-skills/skills/ck12/assets/linear.xlsx)　·　[下载可编辑课件](https://feeuoo.github.io/CK12-skills/skills/ck12/assets/linear.pptx)　·　[AI 怎样判断学生卡在哪里](skills/ck12/references/dialogue.md)　·　[怎样选择图文、表格和课件](skills/ck12/references/media.md)
 
 ## 技能清单
 
@@ -117,7 +135,13 @@ python -m ck12 paper eng.past --count 3
 
 可立即试读 [两页原创分数讲义](examples/fractions.pdf)，或直接在线打开[数学课时任务单](https://feeuoo.github.io/CK12-skills/examples/CK12%20课时任务单%20·%20一元一次方程.html)。
 
-学习桌可离线搜索 **648 条资料记录**，含 270 条书目、97 个教材入口、197 条真题相关记录和 28 条评析。按来源编号合并，入口和合订本不等于单册、单卷或单题。首批个人建库验证使用 58 份 PDF、4,984 页，其中 18 份为中考试卷。只公开题录、授权线索、文件指纹和定位信息。
+在[学习桌资料库](https://feeuoo.github.io/CK12-skills/index.html#library)先查目录，打开原站时需要联网。
+
+- [教材分册](docs/editions.md)覆盖 40 个学段与学科组合，含 2,354 条分册记录和 3 条学校用书目录。其中 170 条可按附件名找电子教材，1,270 条可定位到地区目录 PDF 的具体页。各地可能收录同一册，目录页码只用于查书名。
+- [2017–2026 中高考真题与答案索引](docs/papers.md)列出 17,668 条链接，其中 377 条核过答案入口，65 条核过解析入口。部分目录页可能尚未发布试题，同一份卷子也可能在不同平台出现。
+- [课程清单](docs/courses.md)提供 54 节国家平台课程、28 个 B 站视频和 18 门高校慕课。国家平台和慕课列出原站评分，B 站列出收藏与点赞。看课前先列一个问题，看完合上视频再独立试一次。
+
+v0.2.0 的基础目录含 648 条资料记录。各批次存在重叠，不能相加推算实际册数、套卷数或题数。首批个人建库验证使用 58 份 PDF、4,984 页，其中 18 份为中考试卷。个人库仅公开题录、授权线索、文件指纹和定位信息。
 
 [各学段各科收录范围](https://feeuoo.github.io/CK12-skills/read/coverage.html)　·　[按学科查原卷页码](https://feeuoo.github.io/CK12-skills/read/exams.html)　·　[选教材](https://feeuoo.github.io/CK12-skills/read/textbooks.html)　·　[订正与分散复测](https://feeuoo.github.io/CK12-skills/read/learning.html)
 
