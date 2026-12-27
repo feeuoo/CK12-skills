@@ -1,0 +1,7 @@
+{
+  "node": "math.linear",
+  "mode": "diagnosis",
+  "action": "prompt",
+  "count": 3,
+  "docx": false
+}

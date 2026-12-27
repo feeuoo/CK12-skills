@@ -1,0 +1,4 @@
+# 文字版 PDF 与可选的原创样书演示
+pypdf>=6.21.4,<8
+reportlab>=4.4.9,<6
+# 扫描件识别另装 pypdfium2、Pillow 和本机 Tesseract，见 docs/kb.md。

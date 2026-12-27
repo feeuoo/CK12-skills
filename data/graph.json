@@ -1,0 +1,1887 @@
+[
+  {
+    "id": "ch.word",
+    "subject": "ch",
+    "stage": "小学",
+    "title": "结合语境识词",
+    "requires": [],
+    "probe": "“他把伞收起来，轻轻甩去水珠。”哪个词让你想做一个动作？",
+    "hint": "试着只看手上发生了什么。"
+  },
+  {
+    "id": "ch.order",
+    "subject": "ch",
+    "stage": "小学",
+    "title": "有序复述",
+    "requires": [
+      "ch.word"
+    ],
+    "probe": "“抬头看云，跑回屋里，拿了一把伞。”你能用自己的话按顺序说这三件事吗？",
+    "hint": "每次只说一个动作。"
+  },
+  {
+    "id": "ch.detail",
+    "subject": "ch",
+    "stage": "小学",
+    "title": "用细节推断",
+    "requires": [
+      "ch.word"
+    ],
+    "probe": "“他把唯一的伞推到妹妹手里。”你怎样看待这个人？依据是什么？",
+    "hint": "比较“一把”和“唯一的”。"
+  },
+  {
+    "id": "ch.draft",
+    "subject": "ch",
+    "stage": "小学",
+    "title": "记叙片段修改",
+    "requires": [
+      "ch.order",
+      "ch.detail"
+    ],
+    "probe": "“我很激动。”请换成两个有先后的动作，让人自己读出心情。",
+    "hint": "从手或脚的动作入手。"
+  },
+  {
+    "id": "ch.voice",
+    "subject": "ch",
+    "stage": "初中",
+    "title": "叙述视角",
+    "requires": [],
+    "probe": "“我望着紧闭的门，猜他正在哭。”哪些是亲眼所见，哪些是推测？",
+    "hint": "圈出表示判断把握的字。"
+  },
+  {
+    "id": "ch.evidence",
+    "subject": "ch",
+    "stage": "初中",
+    "title": "文本证据",
+    "requires": [
+      "ch.voice"
+    ],
+    "probe": "只凭“他一直没开门”，能断定他在生气吗？补哪类细节更可靠？",
+    "hint": "试想一种与生气无关的解释。"
+  },
+  {
+    "id": "ch.argument",
+    "subject": "ch",
+    "stage": "初中",
+    "title": "观点与论据",
+    "requires": [
+      "ch.evidence"
+    ],
+    "probe": "“操场增加了座椅，所以同学们更爱运动。”还缺哪一类证据？",
+    "hint": "想一想结论描述的是哪种行为。"
+  },
+  {
+    "id": "ch.classical",
+    "subject": "ch",
+    "stage": "初中",
+    "title": "文言语境推断",
+    "requires": [],
+    "probe": "“温故而知新”中，“故”和“新”怎样帮助你判断彼此的意思？",
+    "hint": "尝试按成对的位置去读。"
+  },
+  {
+    "id": "ch.source",
+    "subject": "ch",
+    "stage": "普高",
+    "title": "论据适用范围",
+    "requires": [],
+    "probe": "调查只访问文学社，却声称“全校都爱读小说”，该如何限定结论？",
+    "hint": "对照调查对象和结论主语。"
+  },
+  {
+    "id": "ch.refute",
+    "subject": "ch",
+    "stage": "普高",
+    "title": "反驳与让步",
+    "requires": [
+      "ch.source"
+    ],
+    "probe": "面对“电子阅读总是浅阅读”，一个反例能推翻什么，又不能证明什么？",
+    "hint": "找出决定命题范围的词。"
+  },
+  {
+    "id": "ch.reading",
+    "subject": "ch",
+    "stage": "普高",
+    "title": "整本书人物分析",
+    "requires": [],
+    "probe": "从已读作品选两个相隔较远的情节，说明人物态度变了吗？",
+    "hint": "写下两个处境和人物各自的选择。"
+  },
+  {
+    "id": "ch.notice",
+    "subject": "ch",
+    "stage": "中职",
+    "title": "通知要素",
+    "requires": [],
+    "probe": "“下周来参加培训。”接收者还需要哪些信息才能到场？",
+    "hint": "从何时、何地、谁参加逐项检查。"
+  },
+  {
+    "id": "ch.clarity",
+    "subject": "ch",
+    "stage": "中职",
+    "title": "通知修订",
+    "requires": [
+      "ch.notice"
+    ],
+    "probe": "“周五在原地交材料。”若接收者刚入职，请列出两项需要澄清的内容。",
+    "hint": "不要假设对方参加过上次会议。"
+  },
+  {
+    "id": "ch.handover",
+    "subject": "ch",
+    "stage": "中职",
+    "title": "交接说明",
+    "requires": [
+      "ch.clarity"
+    ],
+    "probe": "一批资料已核对数量但未检查页码，交接记录如何避免同事误会？",
+    "hint": "分别写已完成和待完成事项。"
+  },
+  {
+    "id": "math.count",
+    "subject": "math",
+    "stage": "小学",
+    "title": "数的分解",
+    "requires": [],
+    "probe": "8 颗棋子分两堆，一堆 3 颗，怎么知道另一堆有几颗？",
+    "hint": "先画出全部棋子，再圈一堆。"
+  },
+  {
+    "id": "math.place",
+    "subject": "math",
+    "stage": "小学",
+    "title": "十进位值",
+    "requires": [
+      "math.count"
+    ],
+    "probe": "42 中的 4 和 24 中的 4 表示的数量一样吗？",
+    "hint": "画一张十位、个位表。"
+  },
+  {
+    "id": "math.groups",
+    "subject": "math",
+    "stage": "小学",
+    "title": "等量分组",
+    "requires": [
+      "math.count"
+    ],
+    "probe": "12 枚棋子放进 3 个盒子，要怎样检查分得同样多？",
+    "hint": "把每盒棋子排成一行再比较。"
+  },
+  {
+    "id": "math.frac",
+    "subject": "math",
+    "stage": "小学",
+    "title": "分数的意义",
+    "requires": [
+      "math.groups"
+    ],
+    "probe": "同一张纸剪成大小不同的四块，拿一块就一定是它的四分之一吗？为什么？",
+    "hint": "把四块叠起来比较，分母描述了什么？"
+  },
+  {
+    "id": "math.equiv",
+    "subject": "math",
+    "stage": "小学",
+    "title": "等值分数",
+    "requires": [
+      "math.frac"
+    ],
+    "probe": "两张同样大的纸分别涂了二分之一和八分之四，如何比较？",
+    "hint": "给第一张纸补画分割线。"
+  },
+  {
+    "id": "math.addfrac",
+    "subject": "math",
+    "stage": "小学",
+    "title": "异分母分数加法",
+    "requires": [
+      "math.equiv"
+    ],
+    "probe": "要把三分之一和四分之一加起来，为什么要先改变它们的写法？",
+    "hint": "先找可以同时表示两种小块的单位。"
+  },
+  {
+    "id": "math.ratio",
+    "subject": "math",
+    "stage": "小学",
+    "title": "比与比例",
+    "requires": [
+      "math.frac"
+    ],
+    "probe": "红球和蓝球个数比为 2∶3，红球占全部的几分之几？说出分母的来源。",
+    "hint": "让每一份用一个小圈表示。"
+  },
+  {
+    "id": "math.area",
+    "subject": "math",
+    "stage": "小学",
+    "title": "长方形面积",
+    "requires": [
+      "math.groups"
+    ],
+    "probe": "一张长 5 厘米、宽 3 厘米的卡片，如何用方格说明面积？",
+    "hint": "每格边长 1 厘米，先看一行。"
+  },
+  {
+    "id": "math.data",
+    "subject": "math",
+    "stage": "小学",
+    "title": "读取条形统计图",
+    "requires": [
+      "math.place"
+    ],
+    "probe": "同一条形图中纵轴每格表示 5 人，两根柱子相差 3 格说明什么？",
+    "hint": "给相差的每格写上它代表的人数。"
+  },
+  {
+    "id": "math.signed",
+    "subject": "math",
+    "stage": "初中",
+    "title": "有理数运算",
+    "requires": [],
+    "probe": "温度从零下 2 摄氏度再下降 3 摄氏度，数轴上怎样移动？",
+    "hint": "先标出起点和正方向。"
+  },
+  {
+    "id": "math.balance",
+    "subject": "math",
+    "stage": "初中",
+    "title": "等式性质",
+    "requires": [],
+    "probe": "两边数量相等，只给左边添两份还能保持相等吗？你怎样验证？",
+    "hint": "选一组相同的小数目试一试。"
+  },
+  {
+    "id": "math.terms",
+    "subject": "math",
+    "stage": "初中",
+    "title": "合并同类项",
+    "requires": [
+      "math.signed"
+    ],
+    "probe": "怎样用一幅图解释 5x−2x 和 5x−2 的不同？",
+    "hint": "用一只不透明袋子表示 x。"
+  },
+  {
+    "id": "math.linear",
+    "subject": "math",
+    "stage": "初中",
+    "title": "一元一次方程",
+    "requires": [
+      "math.balance",
+      "math.signed"
+    ],
+    "probe": "解 3x−4＝11 时，第一步怎样做才能保持相等？算完如何验证？",
+    "hint": "写下对左右两边做的同一个操作。"
+  },
+  {
+    "id": "math.bracket",
+    "subject": "math",
+    "stage": "初中",
+    "title": "去括号与符号",
+    "requires": [
+      "math.signed"
+    ],
+    "probe": "比较 −2(x−3) 和 −2x−6，选一个 x 能检验它们是否恒等吗？",
+    "hint": "观察括号前的因数对每一项做了什么。"
+  },
+  {
+    "id": "math.model",
+    "subject": "math",
+    "stage": "初中",
+    "title": "方程建模",
+    "requires": [
+      "math.linear",
+      "math.bracket"
+    ],
+    "probe": "三个同价本子共优惠 4 元后付 20 元。怎样列式？改成每本优惠 4 元呢？",
+    "hint": "把“共”和“每本”分别圈出。"
+  },
+  {
+    "id": "math.line",
+    "subject": "math",
+    "stage": "初中",
+    "title": "一次函数关系",
+    "requires": [
+      "math.linear"
+    ],
+    "probe": "水箱原有 8 升水，每分钟加入 2 升。在注满前，图上哪处表示初始水量？",
+    "hint": "先给时间取零。"
+  },
+  {
+    "id": "math.triangle",
+    "subject": "math",
+    "stage": "初中",
+    "title": "全等条件",
+    "requires": [],
+    "probe": "两个三角形各有两边长为 3 和 4，就一定全等吗？",
+    "hint": "两条边固定，尝试改变它们之间的夹角。"
+  },
+  {
+    "id": "math.proof",
+    "subject": "math",
+    "stage": "初中",
+    "title": "几何论证",
+    "requires": [
+      "math.triangle"
+    ],
+    "probe": "等腰三角形顶点与底边中点相连，两侧三角形为何全等？",
+    "hint": "标出题给相等、定义相等及共用的边。"
+  },
+  {
+    "id": "math.mean",
+    "subject": "math",
+    "stage": "初中",
+    "title": "平均数的含义",
+    "requires": [],
+    "probe": "三天各读 5、5、20 页，平均每天读了多少页？它能代表每一天吗？",
+    "hint": "先想把书页重新平均分配。"
+  },
+  {
+    "id": "math.domain",
+    "subject": "math",
+    "stage": "普高",
+    "title": "函数定义域",
+    "requires": [],
+    "probe": "函数 f(x)＝√(x−2) 的自变量受什么限制？",
+    "hint": "先看实数范围内平方根的条件。"
+  },
+  {
+    "id": "math.mapping",
+    "subject": "math",
+    "stage": "普高",
+    "title": "函数对应关系",
+    "requires": [
+      "math.domain"
+    ],
+    "probe": "关系 y²＝x 对 x≥0 能直接确定一个以 x 为自变量的函数吗？",
+    "hint": "试着固定一个正的 x，列出所有 y。"
+  },
+  {
+    "id": "math.trend",
+    "subject": "math",
+    "stage": "普高",
+    "title": "单调区间",
+    "requires": [
+      "math.mapping"
+    ],
+    "probe": "f(x)＝(x−2)² 在区间 [0,4] 上单调吗？你如何说明？",
+    "hint": "选区间两端和中间的值，分段观察。"
+  },
+  {
+    "id": "math.exponential",
+    "subject": "math",
+    "stage": "普高",
+    "title": "指数模型",
+    "requires": [
+      "math.mapping"
+    ],
+    "probe": "每天末数量变成前一天末的 1.1 倍，增长量是否固定？",
+    "hint": "设初始量为 100，比较两次增量。"
+  },
+  {
+    "id": "math.vector",
+    "subject": "math",
+    "stage": "普高",
+    "title": "向量加法",
+    "requires": [],
+    "probe": "先向东走 3 米再向北走 4 米，位移和路程各如何画？",
+    "hint": "起终点间的有向线段表示什么？"
+  },
+  {
+    "id": "math.sample",
+    "subject": "math",
+    "stage": "普高",
+    "title": "古典概型",
+    "requires": [],
+    "probe": "两枚可区分的均匀硬币独立抛一次，怎样列出等可能的结果？",
+    "hint": "给每枚硬币分别留一个位置。"
+  },
+  {
+    "id": "math.event",
+    "subject": "math",
+    "stage": "普高",
+    "title": "事件概率",
+    "requires": [
+      "math.sample"
+    ],
+    "probe": "两枚均匀硬币独立抛一次，“恰有一个正面”和“两枚同面”是否等可能？",
+    "hint": "将基本结果逐个划入对应事件。"
+  },
+  {
+    "id": "math.units",
+    "subject": "math",
+    "stage": "中职",
+    "title": "数量和单位",
+    "requires": [],
+    "probe": "一张报价单同时出现元、元每件和件，哪些量能相乘得到金额？",
+    "hint": "把单位也写进算式。"
+  },
+  {
+    "id": "math.cost",
+    "subject": "math",
+    "stage": "中职",
+    "title": "线性成本模型",
+    "requires": [
+      "math.units"
+    ],
+    "probe": "固定费用 80 元，另计每件 6 元。订 n 件时如何表示总费用？",
+    "hint": "分开写随数量变化和不变化的费用。"
+  },
+  {
+    "id": "math.compare",
+    "subject": "math",
+    "stage": "中职",
+    "title": "成本方案比较",
+    "requires": [
+      "math.cost"
+    ],
+    "probe": "甲收固定 80 元另加每件 6 元，乙只收每件 10 元。什么情况下费用相等？",
+    "hint": "令两份报价使用同一个件数。"
+  },
+  {
+    "id": "math.spread",
+    "subject": "math",
+    "stage": "中职",
+    "title": "数据离散程度",
+    "requires": [],
+    "probe": "两组交付天数为 2、4、6 和 3、4、5，均值相同，怎样描述稳定程度的区别？",
+    "hint": "比较每组从最短到最长的跨度。"
+  },
+  {
+    "id": "eng.listen",
+    "subject": "eng",
+    "stage": "小学",
+    "title": "听懂日常指令",
+    "requires": [],
+    "probe": "请家长慢读 Point to the book. 你会做什么动作？",
+    "hint": "先找代表物品的词。"
+  },
+  {
+    "id": "eng.role",
+    "subject": "eng",
+    "stage": "小学",
+    "title": "自我介绍",
+    "requires": [],
+    "probe": "请用一句英语介绍你喜欢的一种运动，不需要说出姓名。",
+    "hint": "先想说话人，再决定动作和对象。"
+  },
+  {
+    "id": "eng.routine",
+    "subject": "eng",
+    "stage": "小学",
+    "title": "日常活动",
+    "requires": [
+      "eng.role"
+    ],
+    "probe": "把 I read after school. 换成介绍一位伙伴的习惯，动词要不要变？",
+    "hint": "先换主语，再看动词。"
+  },
+  {
+    "id": "eng.sequence",
+    "subject": "eng",
+    "stage": "小学",
+    "title": "事件顺序",
+    "requires": [
+      "eng.routine"
+    ],
+    "probe": "怎样用 First 和 Then 把两件日常活动连起来？",
+    "hint": "先按发生顺序摆放两张动作卡片。"
+  },
+  {
+    "id": "eng.timeline",
+    "subject": "eng",
+    "stage": "初中",
+    "title": "时间线索",
+    "requires": [],
+    "probe": "在 I usually walk to school, but yesterday I took a bus. 中，两部分分别说什么时候？",
+    "hint": "标出两个时间词。"
+  },
+  {
+    "id": "eng.past",
+    "subject": "eng",
+    "stage": "初中",
+    "title": "一般过去时",
+    "requires": [
+      "eng.timeline"
+    ],
+    "probe": "Yesterday we ___ (visit) the museum. 你会如何填写？哪个词帮助你判断？",
+    "hint": "先区分这件事已经发生还是日常习惯。"
+  },
+  {
+    "id": "eng.pastquestion",
+    "subject": "eng",
+    "stage": "初中",
+    "title": "过去时疑问句",
+    "requires": [
+      "eng.past"
+    ],
+    "probe": "Did she went home early? 你想改动哪一个词？为什么？",
+    "hint": "看看表示过去的语法信息出现了几次。"
+  },
+  {
+    "id": "eng.story",
+    "subject": "eng",
+    "stage": "初中",
+    "title": "叙事时态衔接",
+    "requires": [
+      "eng.past"
+    ],
+    "probe": "用两句英文写昨天放学后发生的两件事，怎样让人读出先后？",
+    "hint": "给每个动词连到同一条时间线上。"
+  },
+  {
+    "id": "eng.infer",
+    "subject": "eng",
+    "stage": "初中",
+    "title": "语篇推断",
+    "requires": [],
+    "probe": "Tom took an umbrella. 能据此断言当时正在下雨吗？",
+    "hint": "想一个同样需要带伞的别的场景。"
+  },
+  {
+    "id": "eng.claim",
+    "subject": "eng",
+    "stage": "普高",
+    "title": "语篇主张",
+    "requires": [],
+    "probe": "The library should open earlier because many readers arrive before nine. 哪部分是建议，哪部分是依据？",
+    "hint": "看看 should 作用于哪一个动作。"
+  },
+  {
+    "id": "eng.support",
+    "subject": "eng",
+    "stage": "普高",
+    "title": "证据力度",
+    "requires": [
+      "eng.claim"
+    ],
+    "probe": "一次周末观察能否支持把图书馆每个工作日都提前开放？请用英语提出一条保留意见。",
+    "hint": "比较观察时段与主张覆盖的时段。"
+  },
+  {
+    "id": "eng.cohesion",
+    "subject": "eng",
+    "stage": "普高",
+    "title": "篇章衔接",
+    "requires": [
+      "eng.claim"
+    ],
+    "probe": "一句给出赞成理由，下一句提出限制。你会选 however 还是 therefore？",
+    "hint": "判断两句是顺承还是转折。"
+  },
+  {
+    "id": "eng.time",
+    "subject": "eng",
+    "stage": "中职",
+    "title": "日程信息",
+    "requires": [],
+    "probe": "The tour starts at 9:30. Please arrive 15 minutes early. 访客最迟什么时候到？",
+    "hint": "区分到达时间和活动开始时间。"
+  },
+  {
+    "id": "eng.request",
+    "subject": "eng",
+    "stage": "中职",
+    "title": "礼貌确认",
+    "requires": [
+      "eng.time"
+    ],
+    "probe": "对方写了 Friday at 10，却没写地点。请你用英语确认地点。",
+    "hint": "先复述已知安排，再提出一个问题。"
+  },
+  {
+    "id": "eng.service",
+    "subject": "eng",
+    "stage": "中职",
+    "title": "服务沟通",
+    "requires": [
+      "eng.request"
+    ],
+    "probe": "预约时间提前半小时，请用两句英语说明变化并确认对方能否到场。",
+    "hint": "各句只承担一个交际任务。"
+  },
+  {
+    "id": "phy.reference",
+    "subject": "phy",
+    "stage": "初中",
+    "title": "参照物",
+    "requires": [],
+    "probe": "一名坐在行驶列车里的乘客说自己没动。相对什么而言？",
+    "hint": "分别选择座椅和站台作参照。"
+  },
+  {
+    "id": "phy.speed",
+    "subject": "phy",
+    "stage": "初中",
+    "title": "平均速度",
+    "requires": [
+      "phy.reference"
+    ],
+    "probe": "同一人前后两段用时不同，能直接平均两段的速度求全程平均速度吗？",
+    "hint": "先写全程路程与全程时间。"
+  },
+  {
+    "id": "phy.forces",
+    "subject": "phy",
+    "stage": "初中",
+    "title": "受力对象",
+    "requires": [],
+    "probe": "水平桌面上静止的书受到哪些力？书对桌面的压力应画在哪里？",
+    "hint": "逐项说出受力者是谁。"
+  },
+  {
+    "id": "phy.balance",
+    "subject": "phy",
+    "stage": "初中",
+    "title": "二力平衡",
+    "requires": [
+      "phy.forces"
+    ],
+    "probe": "桌面对书的支持力与书对桌面的压力，可以看作书受到的一对平衡力吗？",
+    "hint": "查看这两个力是否落在同一个物体上。"
+  },
+  {
+    "id": "phy.energy",
+    "subject": "phy",
+    "stage": "初中",
+    "title": "能量转化",
+    "requires": [],
+    "probe": "小球在空中下落，忽略空气阻力，哪两种机械能在变化？",
+    "hint": "对比开始和结束时的高度与速率。"
+  },
+  {
+    "id": "phy.position",
+    "subject": "phy",
+    "stage": "普高",
+    "title": "位移与路程",
+    "requires": [],
+    "probe": "沿直线向东走 6 米再向西走 2 米，选东为正，如何表示位移？",
+    "hint": "标出起点和终点的坐标。"
+  },
+  {
+    "id": "phy.velocity",
+    "subject": "phy",
+    "stage": "普高",
+    "title": "平均速度矢量",
+    "requires": [
+      "phy.position"
+    ],
+    "probe": "一个运动员绕跑道一圈后回到起点，全程平均速度与平均速率一样吗？",
+    "hint": "分别写两种平均量的分子。"
+  },
+  {
+    "id": "phy.acceleration",
+    "subject": "phy",
+    "stage": "普高",
+    "title": "加速度方向",
+    "requires": [
+      "phy.velocity"
+    ],
+    "probe": "从向东 6 米每秒变为向东 2 米每秒，如何确定平均加速度的方向？",
+    "hint": "先确定速度变化量的符号。"
+  },
+  {
+    "id": "phy.newton",
+    "subject": "phy",
+    "stage": "普高",
+    "title": "合力与加速度",
+    "requires": [
+      "phy.acceleration"
+    ],
+    "probe": "物体仍向东运动且合力向西，能立即判断它已在向西走吗？",
+    "hint": "分别标出速度和加速度方向。"
+  },
+  {
+    "id": "phy.load",
+    "subject": "phy",
+    "stage": "中职",
+    "title": "额定载荷读数",
+    "requires": [],
+    "probe": "资料中“额定载荷 500 千克”表示质量还是力？",
+    "hint": "对照千克和牛顿各自表示的物理量。"
+  },
+  {
+    "id": "phy.work",
+    "subject": "phy",
+    "stage": "中职",
+    "title": "功的条件",
+    "requires": [
+      "phy.load"
+    ],
+    "probe": "题图里物体被竖直匀速提升，计算向上拉力做的功还缺哪些量？",
+    "hint": "画出力的方向和位移方向。"
+  },
+  {
+    "id": "phy.power",
+    "subject": "phy",
+    "stage": "中职",
+    "title": "平均功率",
+    "requires": [
+      "phy.work"
+    ],
+    "probe": "两台模型在题设中完成相同的功，用时相差一倍。怎样比较平均功率？",
+    "hint": "把做功量折算到同一时长。"
+  },
+  {
+    "id": "chem.change",
+    "subject": "chem",
+    "stage": "初中",
+    "title": "物理与化学变化",
+    "requires": [],
+    "probe": "冰融化和铁生锈怎样区分？你采用的标准是什么？",
+    "hint": "试着追问变化前后物质种类。"
+  },
+  {
+    "id": "chem.atom",
+    "subject": "chem",
+    "stage": "初中",
+    "title": "原子计数",
+    "requires": [],
+    "probe": "2H₂O 中两个 2 的作用范围相同吗？",
+    "hint": "给每个水分子各画一个小框。"
+  },
+  {
+    "id": "chem.conserve",
+    "subject": "chem",
+    "stage": "初中",
+    "title": "原子守恒",
+    "requires": [
+      "chem.atom"
+    ],
+    "probe": "纸面等式 C＋O₂→CO₂ 两侧各类原子的数目相同吗？",
+    "hint": "分元素列两栏，只计数不改变下标。"
+  },
+  {
+    "id": "chem.mass",
+    "subject": "chem",
+    "stage": "初中",
+    "title": "质量守恒的系统边界",
+    "requires": [
+      "chem.conserve"
+    ],
+    "probe": "题设物质变化产生的气体离开了容器，能仅用容器剩余物质量检验守恒吗？",
+    "hint": "画一条线标出被称量的范围。"
+  },
+  {
+    "id": "chem.structure",
+    "subject": "chem",
+    "stage": "普高",
+    "title": "原子结构",
+    "requires": [],
+    "probe": "图示中一个中性原子有 11 个质子，如何推断核外电子数？",
+    "hint": "根据电中性列出正负电荷关系。"
+  },
+  {
+    "id": "chem.ion",
+    "subject": "chem",
+    "stage": "普高",
+    "title": "离子与电荷",
+    "requires": [
+      "chem.structure"
+    ],
+    "probe": "Na 和 Na⁺ 的质子数相同吗？电子数如何比较？",
+    "hint": "想一想形成离子时变化的是哪一部分。"
+  },
+  {
+    "id": "chem.redox",
+    "subject": "chem",
+    "stage": "普高",
+    "title": "氧化还原判断",
+    "requires": [
+      "chem.ion"
+    ],
+    "probe": "粒子从 Fe²⁺ 变为 Fe³⁺，如何用电子变化解释？",
+    "hint": "比较净电荷前后的差值。"
+  },
+  {
+    "id": "chem.mole",
+    "subject": "chem",
+    "stage": "普高",
+    "title": "物质的量",
+    "requires": [],
+    "probe": "已知质量与摩尔质量，如何借助单位判断物质的量的计算关系？",
+    "hint": "让克和克每摩尔参与一次单位运算。"
+  },
+  {
+    "id": "chem.label",
+    "subject": "chem",
+    "stage": "中职",
+    "title": "读取成分标签",
+    "requires": [],
+    "probe": "某饮品标签写每 100 克含糖 4 克。这里的 100 克指什么？",
+    "hint": "找出整体与其中一种成分。"
+  },
+  {
+    "id": "chem.percent",
+    "subject": "chem",
+    "stage": "中职",
+    "title": "质量分数",
+    "requires": [
+      "chem.label"
+    ],
+    "probe": "同种饮品一瓶 250 克，每 100 克含糖 4 克，质量分数和整瓶含糖量分别怎样描述？",
+    "hint": "区分百分比与以克表示的量。"
+  },
+  {
+    "id": "chem.compare",
+    "subject": "chem",
+    "stage": "中职",
+    "title": "同口径比较",
+    "requires": [
+      "chem.percent"
+    ],
+    "probe": "一张标签以每 100 克计量，另一张按每 100 毫升计量，能直接比较同质量下的成分含量吗？",
+    "hint": "看看从体积换成质量还需要哪种信息。"
+  },
+  {
+    "id": "bio.cell",
+    "subject": "bio",
+    "stage": "初中",
+    "title": "细胞结构",
+    "requires": [],
+    "probe": "教材典型植物叶肉细胞图与动物细胞图中，哪些结构可用于区分它们？",
+    "hint": "先比较图中细胞外缘。"
+  },
+  {
+    "id": "bio.function",
+    "subject": "bio",
+    "stage": "初中",
+    "title": "结构与功能",
+    "requires": [
+      "bio.cell"
+    ],
+    "probe": "叶肉细胞图上标出的叶绿体能帮助解释叶片的哪种功能？",
+    "hint": "联系叶片利用光的过程。"
+  },
+  {
+    "id": "bio.level",
+    "subject": "bio",
+    "stage": "初中",
+    "title": "生命层次",
+    "requires": [
+      "bio.cell"
+    ],
+    "probe": "叶肉细胞、叶和一棵树处于同一结构层次吗？为什么？",
+    "hint": "按构成关系排序。"
+  },
+  {
+    "id": "bio.chain",
+    "subject": "bio",
+    "stage": "初中",
+    "title": "食物链",
+    "requires": [],
+    "probe": "草被兔吃，兔被鹰捕食。若箭头表示能量传递，箭头指向谁？",
+    "hint": "先问能量从哪一方传给另一方。"
+  },
+  {
+    "id": "bio.membrane",
+    "subject": "bio",
+    "stage": "普高",
+    "title": "细胞膜的边界",
+    "requires": [],
+    "probe": "纸面模型中一条边界允许部分物质通过，怎样解释它的功能？",
+    "hint": "区分隔开内外和控制物质进出。"
+  },
+  {
+    "id": "bio.transport",
+    "subject": "bio",
+    "stage": "普高",
+    "title": "物质跨膜运输",
+    "requires": [
+      "bio.membrane"
+    ],
+    "probe": "图中物质从低浓度一侧移到高浓度一侧，是否符合简单扩散？",
+    "hint": "先标明浓度梯度方向。"
+  },
+  {
+    "id": "bio.inherit",
+    "subject": "bio",
+    "stage": "普高",
+    "title": "等位基因与表现型",
+    "requires": [],
+    "probe": "某虚构性状完全显性，观察到显性表现能否唯一确定基因型？",
+    "hint": "列出可能产生相同表现的符号组合。"
+  },
+  {
+    "id": "bio.prob",
+    "subject": "bio",
+    "stage": "普高",
+    "title": "遗传概率模型",
+    "requires": [
+      "bio.inherit"
+    ],
+    "probe": "在简单分离模型中，两个互相独立的事件各有一半机会发生，是否保证恰有一个发生？",
+    "hint": "把所有可能组合写成两列。"
+  },
+  {
+    "id": "pol.rule",
+    "subject": "pol",
+    "stage": "小学",
+    "title": "规则与理由",
+    "requires": [],
+    "probe": "图书角为什么要约定借还时间？",
+    "hint": "想想下一位借阅者的需要。"
+  },
+  {
+    "id": "pol.duty",
+    "subject": "pol",
+    "stage": "小学",
+    "title": "责任与补救",
+    "requires": [
+      "pol.rule"
+    ],
+    "probe": "借书后忘记按时归还，怎样做能减小对别人的影响？",
+    "hint": "分开想现在的补救和下次的提醒。"
+  },
+  {
+    "id": "pol.fair",
+    "subject": "pol",
+    "stage": "小学",
+    "title": "公平与协商",
+    "requires": [
+      "pol.duty"
+    ],
+    "probe": "两组同学同时想用同一套积木，怎样提出一个双方都能解释的安排？",
+    "hint": "先听双方各自需要什么。"
+  },
+  {
+    "id": "pol.fact",
+    "subject": "pol",
+    "stage": "初中",
+    "title": "事实与判断",
+    "requires": [],
+    "probe": "“有人迟到五分钟”和“他不重视集体”中，哪句还需要证据？",
+    "hint": "判断能否直接通过观察核实。"
+  },
+  {
+    "id": "pol.rights",
+    "subject": "pol",
+    "stage": "初中",
+    "title": "权利与义务",
+    "requires": [
+      "pol.fact"
+    ],
+    "probe": "同学想在班级展示中使用别人画的插图，应该先弄清哪些情况？",
+    "hint": "分别考虑创作者和使用者。"
+  },
+  {
+    "id": "pol.action",
+    "subject": "pol",
+    "stage": "初中",
+    "title": "规则下的行动",
+    "requires": [
+      "pol.rights"
+    ],
+    "probe": "如果同伴不愿公开作品，你如何调整展示又保留学习目标？",
+    "hint": "找一种不依赖他人作品的替代方式。"
+  },
+  {
+    "id": "pol.economy",
+    "subject": "pol",
+    "stage": "普高",
+    "title": "供求分析",
+    "requires": [],
+    "probe": "在其他条件不变且供给曲线正常向上倾斜时，需求增加可能怎样影响均衡价格？",
+    "hint": "先画两条需求曲线观察交点。"
+  },
+  {
+    "id": "pol.public",
+    "subject": "pol",
+    "stage": "普高",
+    "title": "公共决策材料",
+    "requires": [],
+    "probe": "为讨论是否新增公交站，乘客人数和个别人感受分别能回答什么问题？",
+    "hint": "区分普遍需求与个别体验。"
+  },
+  {
+    "id": "pol.argument",
+    "subject": "pol",
+    "stage": "普高",
+    "title": "材料论证",
+    "requires": [
+      "pol.public"
+    ],
+    "probe": "一份意见征集只覆盖早高峰乘客，怎样补充能让建议更有依据？",
+    "hint": "先列没有机会表达意见的群体。"
+  },
+  {
+    "id": "pol.ethics",
+    "subject": "pol",
+    "stage": "中职",
+    "title": "职业责任",
+    "requires": [],
+    "probe": "模拟交接中记录与实物数不符，哪些事实应先核实？",
+    "hint": "分开记录看到的和推测的。"
+  },
+  {
+    "id": "pol.integrity",
+    "subject": "pol",
+    "stage": "中职",
+    "title": "职业诚信",
+    "requires": [
+      "pol.ethics"
+    ],
+    "probe": "同伴提议先签署“已全部核实”，你怎样回应并提出替代办法？",
+    "hint": "说明签字意味着什么。"
+  },
+  {
+    "id": "pol.career",
+    "subject": "pol",
+    "stage": "中职",
+    "title": "职业能力反思",
+    "requires": [
+      "pol.integrity"
+    ],
+    "probe": "上述交接需要哪些能力？选一项写出可检查的练习目标。",
+    "hint": "把抽象品质换成能够观察的行为。"
+  },
+  {
+    "id": "geo.legend",
+    "subject": "geo",
+    "stage": "初中",
+    "title": "图例与方向",
+    "requires": [],
+    "probe": "地图上有一支指向纸面右方的指北针，纸面上方代表哪个方向？",
+    "hint": "先把指北针顺着真正的北方摆正。"
+  },
+  {
+    "id": "geo.scale",
+    "subject": "geo",
+    "stage": "初中",
+    "title": "比例尺",
+    "requires": [],
+    "probe": "比例尺为 1∶100000 的地图上，1 厘米表示多远？",
+    "hint": "先保持单位一致，再换算。"
+  },
+  {
+    "id": "geo.distance",
+    "subject": "geo",
+    "stage": "初中",
+    "title": "读图描述位置",
+    "requires": [
+      "geo.legend",
+      "geo.scale"
+    ],
+    "probe": "一张上北下南、比例尺 1∶100000 的图中，乙在甲正右 2 厘米。如何描述乙的位置？",
+    "hint": "把方向和实际直线距离分开回答。"
+  },
+  {
+    "id": "geo.climate",
+    "subject": "geo",
+    "stage": "初中",
+    "title": "气温降水图",
+    "requires": [],
+    "probe": "图上柱形最高的月份一定是气温最高的月份吗？",
+    "hint": "先对照图例看柱和线分别表示什么。"
+  },
+  {
+    "id": "geo.terrain",
+    "subject": "geo",
+    "stage": "普高",
+    "title": "地形判读",
+    "requires": [],
+    "probe": "同一等高线图中，两处等高线间距不同，怎样推断坡度差异？",
+    "hint": "先确认等高距和水平距离。"
+  },
+  {
+    "id": "geo.location",
+    "subject": "geo",
+    "stage": "普高",
+    "title": "区位因素",
+    "requires": [
+      "geo.terrain"
+    ],
+    "probe": "比较山地和平原两条拟议交通线，仅比较直线距离够吗？",
+    "hint": "看看坡度、绕行和服务对象。"
+  },
+  {
+    "id": "geo.region",
+    "subject": "geo",
+    "stage": "普高",
+    "title": "区域决策",
+    "requires": [
+      "geo.location"
+    ],
+    "probe": "若一条路线距离较短但穿越生态敏感区，还要补哪些资料再比较？",
+    "hint": "分开列交通效益和环境约束。"
+  },
+  {
+    "id": "his.time",
+    "subject": "his",
+    "stage": "初中",
+    "title": "时序定位",
+    "requires": [],
+    "probe": "公元前 221 年、公元前 202 年、公元 25 年如何排先后？",
+    "hint": "画一条从左向右推进的时间轴。"
+  },
+  {
+    "id": "his.record",
+    "subject": "his",
+    "stage": "初中",
+    "title": "史料类别",
+    "requires": [],
+    "probe": "博物馆展出的古代铜钱和今天撰写的展签，能提供的信息有什么不同？",
+    "hint": "问清两者分别何时形成。"
+  },
+  {
+    "id": "his.source",
+    "subject": "his",
+    "stage": "初中",
+    "title": "史料解释",
+    "requires": [
+      "his.time",
+      "his.record"
+    ],
+    "probe": "仅有一枚标注年代的铜钱，能否证明当时全国所有地区都在使用它？",
+    "hint": "想一想空间范围还需哪些证据。"
+  },
+  {
+    "id": "his.cause",
+    "subject": "his",
+    "stage": "初中",
+    "title": "历史因果",
+    "requires": [
+      "his.time"
+    ],
+    "probe": "两件事先后发生，可以直接断定前者引起后者吗？",
+    "hint": "在时间线上补一条能解释两件事联系的材料。"
+  },
+  {
+    "id": "his.context",
+    "subject": "his",
+    "stage": "普高",
+    "title": "史料语境",
+    "requires": [],
+    "probe": "一份近代商报上的广告和同年交易记录，分别适合说明什么？",
+    "hint": "比较写作目的和形成方式。"
+  },
+  {
+    "id": "his.verify",
+    "subject": "his",
+    "stage": "普高",
+    "title": "史料互证",
+    "requires": [
+      "his.context"
+    ],
+    "probe": "广告宣称某商品畅销，除广告外你会找哪类同一时期的资料核查？",
+    "hint": "先找可能独立于广告主张的记录。"
+  },
+  {
+    "id": "his.explain",
+    "subject": "his",
+    "stage": "普高",
+    "title": "多因素解释",
+    "requires": [
+      "his.verify"
+    ],
+    "probe": "讨论近代城市商业变化，仅凭一条铁路开通记录缺什么？",
+    "hint": "分别列出交通、人口和交易量可用的证据。"
+  },
+  {
+    "id": "his.object",
+    "subject": "his",
+    "stage": "中职",
+    "title": "实物与生产史",
+    "requires": [],
+    "probe": "一件旧工具能直接说明使用者每天工作多少小时吗？",
+    "hint": "区分器物可见属性与使用记录。"
+  },
+  {
+    "id": "his.compare",
+    "subject": "his",
+    "stage": "中职",
+    "title": "工艺史料比较",
+    "requires": [
+      "his.object"
+    ],
+    "probe": "比较两个时期的工具照片，哪些变化能观察，哪些要另查档案？",
+    "hint": "分开看外形和实际效率。"
+  },
+  {
+    "id": "his.change",
+    "subject": "his",
+    "stage": "中职",
+    "title": "职业变化解释",
+    "requires": [
+      "his.compare"
+    ],
+    "probe": "若要论证技术改变了岗位分工，除了工具照片还需要什么史料？",
+    "hint": "想想哪些记录会写下岗位和职责。"
+  },
+  {
+    "id": "sci.observe",
+    "subject": "sci",
+    "stage": "小学",
+    "title": "观察与猜测",
+    "requires": [],
+    "probe": "“杯壁出现水珠”和“水从杯内漏出来了”中，哪一句可以直接看见？",
+    "hint": "把描述和原因分成两栏。"
+  },
+  {
+    "id": "sci.classify",
+    "subject": "sci",
+    "stage": "小学",
+    "title": "按特征分类",
+    "requires": [
+      "sci.observe"
+    ],
+    "probe": "红圆片、红方片、蓝圆片可以按哪些不同标准分组？",
+    "hint": "先选一个可以直接观察的特点。"
+  },
+  {
+    "id": "sci.measure",
+    "subject": "sci",
+    "stage": "小学",
+    "title": "测量记录",
+    "requires": [
+      "sci.observe"
+    ],
+    "probe": "甲用厘米，乙用毫米，记录分别为 5 和 48，哪一段更长？",
+    "hint": "先给每个数补上单位。"
+  },
+  {
+    "id": "sci.fair",
+    "subject": "sci",
+    "stage": "小学",
+    "title": "公平比较",
+    "requires": [
+      "sci.measure"
+    ],
+    "probe": "一张表比较两辆玩具车滑行距离，起点高度也不相同。能判断哪辆更容易滑行吗？",
+    "hint": "找出除了车以外还改变的条件。"
+  },
+  {
+    "id": "sci.variable",
+    "subject": "sci",
+    "stage": "初中",
+    "title": "变量辨认",
+    "requires": [],
+    "probe": "表中甲杯水温高且搅拌，乙杯水温低且静置，能单独判断温度对糖溶解快慢的影响吗？",
+    "hint": "数一数两组记录里有几项差异。"
+  },
+  {
+    "id": "sci.evidence",
+    "subject": "sci",
+    "stage": "初中",
+    "title": "证据评价",
+    "requires": [
+      "sci.variable"
+    ],
+    "probe": "原有一组水温高且搅拌的记录，要在资料库再选怎样一组才适合比较温度影响？",
+    "hint": "先决定保留哪些相同条件。"
+  },
+  {
+    "id": "sci.model",
+    "subject": "sci",
+    "stage": "初中",
+    "title": "模型与局限",
+    "requires": [],
+    "probe": "地球仪可以说明昼夜交替吗？哪些真实情况在这个模型中被简化了？",
+    "hint": "分别想自转和光源要怎样呈现。"
+  },
+  {
+    "id": "it.field",
+    "subject": "it",
+    "stage": "小学",
+    "title": "数据与属性",
+    "requires": [],
+    "probe": "给三本书做借阅表，哪些字段能区分同名书？",
+    "hint": "想想每一本书独有的标记。"
+  },
+  {
+    "id": "it.privacy",
+    "subject": "it",
+    "stage": "小学",
+    "title": "最少信息",
+    "requires": [
+      "it.field"
+    ],
+    "probe": "展示班级每周借书总量，需要在图中写出每个同学姓名吗？",
+    "hint": "先看图表要回答的问题。"
+  },
+  {
+    "id": "it.order",
+    "subject": "it",
+    "stage": "小学",
+    "title": "算法顺序",
+    "requires": [],
+    "probe": "小机器人要先前进两格再右转，与先右转再前进两格会到同一处吗？",
+    "hint": "画出相同起点与朝向。"
+  },
+  {
+    "id": "it.io",
+    "subject": "it",
+    "stage": "初中",
+    "title": "输入与输出",
+    "requires": [],
+    "probe": "纸面模型中，光线暗时路灯会亮。系统需要读入什么，输出什么？",
+    "hint": "将“感知”和“动作”分栏。"
+  },
+  {
+    "id": "it.condition",
+    "subject": "it",
+    "stage": "初中",
+    "title": "条件边界",
+    "requires": [
+      "it.io"
+    ],
+    "probe": "规则写作“亮度低于 20 时亮灯”，输入恰好 20 时条件是否成立？",
+    "hint": "分别代入 19、20、21。"
+  },
+  {
+    "id": "it.test",
+    "subject": "it",
+    "stage": "初中",
+    "title": "测试用例",
+    "requires": [
+      "it.condition"
+    ],
+    "probe": "怎样用最少的几个示例说明“低于”和“不高于”可能出现不同结果？",
+    "hint": "找两个判断分界的位置。"
+  },
+  {
+    "id": "it.dataset",
+    "subject": "it",
+    "stage": "普高",
+    "title": "数据质量",
+    "requires": [],
+    "probe": "一列成绩中，缺考被记为 0 分。计算到考者平均分会有什么问题？",
+    "hint": "区分未参加和参加但得零分。"
+  },
+  {
+    "id": "it.algorithm",
+    "subject": "it",
+    "stage": "普高",
+    "title": "算法设计",
+    "requires": [
+      "it.dataset"
+    ],
+    "probe": "对模拟记录求到考者均分，应累计哪些数据，用什么作分母？",
+    "hint": "给每行加一个是否到考的标记。"
+  },
+  {
+    "id": "it.boundary",
+    "subject": "it",
+    "stage": "普高",
+    "title": "边界处理",
+    "requires": [
+      "it.algorithm"
+    ],
+    "probe": "若所有人都缺考，均分程序该报告什么？",
+    "hint": "先判断分母是否可能为零。"
+  },
+  {
+    "id": "it.table",
+    "subject": "it",
+    "stage": "中职",
+    "title": "数据表结构",
+    "requires": [],
+    "probe": "模拟库存表把“3 件”写在数量格里，批量求和会遇到什么困难？",
+    "hint": "区分数值和单位。"
+  },
+  {
+    "id": "it.formula",
+    "subject": "it",
+    "stage": "中职",
+    "title": "表格公式",
+    "requires": [
+      "it.table"
+    ],
+    "probe": "B 列为单价，C 列为数量，第 2 行金额公式该引用哪两个单元格？",
+    "hint": "先用纸笔写乘法关系再换成单元格位置。"
+  },
+  {
+    "id": "it.review",
+    "subject": "it",
+    "stage": "中职",
+    "title": "数据复核",
+    "requires": [
+      "it.formula"
+    ],
+    "probe": "复制公式后第 3 行仍按第 2 行的单价结算，应检查哪处引用？",
+    "hint": "同时看两行公式的行号。"
+  },
+  {
+    "id": "tech.need",
+    "subject": "tech",
+    "stage": "普高",
+    "title": "设计需求",
+    "requires": [],
+    "probe": "“书架要好用”怎样改写成一项可检查的需求？",
+    "hint": "从使用者和要放置的物品出发。"
+  },
+  {
+    "id": "tech.design",
+    "subject": "tech",
+    "stage": "普高",
+    "title": "方案比较",
+    "requires": [
+      "tech.need"
+    ],
+    "probe": "同样占地的两款纸面书架，一款取书更方便，另一款分类更多。怎样选择？",
+    "hint": "把使用场景和优先指标对应起来。"
+  },
+  {
+    "id": "tech.evaluate",
+    "subject": "tech",
+    "stage": "普高",
+    "title": "评价与改进",
+    "requires": [
+      "tech.design"
+    ],
+    "probe": "只看草图能判断所有使用者都能轻松取书吗？还缺什么资料？",
+    "hint": "对照使用者和草图尺寸。"
+  },
+  {
+    "id": "tech.flow",
+    "subject": "tech",
+    "stage": "普高",
+    "title": "流程与约束",
+    "requires": [
+      "tech.need"
+    ],
+    "probe": "图书归还流程中，检查书况和重新上架能否交换次序？",
+    "hint": "想想损坏图书在何时需要分流。"
+  },
+  {
+    "id": "pe.rule",
+    "subject": "pe",
+    "stage": "小学",
+    "title": "活动规则",
+    "requires": [],
+    "probe": "轮流参加接力游戏时，怎样约定顺序才让每个人都能参与？",
+    "hint": "先列出所有参加者应获得的机会。"
+  },
+  {
+    "id": "pe.team",
+    "subject": "pe",
+    "stage": "小学",
+    "title": "配合表达",
+    "requires": [
+      "pe.rule"
+    ],
+    "probe": "伙伴没听清轮换信号，怎样说能让下一轮更顺利？",
+    "hint": "只描述需要配合的一件事。"
+  },
+  {
+    "id": "pe.respect",
+    "subject": "pe",
+    "stage": "小学",
+    "title": "尊重同伴",
+    "requires": [
+      "pe.team"
+    ],
+    "probe": "同伴没有完成任务，哪种反馈能让他知道下次如何参与？",
+    "hint": "把对人的评价改成具体建议。"
+  },
+  {
+    "id": "pe.space",
+    "subject": "pe",
+    "stage": "初中",
+    "title": "空间意识",
+    "requires": [],
+    "probe": "在教师提供的球场图上，队友都集中在一处会怎样影响传球选择？",
+    "hint": "先标记没有人的区域。"
+  },
+  {
+    "id": "pe.choice",
+    "subject": "pe",
+    "stage": "初中",
+    "title": "配合判断",
+    "requires": [
+      "pe.space"
+    ],
+    "probe": "两名队友分别在空当和密集防守区，传球前还应观察哪些条件？",
+    "hint": "看看传球路线是否被遮挡。"
+  },
+  {
+    "id": "pe.review",
+    "subject": "pe",
+    "stage": "初中",
+    "title": "合作复盘",
+    "requires": [
+      "pe.choice"
+    ],
+    "probe": "回想一段课堂对抗，怎样区分选择不合适与队友没收到信号？",
+    "hint": "分开描述做决定前和传球时的信息。"
+  },
+  {
+    "id": "pe.tactic",
+    "subject": "pe",
+    "stage": "普高",
+    "title": "战术证据",
+    "requires": [],
+    "probe": "只知道一场比赛最终比分，能判断某种防守安排一定有效吗？",
+    "hint": "看看还缺哪些回合记录。"
+  },
+  {
+    "id": "pe.record",
+    "subject": "pe",
+    "stage": "普高",
+    "title": "比赛记录",
+    "requires": [
+      "pe.tactic"
+    ],
+    "probe": "两队防守回合数不同，仅比较成功次数够吗？",
+    "hint": "把成功次数和机会数联系起来。"
+  },
+  {
+    "id": "pe.reflect",
+    "subject": "pe",
+    "stage": "普高",
+    "title": "战术复盘",
+    "requires": [
+      "pe.record"
+    ],
+    "probe": "两个回合样本都成功，能否推广到整场？",
+    "hint": "想一想样本数和对手是否变化。"
+  },
+  {
+    "id": "pe.signal",
+    "subject": "pe",
+    "stage": "中职",
+    "title": "协作信号",
+    "requires": [],
+    "probe": "模拟团队游戏中“开始”和“暂停”由不同人发出，可能产生什么问题？",
+    "hint": "先明确由谁统一传达。"
+  },
+  {
+    "id": "pe.check",
+    "subject": "pe",
+    "stage": "中职",
+    "title": "相互确认",
+    "requires": [
+      "pe.signal"
+    ],
+    "probe": "队员未听清暂停指令时，怎样让所有人知道当前状态？",
+    "hint": "考虑复述和确认的顺序。"
+  },
+  {
+    "id": "pe.transfer",
+    "subject": "pe",
+    "stage": "中职",
+    "title": "团队沟通迁移",
+    "requires": [
+      "pe.check"
+    ],
+    "probe": "把比赛中的确认规则用于模拟岗位交接，哪一项最值得保留？",
+    "hint": "找出两个场景共同的沟通问题。"
+  },
+  {
+    "id": "art.shape",
+    "subject": "art",
+    "stage": "小学",
+    "title": "观察形状",
+    "requires": [],
+    "probe": "在同一幅图里找出两个形状相同、大小不同的部分。它们分别在哪里？",
+    "hint": "先试着沿轮廓看一圈。"
+  },
+  {
+    "id": "art.color",
+    "subject": "art",
+    "stage": "小学",
+    "title": "色彩与感受",
+    "requires": [
+      "art.shape"
+    ],
+    "probe": "如果把画里最大的一块色彩换掉，感受可能怎样改变？",
+    "hint": "想一想原来的颜色和周围的关系。"
+  },
+  {
+    "id": "art.express",
+    "subject": "art",
+    "stage": "小学",
+    "title": "表达意图",
+    "requires": [
+      "art.color"
+    ],
+    "probe": "同一张小画想表达安静和热闹，你想试哪两种不同的配色？",
+    "hint": "分别描述一组颜色给你的感受。"
+  },
+  {
+    "id": "art.contrast",
+    "subject": "art",
+    "stage": "初中",
+    "title": "形式对比",
+    "requires": [],
+    "probe": "两张海报文字一样，怎样用大小和留白说明哪一张重点更清楚？",
+    "hint": "记录自己第一眼看见什么。"
+  },
+  {
+    "id": "art.purpose",
+    "subject": "art",
+    "stage": "初中",
+    "title": "形式与目的",
+    "requires": [
+      "art.contrast"
+    ],
+    "probe": "如果海报要从远处看清活动时间，应该优先检验哪个细节？",
+    "hint": "把观看距离加入比较。"
+  },
+  {
+    "id": "art.revision",
+    "subject": "art",
+    "stage": "初中",
+    "title": "创作修改",
+    "requires": [
+      "art.purpose"
+    ],
+    "probe": "只改一处来突出时间，你会调整大小、位置还是颜色？说出理由。",
+    "hint": "先说明问题出在哪里。"
+  },
+  {
+    "id": "art.context",
+    "subject": "art",
+    "stage": "普高",
+    "title": "艺术语境",
+    "requires": [],
+    "probe": "比较同一主题的两件作品时，年代和展示场所有何参考价值？",
+    "hint": "将可见细节和背景资料分栏。"
+  },
+  {
+    "id": "art.interpret",
+    "subject": "art",
+    "stage": "普高",
+    "title": "作品阐释",
+    "requires": [
+      "art.context"
+    ],
+    "probe": "作者资料与观众感受不同，如何写出一个有依据的解释？",
+    "hint": "分别说明两类信息的来源。"
+  },
+  {
+    "id": "art.critique",
+    "subject": "art",
+    "stage": "普高",
+    "title": "评论与回应",
+    "requires": [
+      "art.interpret"
+    ],
+    "probe": "另一位观众有不同解读，怎样判断两种解释各自得到哪些支持？",
+    "hint": "回到作品里的可核对细节。"
+  },
+  {
+    "id": "art.audience",
+    "subject": "art",
+    "stage": "中职",
+    "title": "受众分析",
+    "requires": [],
+    "probe": "同一张导览图给新访客和熟悉场地的员工看，信息需求有什么不同？",
+    "hint": "分别想他们最想先知道的事。"
+  },
+  {
+    "id": "art.layout",
+    "subject": "art",
+    "stage": "中职",
+    "title": "视觉层次",
+    "requires": [
+      "art.audience"
+    ],
+    "probe": "导览图上有入口、出口和装饰图案，如何安排层次？",
+    "hint": "给关键信息排一个阅读次序。"
+  },
+  {
+    "id": "art.access",
+    "subject": "art",
+    "stage": "中职",
+    "title": "可辨性评价",
+    "requires": [
+      "art.layout"
+    ],
+    "probe": "导览图只用相近的颜色区分路线，还能加入什么视觉线索？",
+    "hint": "设想一张黑白打印件。"
+  },
+  {
+    "id": "labor.sort",
+    "subject": "labor",
+    "stage": "小学",
+    "title": "物品整理",
+    "requires": [],
+    "probe": "整理书桌时，怎样把每天用的和偶尔用的物品分开？",
+    "hint": "从使用频率想一条分类规则。"
+  },
+  {
+    "id": "labor.place",
+    "subject": "labor",
+    "stage": "小学",
+    "title": "物品归位",
+    "requires": [
+      "labor.sort"
+    ],
+    "probe": "怎样让第二天要用的书本更容易找到？",
+    "hint": "给常用物品选一个固定位置。"
+  },
+  {
+    "id": "labor.check",
+    "subject": "labor",
+    "stage": "小学",
+    "title": "检查与改进",
+    "requires": [
+      "labor.place"
+    ],
+    "probe": "明天上课前，怎样检查整理方法有没有帮上忙？",
+    "hint": "选择一件物品，记录寻找是否方便。"
+  },
+  {
+    "id": "labor.process",
+    "subject": "labor",
+    "stage": "初中",
+    "title": "任务拆解",
+    "requires": [],
+    "probe": "整理班级阅读角可以分成哪几个可检查的任务？",
+    "hint": "从清点、分类和归位考虑。"
+  },
+  {
+    "id": "labor.assign",
+    "subject": "labor",
+    "stage": "初中",
+    "title": "分工与衔接",
+    "requires": [
+      "labor.process"
+    ],
+    "probe": "两组同学分别清点和归架，如何避免同一本书被重复统计？",
+    "hint": "约定完成标记和交接时点。"
+  },
+  {
+    "id": "labor.quality",
+    "subject": "labor",
+    "stage": "初中",
+    "title": "验收与返工",
+    "requires": [
+      "labor.assign"
+    ],
+    "probe": "归架后仍有几本错放，怎样判断问题出在分类还是交接？",
+    "hint": "对照分类记录和实际位置。"
+  },
+  {
+    "id": "labor.resource",
+    "subject": "labor",
+    "stage": "普高",
+    "title": "资源盘点",
+    "requires": [],
+    "probe": "组织旧书交换活动，从哪些数据能看出实际利用情况？",
+    "hint": "区分收到的数量和重新使用的数量。"
+  },
+  {
+    "id": "labor.plan",
+    "subject": "labor",
+    "stage": "普高",
+    "title": "工作安排",
+    "requires": [
+      "labor.resource"
+    ],
+    "probe": "如果收到的书比预计多一倍，哪些分工需要重新考虑？",
+    "hint": "找出最可能排队的步骤。"
+  },
+  {
+    "id": "labor.improve",
+    "subject": "labor",
+    "stage": "普高",
+    "title": "过程评价",
+    "requires": [
+      "labor.plan"
+    ],
+    "probe": "结束时剩余书目很多，怎样区分信息传达不足和需求不匹配？",
+    "hint": "对照参与人数、类别与实际交换记录。"
+  },
+  {
+    "id": "inquiry.ask",
+    "subject": "inquiry",
+    "stage": "小学",
+    "title": "提出问题",
+    "requires": [],
+    "probe": "“校园很有意思”怎样变成一个可以观察的问题？",
+    "hint": "选一种容易记录的事物。"
+  },
+  {
+    "id": "inquiry.record",
+    "subject": "inquiry",
+    "stage": "小学",
+    "title": "观察记录",
+    "requires": [
+      "inquiry.ask"
+    ],
+    "probe": "想比较一周中每天阅读角的图书数量，应在什么时候记录？",
+    "hint": "让不同日期的记录可以比较。"
+  },
+  {
+    "id": "inquiry.report",
+    "subject": "inquiry",
+    "stage": "小学",
+    "title": "简短汇报",
+    "requires": [
+      "inquiry.record"
+    ],
+    "probe": "只观察了两个下午，汇报时应怎样说明观察范围？",
+    "hint": "在结论前补上具体时间和次数。"
+  },
+  {
+    "id": "inquiry.focus",
+    "subject": "inquiry",
+    "stage": "初中",
+    "title": "研究范围",
+    "requires": [],
+    "probe": "“大家都喜欢读书吗”怎样缩小成一个能用匿名汇总数据回答的问题？",
+    "hint": "把人群、时间和可观察指标各写一个。"
+  },
+  {
+    "id": "inquiry.sample",
+    "subject": "inquiry",
+    "stage": "初中",
+    "title": "样本局限",
+    "requires": [
+      "inquiry.focus"
+    ],
+    "probe": "只统计阅读社借书量，能直接推断全年级的情况吗？",
+    "hint": "找出没有被纳入的同学。"
+  },
+  {
+    "id": "inquiry.present",
+    "subject": "inquiry",
+    "stage": "初中",
+    "title": "结论表达",
+    "requires": [
+      "inquiry.sample"
+    ],
+    "probe": "面对覆盖不全的资料，应怎样改写报告标题？",
+    "hint": "让标题主语和实际观察对象一致。"
+  },
+  {
+    "id": "inquiry.question",
+    "subject": "inquiry",
+    "stage": "普高",
+    "title": "研究问题",
+    "requires": [],
+    "probe": "评估图书馆延长开放时间的影响，需要明确哪项结果指标？",
+    "hint": "区分到访总数和单位时间到访数。"
+  },
+  {
+    "id": "inquiry.method",
+    "subject": "inquiry",
+    "stage": "普高",
+    "title": "证据设计",
+    "requires": [
+      "inquiry.question"
+    ],
+    "probe": "延长开放时间恰逢考试周，如何避免把考试周影响误判为新政策效果？",
+    "hint": "挑选更可比的时间段作为参照。"
+  },
+  {
+    "id": "inquiry.limit",
+    "subject": "inquiry",
+    "stage": "普高",
+    "title": "研究局限",
+    "requires": [
+      "inquiry.method"
+    ],
+    "probe": "只有一周公开借阅数据，能否预测整学期的变化？说明还需要什么证据。",
+    "hint": "分开陈述已观察的结果和待检验的预测。"
+  }
+]

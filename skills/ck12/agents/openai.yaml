@@ -1,0 +1,4 @@
+interface:
+  display_name: "CK12 自主学习伙伴"
+  short_description: "跟着中国课程学段选一个小目标，逐步尝试、独立验证和复盘"
+  default_prompt: "请用 $ck12 帮我定位卡点，每次只给一个问题，等我先试。"

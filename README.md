@@ -1,0 +1,144 @@
+# CK12-skills　先让我试一步
+
+**一个面向中国小学、初中、普通高中和中职学生的自主学习与 AI 交互工具。**
+
+![状态](https://img.shields.io/badge/状态-试用版_0.1.0-14604C)
+![课程](https://img.shields.io/badge/课程-中国国家课程导航-175456)
+![部署](https://img.shields.io/badge/部署-离线练习与在线对话-B35527)
+[![许可](https://img.shields.io/badge/许可-查看权利说明-6D644C)](LICENSE)
+
+**[下载完整学习包](https://github.com/feeuoo/CK12-skills/archive/refs/heads/main.zip)**　·　[家长设置](docs/deploy.md)　·　[技能入口](skills/ck12/SKILL.md)　·　[查书与真题](docs/resources.md)　·　[10 组示范对话](docs/dialogues.md)
+
+> **学生**　我写了 3x−4＝11，下一行是 3x＝7。哪里出了问题？<br>
+> **CK12**　你想让左边只剩 3x。要抵消 −4，等号两边应该同时做什么？<br>
+> **学生**　我刚才只想着移项，忘了两边要一起变。我再算一遍。
+
+![CK12 学习桌实机截图，学生选择学段、知识点和提示方式](assets/desk.png)
+
+**学生**决定从哪里开始、需要多少提示、什么时候独立再试。**家长**可以陪孩子选材料、看懂错因、约定下一步。**教师**可以导出课时任务单、分层练习和单独的教师卷。
+
+**目录**　[学习流程](#学习流程) · [技能清单](#技能清单) · [快速开始](#快速开始) · [资料与学友](#资料与学友) · [反馈与更新](#反馈与更新) · [常见问题](#常见问题) · [验收与风险](#验收与风险)
+
+## 学习流程
+
+```mermaid
+flowchart LR
+  A[学生选目标] --> B[自己先试]
+  B --> C{能解释吗}
+  C -->|卡住| D[AI 只提示一步]
+  D --> E[验证先修或订正]
+  E --> B
+  C -->|能| F[换情境独立练]
+  F --> G[说出下次怎样检查]
+  G --> H[安排复测或暂停]
+  I[教材页码与真题来源] -.核对题面.-> B
+  J[家长和教师] -.按需复核.-> E
+```
+
+项目重点参考 [Anthropic 的教师技能及评测框架](https://github.com/anthropics/k12-teacher-skills)。在这里，备课变成学生选目标，课前推演变成学生先试，分层由近期表现决定，理解检查一次只追问一个判断。详见[四项改写与工具映射](docs/design.md)。
+
+## 技能清单
+
+一个可安装入口 `ck12`，显示名 **CK12**。学科卡和任务卡可以组合。如 `CK12-math-vision` 核对数学题面，`CK12-ch-errorbook` 整理语文错因，`CK12-math-plan` 安排数学短练。带学科代号的专项卡可直接使用。所有卡片共用[主指令](skills/ck12/SKILL.md)。
+
+### 学科与课程活动
+
+|教学组|模块|学习任务举例|
+|---|---|---|
+|语文|[CK12-ch 语文](skills/ck12/references/CK12-ch.md)|圈出能支持判断的词，再修改自己的句子|
+|数学|[CK12-math 数学](skills/ck12/references/CK12-math.md)|说清数量关系、每一步的依据和检验方法|
+|外语|[CK12-eng 英语](skills/ck12/references/CK12-eng.md)|预测语境、读写、限时自测和隔天再表达|
+|科学|[CK12-sci 科学](skills/ck12/references/CK12-sci.md)、[CK12-phy 物理](skills/ck12/references/CK12-phy.md)、[CK12-chem 化学](skills/ck12/references/CK12-chem.md)、[CK12-bio 生物学](skills/ck12/references/CK12-bio.md)|从观察到证据，区分现象和解释|
+|人文社会|[CK12-pol 道德与法治／思想政治](skills/ck12/references/CK12-pol.md)、[CK12-his 历史](skills/ck12/references/CK12-his.md)、[CK12-geo 地理](skills/ck12/references/CK12-geo.md)|比较史料、读图、用证据分析生活问题|
+|技术与实践|[CK12-it 信息科技／信息技术](skills/ck12/references/CK12-it.md)、[CK12-tech 技术与工程](skills/ck12/references/CK12-tech.md)、[CK12-labor 劳动](skills/ck12/references/CK12-labor.md)、[CK12-inquiry 综合实践活动](skills/ck12/references/CK12-inquiry.md)|列约束、做任务、检验方案|
+|体育与艺术|[CK12-pe 体育与健康](skills/ck12/references/CK12-pe.md)、[CK12-art 艺术](skills/ck12/references/CK12-art.md)|观察示范、说出标准、欣赏和表达|
+
+[课程地图](docs/curriculum.md)给出 50 个有效学段与学科组合及版本依据。以学校课表为准。中职理化只在相关专业按需使用。课程活动单独标示，不加入非主要选修课。当前专门外语卡限英语。
+
+### 任务卡
+
+|模块|何时调用|能得到什么|
+|---|---|---|
+| [CK12-study](skills/ck12/references/CK12-study.md) | 预习与自主学习 | 一张目标卡、一次尝试、一个待验证问题 |
+| [CK12-tutor](skills/ck12/references/CK12-tutor.md) | 讲解与授课 | 短解释、一组正反例和学生复述 |
+| [CK12-hw](skills/ck12/references/CK12-hw.md) | 作业引导 | 已确认步骤、一个下一步动作 |
+| [CK12-vision](skills/ck12/references/CK12-vision.md) | 拍照识题 | 分区转写、待确认符号、确认后的任务 |
+| [CK12-diagnosis](skills/ck12/references/CK12-diagnosis.md) | 掌握诊断与理解检查 | 证据数量、独立正确率、暂定层级、待验证先修与下一题 |
+| [CK12-review](skills/ck12/references/CK12-review.md) | 知识复盘 | 回忆笔记、证据修正、复测点 |
+| [CK12-grade](skills/ck12/references/CK12-grade.md) | 自评与辅助阅卷 | 逐题分、证据、扣分、争议项与复核入口 |
+| [CK12-errorbook](skills/ck12/references/CK12-errorbook.md) | 错因诊断与错题本 | 条目、错误类型、核实的正解与解析、复测日期 |
+| [CK12-transfer](skills/ck12/references/CK12-transfer.md) | 举一反三 | 同结构、换情境、辨边界三步训练 |
+| [CK12-practice](skills/ck12/references/CK12-practice.md) | 分层练习与组卷 | 待确认方案、学生卷和独立教师卷 |
+| [CK12-kb](skills/ck12/references/CK12-kb.md) | 教材证据问答 | 页码短引、解释、待核项 |
+| [CK12-plan](skills/ck12/references/CK12-plan.md) | 日周月学习计划 | 月目标、周安排、今日首步和复盘时间 |
+| [CK12-discipline](skills/ck12/references/CK12-discipline.md) | 自律与习惯打卡 | 两分钟起步、打卡、明日调整 |
+| [CK12-mind](skills/ck12/references/CK12-mind.md) | 学习压力与心理支持 | 一句接纳、可拒绝的缓和动作、可行小步 |
+| [CK12-interest](skills/ck12/references/CK12-interest.md) | 兴趣与抗挫折 | 可选小挑战、看得见的作品和复盘 |
+| [CK12-peer](skills/ck12/references/CK12-peer.md) | 学友方法试用 | 方法卡、对照尝试、保留或放弃理由 |
+| [CK12-lesson](skills/ck12/references/CK12-lesson.md) | 备课与任务单 | 课时方案、三级任务、出口题、观察记录 |
+| [CK12-ch-write](skills/ck12/references/CK12-ch-write.md) | 中文作文辅导 | 选材问题、结构卡、一处自改 |
+| [CK12-eng-write](skills/ck12/references/CK12-eng-write.md) | 英文写作辅导 | 任务核对、错误标注、自改句 |
+| [CK12-math-step](skills/ck12/references/CK12-math-step.md) | 数学难题分步 | 条件表、下一小步与检验动作 |
+
+[完整路由表](skills/ck12/references/index.md)　·　[知识点与先修关系](data/graph.json)　·　[配置示例](config/example.json)
+
+## 快速开始
+
+**只想现在练一题**　[下载](https://github.com/feeuoo/CK12-skills/archive/refs/heads/main.zip)后完整解压，双击 `index.html`。不需要账号、模型或 Python。先选学段、学科和目标，再尝试、看提示或换题。学习页没有内置聊天模型。原站资料需要联网。
+
+**想与 AI 一起学**　展开「带一道自己的题来问 AI」，写下脱敏题目和尝试，选择任务，点「生成对话提示词」。核对后粘贴到获准使用的对话工具。小学使用开放式生成须有家长或教师在场指导。也可以在支持技能的客户端安装整个 [skills/ck12](skills/ck12) 文件夹。
+
+**电脑上已有 Python**　在仓库根目录运行下列命令。最后一条只显示组卷方案，确认后再追加 `--confirm`。
+
+```console
+python -m pip install -r requirements.txt
+python -m ck12 prompt math.linear --mode diagnosis
+python -m ck12.kb demo
+python -m ck12.kb ask-kb 分数 --book-id ck12-demo
+python -m ck12 paper eng.past --count 3
+```
+
+[在线、离线及本机模型安装步骤](docs/deploy.md)　·　[本地拍题](docs/vision.md)　·　[教材导入与页码复核](docs/kb.md)
+
+|我想做什么|先做的动作|下一步|
+|---|---|---|
+|拍题、找错因、订正|核对模糊负号，自己写第一行|[数学示例和错题条目](docs/dialogues.md)，再做一道换情境题|
+|练习英语、给自己判分|先找时间线索，独立完成后逐项找证据|[预习、测验和自评](docs/dialogues.md)，复核后换句再说|
+|安排作业、打卡|输入可用时间与截止日|先做两分钟，受阻就减量或暂停|
+|担心失败、没兴趣|先说希望休息还是换一种任务|[用一次小挑战试新方法](docs/peers.md)，不做心理诊断|
+
+![时间安排和自愿打卡实机截图](assets/planner.png)
+
+## 资料与学友
+
+可立即试读 [两页原创分数讲义](examples/fractions.pdf)，或下载[数学课时任务单](examples/CK12%20课时任务单%20·%20一元一次方程.html)后用浏览器打开。
+
+学习桌的「资料库」可离线搜索 **484 条记录**。包括 [200 条教材系列书目](data/books.json)和 [284 条来源](data/sources.json)，后者包括 68 条教材入口、185 条真题相关链接、10 项目录、9 项课程、5 项评析及 7 项案例。书目按原目录系列统计，真题按链接统计。**不包含全国所有教材和历年真题全文。** 未确认再分发许可的资料留在原站，个人获授权的 PDF 可在本地导入。
+
+![检索五年级数学教材出版单位](assets/library.png)
+
+[找一套历年卷](docs/resources.md)　·　[学友经验与同伴互教卡](docs/peers.md)　·　[导入自己的授权材料](docs/kb.md)
+
+## 反馈与更新
+
+复盘时学生自选“先画图”“慢一点”等偏好，可随时跳过。本地记录帮助下次选任务。维护者用重新编写的匿名题例改技能、跑测试、核对版本再提交。**学习档案、原始图片、个人错题和真实聊天不进入 GitHub。**
+
+[贡献和人工／自动同步说明](CONTRIBUTING.md)　·　[版本记录](CHANGELOG.md)　·　[隐私与清除](docs/privacy.md)
+
+## 常见问题
+
+**所有题都可以自动判分吗？**　184 个原创诊断探针和 117 条先修关系用于定位问题。其中 4 个知识点另配 29 道原创练习，27 道填空有参考键值，2 道表达题附量表。其他题目先自评再请成人复核。AI 辅助意见需核实。
+
+**能直接把学校试卷发给 AI 吗？**　先核对学校规定、平台权限与资料使用许可。遮挡个人信息，优先只描述卡住的一步。正式考试不提供作答帮助。
+
+**需要把整套安装到每个平台吗？**　只用网页无需安装技能。普通对话可复制文字。命令行工具、OCR 和本机推理服务需要单独准备。
+
+## 验收与风险
+
+- [验收题与上线检查表](docs/acceptance.md)覆盖离线工具、学生对话、隐私、心理支持和学段选择。不同模型、识别引擎和平台需分别验收。
+- 课表和教材版次可能变化。图谱是代表性示例，未穷尽全部课标条款。打分和分层只用于练习。
+- 学习压力支持不替代专业帮助。出现安全风险先停下学习，寻求可信成人和专业支持。详见[家庭使用边界](docs/privacy.md)。
+
+感谢 [Anthropic 与 Learning Commons](https://github.com/anthropics/k12-teacher-skills) 及[参考项目作者](docs/design.md)。本项目独立编写，无官方背书。[权利与许可说明](LICENSE)适用于当前版本，第三方资料受各自授权约束。
+
+如果它让你少看了一次答案、多做了一步推理，欢迎点 **Star** 或分享[家长、教师与学生传播素材](docs/share.md)。检索关键词包括中国课标、自主学习、AI 辅导、错题本、分层练习和教材检索。

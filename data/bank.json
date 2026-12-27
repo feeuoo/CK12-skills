@@ -1,0 +1,354 @@
+[
+  {
+    "id": "math.linear-1",
+    "node": "math.linear",
+    "tier": 0,
+    "prompt": "解方程 2x + 3 = 13，只填 x 的值。",
+    "answers": [
+      "5"
+    ],
+    "hint": "找出含未知数的项，等式两端先做同一个动作。",
+    "explain": "设所求为 x。2x + 3 = 13，等式两边同时减去 3，余下 2x = 10。再同除以 2，代回原情境检查。",
+    "marks": []
+  },
+  {
+    "id": "math.linear-2",
+    "node": "math.linear",
+    "tier": 0,
+    "prompt": "解方程 3x − 5 = 7，只填 x 的值。",
+    "answers": [
+      "4"
+    ],
+    "hint": "找出含未知数的项，等式两端先做同一个动作。",
+    "explain": "设所求为 x。3x − 5 = 7，等式两边同时加上 5，余下 3x = 12。再同除以 3，代回原情境检查。",
+    "marks": []
+  },
+  {
+    "id": "math.linear-3",
+    "node": "math.linear",
+    "tier": 0,
+    "prompt": "解方程 5x + 7 = 22，只填 x 的值。",
+    "answers": [
+      "3"
+    ],
+    "hint": "找出含未知数的项，等式两端先做同一个动作。",
+    "explain": "设所求为 x。5x + 7 = 22，等式两边同时减去 7，余下 5x = 15。再同除以 5，代回原情境检查。",
+    "marks": []
+  },
+  {
+    "id": "math.linear-4",
+    "node": "math.linear",
+    "tier": 1,
+    "prompt": "解方程 4x − 3 = 21，只填 x 的值。",
+    "answers": [
+      "6"
+    ],
+    "hint": "找出含未知数的项，等式两端先做同一个动作。",
+    "explain": "设所求为 x。4x − 3 = 21，等式两边同时加上 3，余下 4x = 24。再同除以 4，代回原情境检查。",
+    "marks": []
+  },
+  {
+    "id": "math.linear-5",
+    "node": "math.linear",
+    "tier": 1,
+    "prompt": "买 7 本同价本子，另付运费 13 元，实付 69 元。每本原价多少元？填数字。",
+    "answers": [
+      "8"
+    ],
+    "hint": "先把总额的变化撤销，再看等分。",
+    "explain": "设所求为 x。7x + 13 = 69，等式两边同时减去 13，余下 7x = 56。再同除以 7，代回原情境检查。",
+    "marks": []
+  },
+  {
+    "id": "math.linear-6",
+    "node": "math.linear",
+    "tier": 1,
+    "prompt": "买 6 本同价本子，合计优惠 4 元，实付 38 元。每本原价多少元？填数字。",
+    "answers": [
+      "7"
+    ],
+    "hint": "先把总额的变化撤销，再看等分。",
+    "explain": "设所求为 x。6x − 4 = 38，等式两边同时加上 4，余下 6x = 42。再同除以 6，代回原情境检查。",
+    "marks": []
+  },
+  {
+    "id": "math.linear-7",
+    "node": "math.linear",
+    "tier": 2,
+    "prompt": "买 3 本同价本子，另付运费 8 元，实付 29 元。每本原价多少元？填数字。",
+    "answers": [
+      "7"
+    ],
+    "hint": "先把总额的变化撤销，再看等分。",
+    "explain": "设所求为 x。3x + 8 = 29，等式两边同时减去 8，余下 3x = 21。再同除以 3，代回原情境检查。",
+    "marks": []
+  },
+  {
+    "id": "math.linear-8",
+    "node": "math.linear",
+    "tier": 2,
+    "prompt": "长方形长是宽的 1.5 倍少 1 厘米，周长 38 厘米。宽多少厘米？填数字。",
+    "answers": [
+      "8"
+    ],
+    "hint": "周长包括两条长和两条宽。",
+    "explain": "设所求为 x。5x − 2 = 38，等式两边同时加上 2，余下 5x = 40。再同除以 5，代回原情境检查。",
+    "marks": []
+  },
+  {
+    "id": "math.linear-9",
+    "node": "math.linear",
+    "tier": 2,
+    "prompt": "长方形长是宽的 3 倍多 3 厘米，周长 78 厘米。宽多少厘米？填数字。",
+    "answers": [
+      "9"
+    ],
+    "hint": "周长包括两条长和两条宽。",
+    "explain": "设所求为 x。8x + 6 = 78，等式两边同时减去 6，余下 8x = 72。再同除以 8，代回原情境检查。",
+    "marks": []
+  },
+  {
+    "id": "eng.past-10",
+    "node": "eng.past",
+    "tier": 0,
+    "prompt": "Yesterday I ___ (play) chess.",
+    "answers": [
+      "played"
+    ],
+    "hint": "圈定时间线，再看有没有助动词承担时态。",
+    "explain": "规则动词一般加 -ed。",
+    "marks": []
+  },
+  {
+    "id": "eng.past-11",
+    "node": "eng.past",
+    "tier": 0,
+    "prompt": "Last week we ___ (walk) home.",
+    "answers": [
+      "walked"
+    ],
+    "hint": "圈定时间线，再看有没有助动词承担时态。",
+    "explain": "先看时间短语，再检查规则动词的词尾。",
+    "marks": []
+  },
+  {
+    "id": "eng.past-12",
+    "node": "eng.past",
+    "tier": 0,
+    "prompt": "She ___ (live) here in 2010.",
+    "answers": [
+      "lived"
+    ],
+    "hint": "圈定时间线，再看有没有助动词承担时态。",
+    "explain": "以不发音的 e 结尾，过去式只加 d。",
+    "marks": []
+  },
+  {
+    "id": "eng.past-13",
+    "node": "eng.past",
+    "tier": 1,
+    "prompt": "I ___ (carry) a bag yesterday.",
+    "answers": [
+      "carried"
+    ],
+    "hint": "圈定时间线，再看有没有助动词承担时态。",
+    "explain": "辅音字母后面的 y 变成 i 再加 ed。",
+    "marks": []
+  },
+  {
+    "id": "eng.past-14",
+    "node": "eng.past",
+    "tier": 1,
+    "prompt": "We ___ (go) to the park last Sunday.",
+    "answers": [
+      "went"
+    ],
+    "hint": "圈定时间线，再看有没有助动词承担时态。",
+    "explain": "go 的过去式不规则。",
+    "marks": []
+  },
+  {
+    "id": "eng.past-15",
+    "node": "eng.past",
+    "tier": 1,
+    "prompt": "The bus ___ (stop) here yesterday.",
+    "answers": [
+      "stopped"
+    ],
+    "hint": "圈定时间线，再看有没有助动词承担时态。",
+    "explain": "重读闭音节末尾双写 p 再加 ed。",
+    "marks": []
+  },
+  {
+    "id": "eng.past-16",
+    "node": "eng.past",
+    "tier": 2,
+    "prompt": "Did they ___ (buy) books last week?",
+    "answers": [
+      "buy"
+    ],
+    "hint": "圈定时间线，再看有没有助动词承担时态。",
+    "explain": "过去时间由 did 表示，实义动词用原形。",
+    "marks": []
+  },
+  {
+    "id": "eng.past-17",
+    "node": "eng.past",
+    "tier": 2,
+    "prompt": "We did not ___ (see) Mia yesterday.",
+    "answers": [
+      "see"
+    ],
+    "hint": "圈定时间线，再看有没有助动词承担时态。",
+    "explain": "否定句里 did 已经表示过去。",
+    "marks": []
+  },
+  {
+    "id": "eng.past-18",
+    "node": "eng.past",
+    "tier": 2,
+    "prompt": "He walks now, but last year he ___ (ride) a bike.",
+    "answers": [
+      "rode"
+    ],
+    "hint": "圈定时间线，再看有没有助动词承担时态。",
+    "explain": "两段的时间不同，ride 用不规则过去式。",
+    "marks": []
+  },
+  {
+    "id": "math.frac-19",
+    "node": "math.frac",
+    "tier": 0,
+    "prompt": "一张纸均分成 4 份，涂 1 份，涂了几分之几？ 用 a/b 填写。",
+    "answers": [
+      "1/4"
+    ],
+    "hint": "先指出这里的整体是什么，再数相等的份。",
+    "explain": "整体为一张纸。",
+    "marks": []
+  },
+  {
+    "id": "math.frac-20",
+    "node": "math.frac",
+    "tier": 0,
+    "prompt": "绳子平均分 5 段，用掉 2 段，占原长几分之几？ 用 a/b 填写。",
+    "answers": [
+      "2/5"
+    ],
+    "hint": "先指出这里的整体是什么，再数相等的份。",
+    "explain": "分母是相等的总段数。",
+    "marks": []
+  },
+  {
+    "id": "math.frac-21",
+    "node": "math.frac",
+    "tier": 0,
+    "prompt": "一块饼均分 8 份，取 3 份，占几分之几？ 用 a/b 填写。",
+    "answers": [
+      "3/8"
+    ],
+    "hint": "先指出这里的整体是什么，再数相等的份。",
+    "explain": "分子记录取走的份数。",
+    "marks": []
+  },
+  {
+    "id": "math.frac-22",
+    "node": "math.frac",
+    "tier": 1,
+    "prompt": "9 个球中 4 个蓝球，蓝球占几分之几？ 用 a/b 填写。",
+    "answers": [
+      "4/9"
+    ],
+    "hint": "先指出这里的整体是什么，再数相等的份。",
+    "explain": "把全部球看成整体。",
+    "marks": []
+  },
+  {
+    "id": "math.frac-23",
+    "node": "math.frac",
+    "tier": 1,
+    "prompt": "一个月的 7 天观察中，晴 3 天，非晴天占这 7 天的几分之几？ 用 a/b 填写。",
+    "answers": [
+      "4/7"
+    ],
+    "hint": "先指出这里的整体是什么，再数相等的份。",
+    "explain": "非晴天数用总天数减晴天数。",
+    "marks": []
+  },
+  {
+    "id": "math.frac-24",
+    "node": "math.frac",
+    "tier": 1,
+    "prompt": "一根木棒平均切三刀得到等长小段，一段占全长几分之几？ 用 a/b 填写。",
+    "answers": [
+      "1/4"
+    ],
+    "hint": "先指出这里的整体是什么，再数相等的份。",
+    "explain": "三刀产生四段。",
+    "marks": []
+  },
+  {
+    "id": "math.frac-25",
+    "node": "math.frac",
+    "tier": 2,
+    "prompt": "花坛里红花与黄花数量比为 3 比 5，只有这两种花。红花占全部的几分之几？ 用 a/b 填写。",
+    "answers": [
+      "3/8"
+    ],
+    "hint": "先指出这里的整体是什么，再数相等的份。",
+    "explain": "总份数是两种份数之和。",
+    "marks": []
+  },
+  {
+    "id": "math.frac-26",
+    "node": "math.frac",
+    "tier": 2,
+    "prompt": "两条同长彩带，一条全部用掉，另一条只用一半。用掉的占两条总长几分之几？ 用 a/b 填写。",
+    "answers": [
+      "3/4"
+    ],
+    "hint": "先指出这里的整体是什么，再数相等的份。",
+    "explain": "以半条为一份，总共四份。",
+    "marks": []
+  },
+  {
+    "id": "math.frac-27",
+    "node": "math.frac",
+    "tier": 2,
+    "prompt": "5 本书放入 2 本后，新书占现在总本数几分之几？ 用 a/b 填写。",
+    "answers": [
+      "2/7"
+    ],
+    "hint": "先指出这里的整体是什么，再数相等的份。",
+    "explain": "整体是增加后的总数。",
+    "marks": []
+  },
+  {
+    "id": "ch.detail-28",
+    "node": "ch.detail",
+    "tier": 1,
+    "prompt": "“上车前，他把唯一的伞又往妹妹那边推了推。”你觉得他重视什么？用词句解释。",
+    "answers": [],
+    "hint": "从“唯一”和“又”任选一个。",
+    "explain": "可从照顾妹妹、自己可能淋雨等角度阐明词与判断的关系。",
+    "marks": [
+      "提出合理的人物判断",
+      "引用准确细节",
+      "说明细节如何支持判断"
+    ]
+  },
+  {
+    "id": "eng.past-29",
+    "node": "eng.past",
+    "tier": 2,
+    "prompt": "用两句英文写昨天放学后的事，包含明确时间和先后顺序。",
+    "answers": [],
+    "hint": "先写两个动作，再想如何连接。",
+    "explain": "多种表达均可，逐项找原句证据。",
+    "marks": [
+      "交代时间",
+      "两个动作时态合适",
+      "顺序清楚"
+    ]
+  }
+]
