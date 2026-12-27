@@ -17,8 +17,10 @@ import threading
 from . import ROOT, dataset, kb
 from .provider import Provider
 from .packs import verified
+from .conversation import EXAM_PATTERN, prompt as conversation_prompt
 
 PACKS = {p["sha"]: p for p in dataset("packs")}
+CORE = conversation_prompt()
 
 NODES = {n["id"]: n for n in dataset("graph")}
 MATERIALS = kb.sources()
@@ -185,6 +187,13 @@ class Desk(BaseHTTPRequestHandler):
         if not self.host_ok():
             return self.reply({},403)
         route=unquote(urlsplit(self.path).path)
+        if route=="/agent":
+            self.send_response(308)
+            self.send_header("Location","/agent/")
+            self.end_headers()
+            return
+        if route=="/agent/":
+            route="/agent/index.html"
         if route=="/local-capabilities":
             return self.reply({"token":self.server.token,"model":bool(self.server.model),
                                "provider":self.server.provider.label if self.server.provider else "",
@@ -219,7 +228,7 @@ class Desk(BaseHTTPRequestHandler):
         if not path.is_relative_to(ROOT) or not path.is_file():
             return self.reply({},404)
         rel=path.relative_to(ROOT).as_posix()
-        static = rel in ("index.html","coach.html","guide.html","examples/fractions.pdf",
+        static = rel in ("index.html","coach.html","guide.html","examples/fractions.pdf","agent/CK12.md","agent/index.html","agent/copy.js",
                          "skills/ck12/assets/lab.html","skills/ck12/assets/linear.xlsx","skills/ck12/assets/linear.pptx")
         public_folder = rel.startswith(("assets/","read/","examples/"))
         if not static and not (public_folder and path.suffix in {".html",".js",".css",".png",".gz"}):
@@ -239,18 +248,37 @@ class Desk(BaseHTTPRequestHandler):
             body=json.loads(self.rfile.read(size))
             if not isinstance(body,dict) or not all(isinstance(v,str) for v in body.values()):
                 return self.reply({},400)
-            if STOP.search(re.sub(r"\s","",str(body))):
+            # The fixed system policy itself names danger signals. Exclude only
+            # that exact prefix, never student content, from the safety scan.
+            personal=self.path=="/personal" and self.server.provider
+            inspect={k:v for k,v in body.items() if k!="messages" or not personal}
+            if any(STOP.search(re.sub(r"\s","",v)) for v in inspect.values()):
                 return self.reply({"stop":True})
-            if self.path=="/personal" and self.server.provider:
+            if personal:
                 provider=self.server.provider
                 if body.get("test")=="yes":
                     provider.test()
                     return self.reply({"reply":"OK"})
                 if NODES[body["node"]]["stage"]=="小学" and body.get("adult")!="yes":
                     return self.reply({},403)
-                messages=json.loads(body["messages"])
-                if STOP.search(re.sub(r"\s","",str(messages))):
-                    return self.reply({"stop":True})
+                try:
+                    messages=json.loads(body["messages"])
+                except json.JSONDecodeError:
+                    if STOP.search(re.sub(r"\s","",body["messages"])):
+                        return self.reply({"stop":True})
+                    raise
+                if not isinstance(messages,list) or not messages:
+                    return self.reply({},400)
+                for i,msg in enumerate(messages):
+                    if not isinstance(msg,dict) or not isinstance(msg.get("content"),str):
+                        return self.reply({},400)
+                    value=msg["content"]
+                    if i==0 and msg.get("role")=="system":
+                        value=value.removeprefix(CORE)
+                    if STOP.search(re.sub(r"\s","",value)):
+                        return self.reply({"stop":True})
+                if re.search(EXAM_PATTERN,re.sub(r"\s","",messages[-1]["content"])):
+                    return self.reply({"exam":True})
                 if self.server.guided:
                     node=NODES[body["node"]]
                     if body.get("topic"):
@@ -262,6 +290,8 @@ class Desk(BaseHTTPRequestHandler):
                 return self.reply({"pages":lookup(self.server.root,body["term"].strip()[:64],
                                   body.get("book") or None,NODES.get(body.get("node")))})
             if self.path=="/coach" and self.server.model:
+                if any(re.search(EXAM_PATTERN,re.sub(r"\s","",body[k])) for k in ("question","attempt")):
+                    return self.reply({"exam":True})
                 n=NODES[body["node"]]
                 if n["stage"]=="小学" and body.get("adult")!="yes":
                     return self.reply({},403)

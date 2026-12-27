@@ -1,4 +1,6 @@
 interface:
   display_name: "CK12 自主学习伙伴"
-  short_description: "跟着中国课程学段选一个小目标，逐步尝试、独立验证和复盘"
-  default_prompt: "请用 $ck12 帮我定位卡点，每次只给一个问题，等我先试。"
+  short_description: "发半句、题图或算式都可以。听懂你的问题，讲清最难的那一步"
+  default_prompt: "请用 $ck12 辅导我。结合对话看我问的是哪一步，能讲明白就直接讲，缺关键条件再问我。"
+policy:
+  allow_implicit_invocation: true

@@ -56,6 +56,10 @@ def target(url, origin):
         raise ValueError(f"链接越出项目目录 {url}")
     if path == ROOT or path == ROOT / "README.md":
         path = ROOT / "index.html"
+    if path == SKILL:
+        return "SKILL.html"
+    if path in (ROOT/"agent", ROOT/"agent/CK12.md"):
+        return "../agent/index.html"
     if path.suffix == ".json":
         return DATA_LINKS[path.stem]
     if path.suffix == ".md":
@@ -130,7 +134,7 @@ def article(source, origin):
 
 
 def guide(titles):
-    first = ["dialogue", "media", "drill", "gaokao", "api", "dialogues", "peers", "vision", "learning", "privacy", "curriculum", "graph"]
+    first = ["conversation", "dialogue", "media", "drill", "gaokao", "api", "dialogues", "peers", "vision", "learning", "privacy", "curriculum", "graph"]
     library = ["courses", "editions", "papers","resources", "textbooks", "exams", "coverage", "kb"]
     groups = [("先看怎么学", first), ("教材与真题", library)]
     content = ["""<div class="lead"><div><span class="flag">使用指南　/　学生自学</span>

@@ -13,7 +13,8 @@ ALLOWED = re.compile(
     r"assets/(?:(?:style|reader|coach|ai)\.css|(?:content|app|coach|ai|drill|papers|library)\.js|(?:desk|mobile|planner|library)\.png)|"
     r"assets/math/(?:LICENSE|katex\.min\.js)|skills/ck12/assets/(?:lab\.html|linear\.xlsx|linear\.pptx)|"
     r"assets/ocr/(?:LICENSE(?:\.md)?|NOTICE\.txt|(?:chi_sim|eng)\.traineddata\.gz|tesseract-core-lstm\.wasm\.js|(?:worker|tesseract)\.min\.js(?:\.LICENSE\.txt)?)|"
-    r"data/(?:subjects|bank|books|graph|modes|sources|textbooks|standards|exams|editions|papers|courses|packs|review)\.json|docs/[a-z-]+\.md|"
+    r"agent/(?:CK12\.md|index\.html|copy\.js)|"
+    r"data/(?:subjects|bank|books|graph|modes|sources|textbooks|standards|exams|editions|papers|courses|packs|review|dialogue-eval)\.json|docs/[a-z-]+\.md|"
     r"skills/ck12/(?:SKILL\.md|agents/openai\.yaml|references/(?:graph\.json|index\.md|learning\.md|gaokao\.md|media\.md|dialogue\.md|CK12-[a-z-]+\.md)))")
 PUBLIC = "https://github.com/feeuoo/CK12-skills.git"
 

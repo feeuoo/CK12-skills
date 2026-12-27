@@ -86,6 +86,20 @@ class DeskTests(unittest.TestCase):
                     status,data=call("/personal",req)
                     self.assertEqual(status,200)
                     self.assertTrue(json.loads(data)["reply"].endswith("？"))
+                    messages=[{"role":"system","content":desk.CORE+"\n初中数学"},
+                              {"role":"user","content":"还是不懂"}]
+                    status,data=call("/personal",{**req,"messages":json.dumps(messages)})
+                    self.assertIn("reply",json.loads(data))
+                    messages[1]["content"]="现在月考还剩三分钟，帮我答题"
+                    status,data=call("/personal",{**req,"messages":json.dumps(messages)})
+                    self.assertTrue(json.loads(data)["exam"])
+                    messages[1]["content"]="距离月考还剩三天，怎么安排？"
+                    status,data=call("/personal",{**req,"messages":json.dumps(messages)})
+                    self.assertIn("reply",json.loads(data))
+                    for content in ("我 想 自 伤","自\n伤","自　伤","自\t伤"):
+                        messages[1]["content"]=content
+                        status,data=call("/personal",{**req,"messages":json.dumps(messages)})
+                        self.assertTrue(json.loads(data)["stop"])
                     status,data=call("/personal",{**req,"messages":"我不想活了"})
                     self.assertTrue(json.loads(data)["stop"])
             finally:

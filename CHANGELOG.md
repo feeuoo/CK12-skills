@@ -1,5 +1,10 @@
 # 版本记录
 
+## v0.3.1　从学生自己的问题开始
+
+- 新增[一页对话入门](docs/conversation.md)，分别说明 Codex 和 Kimi Code CLI 的技能用法。在普通 Kimi 聊天等未加载技能的对话中，可以发送[单文件指南](agent/CK12.md)或使用[复制页](https://feeuoo.github.io/CK12-skills/agent/)。
+- 首页将对话放在首位，保留学习桌、刷题、拍题、个人 API 和资料库入口。示例演示怎样让 AI 只核对一步，再由学生独立订正和换题检验。
+
 ## v0.3.0　按知识点刷题，带着自己的思路问 AI
 
 - [AI 辅导](skills/ck12/references/dialogue.md)根据学生的原话区分概念不清、步骤出错和需要换一种表达的情形。新增[图文辅导示例](skills/ck12/references/media.md)，可动手试分数、一次函数、英语衔接和阅读证据。一次函数另附[公式探究表](skills/ck12/assets/linear.xlsx)与[可编辑课件](skills/ck12/assets/linear.pptx)。

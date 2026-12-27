@@ -1,10 +1,12 @@
 # CK12-skills　先让我试一步
 
-**[打开在线学习桌](https://feeuoo.github.io/CK12-skills/?lang=zh)**　·　**[直接刷题](https://feeuoo.github.io/CK12-skills/index.html#drill)**　·　**[拍题辅导](https://feeuoo.github.io/CK12-skills/coach.html)**　·　[个人 API 设置](https://feeuoo.github.io/CK12-skills/read/api.html)　·　[查教材、真题与课程](https://feeuoo.github.io/CK12-skills/index.html#library)　·　[在线指南](https://feeuoo.github.io/CK12-skills/guide.html)
+**有问题就直接问。** 在已安装 CK12 的 Codex 里，说出你不懂的地方。Kimi Code CLI 装好后可用 `/skill:ck12` 加上问题。普通 Kimi 聊天或其他对话工具里也可以先问一句，想按 CK12 的方式继续时再发[单文件对话指南](agent/CK12.md)。
+
+**[一分钟学会怎么问](docs/conversation.md)**　·　[Codex 与 Kimi Code CLI 技能文件夹](skills/ck12)　·　[复制 CK12 对话指南](https://feeuoo.github.io/CK12-skills/agent/)
 
 **小学打基础，初中查漏补缺，高中面向高考练独立推理和迁移。** [进入高中九科专项](https://feeuoo.github.io/CK12-skills/#exam)，按自己的实际选科练习。
 
-![状态](https://img.shields.io/badge/状态-试用版_0.3.0-14604C)
+![状态](https://img.shields.io/badge/状态-试用版_0.3.1-14604C)
 ![课程](https://img.shields.io/badge/课程-中国国家课程导航-175456)
 ![部署](https://img.shields.io/badge/部署-离线练习与在线对话-B35527)
 [![许可](https://img.shields.io/badge/许可-查看权利说明-6D644C)](LICENSE)
@@ -14,6 +16,8 @@
 > **学生**　我写了 3x−4＝11，下一行是 3x＝7。哪里出了问题？<br>
 > **CK12**　你想让左边只剩 3x。要抵消 −4，等号两边应该同时做什么？<br>
 > **学生**　我刚才只想着移项，忘了两边要一起变。我再算一遍。
+
+**需要练习或查资料时再打开网页。** [在线学习桌](https://feeuoo.github.io/CK12-skills/?lang=zh)　·　[直接刷题](https://feeuoo.github.io/CK12-skills/index.html#drill)　·　[拍题辅导](https://feeuoo.github.io/CK12-skills/coach.html)　·　[个人 API 设置](https://feeuoo.github.io/CK12-skills/read/api.html)　·　[查教材、真题与课程](https://feeuoo.github.io/CK12-skills/index.html#library)　·　[在线指南](https://feeuoo.github.io/CK12-skills/guide.html)
 
 ![CK12 学习桌实机截图，学生选择学段、知识点和提示方式](assets/desk.png)
 
@@ -104,11 +108,13 @@ flowchart LR
 
 ## 快速开始
 
-**想直接问 AI**　进入学习桌或拍题页，点「问 AI · 个人 API」，选择服务商和账户可用的模型，测试连接。核对将发送的文字，确认后追问。公网站点不预置密钥。长期凭证推荐使用[本机服务](https://feeuoo.github.io/CK12-skills/read/api.html)。
+**先在对话里试一次**　按[对话入门](docs/conversation.md)选用已安装的 CK12 或[单文件指南](agent/CK12.md)。可以直接问“这个符号是什么意思？”或“能换个例子讲吗？”用现有对话工具时，无需在学习桌另配 API。小学使用开放式生成须有家长或教师在场指导。
+
+**想在网页里问 AI**　进入学习桌或拍题页，点「问 AI · 个人 API」，选择服务商和账户可用的模型，测试连接。核对将发送的文字，确认后追问。公网站点不预置密钥。长期凭证推荐使用[本机服务](https://feeuoo.github.io/CK12-skills/read/api.html)。
 
 **只想现在练一题**　[下载](https://github.com/feeuoo/CK12-skills/archive/refs/heads/main.zip)后完整解压，双击 `index.html`。不需要账号、模型或 Python。先选学段、学科和目标，再尝试、看提示或换题。固定练习不调用外部服务。原站资料需要联网。
 
-**想与 AI 一起学**　展开「带一道自己的题来问 AI」，写下脱敏题目和尝试，选择任务，点「生成对话提示词」。核对后粘贴到获准使用的对话工具。小学使用开放式生成须有家长或教师在场指导。也可以在支持技能的客户端安装整个 [skills/ck12](skills/ck12) 文件夹。
+**想让网页帮忙整理问题**　展开「带一道自己的题来问 AI」，写下脱敏题目和尝试，选择任务，点「生成对话提示词」。核对后粘贴到获准使用的对话工具。支持技能的客户端也可安装整个 [skills/ck12](skills/ck12) 文件夹。
 
 **电脑上已有 Python**　在仓库根目录运行下列命令。最后一条只显示组卷方案，确认后再追加 `--confirm`。
 

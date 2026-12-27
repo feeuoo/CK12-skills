@@ -35,6 +35,11 @@ def exercise(p, url, model, library):
     p.wait_for_selector("#practice",timeout=55000)
     print(p.inner_text("#strategy"),p.inner_text("#ask"),flush=True)
     assert ("本机 AI" in p.inner_text("#strategy"))==model
+    p.evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.copiedText=t}})")
+    p.click("#handoff")
+    p.click("#copy")
+    assert "3x=7" in p.evaluate("window.copiedText || ''")
+    assert p.is_visible("#practice") and p.input_value("#question")=="3x - 4 = 11"
     def reply(s):
         p.fill("#reply",s)
         p.click("#next")

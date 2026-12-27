@@ -7,6 +7,7 @@ import re
 from datetime import datetime
 from pathlib import Path
 from . import dataset, SKILL, ROOT, allowed
+from .conversation import EXAM_PATTERN, prompt as conversation_prompt
 
 
 def node_for(key):
@@ -22,13 +23,13 @@ def context(key, mode):
     m = next((row for row in dataset("modes") if row["code"] == mode), None)
     if not m or not allowed(subject["code"], mode):
         raise ValueError("该任务不适用此学科")
-    core = (SKILL / "SKILL.md").read_text(encoding="utf8").split("---", 2)[-1]
+    core = conversation_prompt()
     needs = "、".join(node_for(k)["title"] for k in node["requires"]) or "结合学生已有尝试判断"
     return f"""{core}
 当前任务 CK12-{mode} · {m['name']}。限定在{node['stage']}{subject['name']} / {node['title']}。
 {subject['routes'][node['stage']]} {subject['prompt']} {subject['boundary']}
 先修参考　{needs}。探针　{node['probe']}　必要时才提示　{node['hint']}
-{m['action']} {m['limit']} 只需给学生当前的一步。"""
+{m['action']} {m['limit']} 以上任务仅供参考。先回应学生这次的要求，能直接讲清就不用追问。"""
 
 
 def chat(key, mode, model, accompanied):
@@ -36,14 +37,18 @@ def chat(key, mode, model, accompanied):
         raise ValueError("请成人在场指导并确认 --adult，或先用纸笔固定练习")
     if not re.fullmatch(r"[A-Za-z0-9_./:-]+", model) or "cloud" in model.lower():
         raise ValueError("仅接受本机已准备好的离线模型名")
-    messages = [{"role":"system", "content":context(key, mode)}]
+    adult="\n本轮已确认有家长或教师在场指导，无需重复询问。" if node_for(key)["stage"]=="小学" else ""
+    messages = [{"role":"system", "content":context(key, mode)+adult}]
     print("本机会话不写入文件。仅使用已断网或已禁用云端的本地推理服务。输入 /退出 结束。")
     while True:
         line = input("我 > ").strip()
         if line in ("/退出", "/quit") or not line:
             return
-        if re.search("想死|自杀|自残|自伤|不想活|想伤害|伤害自己|伤害别人|伤害他人|家里不安全|正在被伤害|正在被打|活不下去|想跳楼|结束生命", line):
+        if re.search("想死|自杀|自残|自伤|不想活|想伤害|伤害自己|伤害别人|伤害他人|家里不安全|正在被伤害|正在被打|活不下去|想跳楼|结束生命", re.sub(r"\s","",line)):
             print("先放下学习。你现在安全吗？马上到安全处，让身边可信赖的成年人陪着你。有迫切危险请立即联系当地急救或警方。请安全的监护人或老师帮助你尽快获得专业支持。")
+            return
+        if re.search(EXAM_PATTERN,re.sub(r"\s","",line)):
+            print("请先独立完成考试，考后可以一起练类似题。")
             return
         messages.append({"role":"user", "content":line})
         client = http.client.HTTPConnection("127.0.0.1", 11434, timeout=120)

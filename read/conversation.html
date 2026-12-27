@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>有一道题想问？就从这句话开始 · CK12 学习指南</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/reader.css"></head>
+<body id="top"><header><div class="wrap bar">
+<a class="logo" href="../index.html">CK<span>12</span> <small>学习桌</small></a>
+<nav aria-label="主导航"><a href="../index.html#learn">自主练习</a>
+<a href="../coach.html">拍题辅导</a><a href="../index.html#library">资料库</a>
+<a class="active" href="../guide.html">使用指南</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../guide.html">使用指南</a>　/　有一道题想问？就从这句话开始</p>
+<div class="reading"><article class="sheet"><h1>有一道题想问？就从这句话开始</h1>
+<blockquote>
+<p>我算到 3x − 4 = 11，下一行写了 3x = 7。能帮我看看这一步吗？先别往下算。</p>
+</blockquote>
+<p>把这句换成自己的问题就行。知道卡在哪里，贴出那两行。连题意都没读懂，也可以直接说“这句话是什么意思？”</p>
+<h2 id="s1">选一个对话入口</h2>
+<p><strong>Codex</strong>　装好 CK12 后，直接说出问题。若没有用上 CK12，就在技能列表中选中它。Codex CLI 或 IDE 扩展也可以输入 <code>$ck12</code> 选中技能。还没安装时，可请家长按 <a href="https://developers.openai.com/codex/skills/">Codex 的技能说明</a>把<a href="SKILL.html">完整的 ck12 文件夹</a>放到 <code>~/.agents/skills/ck12</code>。</p>
+<p><strong>普通 Kimi 聊天或其他未加载技能的对话</strong>　可以先说“我卡在第二行，只给一个提示”。想用 CK12 的完整对话指引时，把<a href="../agent/index.html">单文件指南</a>作为附件发到这次对话，或<a href="../agent/index.html">打开复制页</a>复制到聊天框，再说“请按 CK12 指南辅导我”。读附件、看图和生成文件取决于当前工具。</p>
+<p><strong>Kimi Code CLI</strong>　按<a href="https://www.kimi.com/code/docs/kimi-code-cli/customization/skills.html">官方技能说明</a>复制完整的 <code>ck12</code> 文件夹到默认位置 <code>~/.kimi-code/skills/ck12</code>，重新打开会话，输入 <code>/skill:ck12 为什么等式两边要同时加 4？</code>。</p>
+<p>这里的 <code>~</code> 表示你的用户主目录。需要安装时，先<a href="https://github.com/feeuoo/CK12-skills/archive/refs/heads/main.zip">下载并解压学习包</a>，找到 <code>skills/ck12</code>，保留里面的子文件夹。</p>
+<h2 id="s2">你可以随时改变讲法</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想做什么</th>
+<th>可以这样说</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小学，想看图</td>
+<td>“我和妈妈一起看。两张一样大的饼，一张平分成六份，一张平分成四份。为什么六分之一更小？画给我看吧。”</td>
+</tr>
+<tr>
+<td>初中，想自己改</td>
+<td>“我写了 She went there yesterday. 如果把 yesterday 换成 every day，先让我说说动词怎么改。”</td>
+</tr>
+<tr>
+<td>高中，想弄懂条件</td>
+<td>“我把不等式两边都除以 x。题里没说 x 是正是负。能给一个让我发现问题的例子吗？”</td>
+</tr>
+<tr>
+<td>拍题时怕看错</td>
+<td>“请先读出我圈的式子。看不清的符号留空，等我确认再讲。”</td>
+</tr>
+</tbody>
+</table></div>
+<p>上面那道方程可以这样接着聊。</p>
+<blockquote>
+<p><strong>CK12</strong>　你想让左边只剩 3x。给 −4 加上多少能得到 0？&lt;br&gt;
+<strong>我</strong>　加 4。那右边也加 4，变成 15。&lt;br&gt;
+<strong>CK12</strong>　对。现在你自己算出 x，再代回原式看看。&lt;br&gt;
+<strong>我</strong>　x = 5，代回去是 15 − 4 = 11。换一道题考我，这回先别提示。</p>
+</blockquote>
+<p>想留给明天复习，就说“把我改对的那一步和下次要检查的地方写成两行，我自己保存”。想找原卷或多做几题，再打开<a href="../index.html#library">资料库</a>或<a href="../index.html#drill">真题练习</a>。</p>
+<p>小学阶段请家长或老师在场指导。遵守学校和平台的使用要求，正式考试时独立作答。发图前裁掉姓名、学校、考号和人脸。AI 也会看错题，结论有疑问时请对照原题和教材。</p>
+</article><aside class="sections"><strong>本页目录</strong><a href="#s1">选一个对话入口</a><a href="#s2">你可以随时改变讲法</a></aside></div></main>
+<footer class="wrap line"><a href="../guide.html">指南目录</a>
+<a href="#top">回到顶部 ↑</a><a href="../index.html">返回学习桌</a></footer>
+</body></html>

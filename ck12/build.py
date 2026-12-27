@@ -3,6 +3,7 @@ import json
 import re
 from . import ROOT, SKILL, dataset, allowed
 from .catalog import records
+from . import conversation
 
 REF = SKILL / "references"
 
@@ -65,7 +66,9 @@ def build():
 **家庭边界**　小学开放式生成由成人在场指导。家长可协助确认材料、约定陪伴或复核，尊重学生拒绝记录的选择。只分享学生愿意分享的下一步，不转发谈话、个人信息或情绪记录。""")
     write(REF / "index.md", "\n".join(text))
     write(REF / "graph.json", json.dumps(data["graph"], indent=2, ensure_ascii=False))
-    data["core"] = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[-1].strip()
+    conversation.render(ROOT,write)
+    data["core"] = conversation.prompt()
+    data["examPattern"] = conversation.EXAM_PATTERN
     data["sources"] = list(records().values())
     data["packs"] = dataset("packs")
     data["review"] = dataset("review")

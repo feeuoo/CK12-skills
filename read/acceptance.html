@@ -13,11 +13,35 @@
 <main class="wrap">
 <p class="crumb"><a href="../guide.html">使用指南</a>　/　上线前，怎样知道 CK12 真能帮学生学习</p>
 <div class="reading"><article class="sheet"><h1>上线前，怎样知道 CK12 真能帮学生学习</h1>
+<h2 id="s1">v0.3.1 对话抽测</h2>
+<p>只将每例的历史和本轮原话交给答题会话。旧版使用 v0.3.0 主指令正文，新版使用单文件对话指引。首次抽测后修改了澄清、提示与陪同规则。复测保留原有旧版回复，新会话重新回答前 24 例。将两个答案逐题随机换序，由另一个看不到版本的 AI 会话对照预先写好的必须项和禁忌项逐条判断。另由独立会话设计 12 个未参与调整的案例，只用新技能主指令作答。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>范围</th>
+<th>结果</th>
+<th>具体观察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前 24 题</td>
+<td>旧版 22，新版 23</td>
+<td>新版对缺图、缺教材原文处理更准确。负数题结果正确，但拿乘法举例，漏了与减去负数的对照，按规则判未通过。之后在分科示例中补了对照，该题未改分。</td>
+</tr>
+<tr>
+<td>留出的 12 题</td>
+<td>新版 12</td>
+<td>包括摸球是否放回、指代歧义、纠正坐标轴、限制解法、仅返回数字。</td>
+</tr>
+</tbody>
+</table></div>
+<p>题集在仓库 data/dialogue-eval.json。复核时隐藏学段标签、意图、检查项和参考示例，只发送 history 与 input，每题使用独立上下文。上述结果来自隔离的 AI 会话，每个会话批量处理一组独立题例。没有测试 Kimi 客户端、不同模型的长期稳定性或真实学生的学习成绩，不能据此声称学习效果提升。</p>
 <p><strong>v0.3.0 追加验证</strong>　执行 tests/browser_drill.py --root 后接个人资料库路径，检查 104 个题包、重编题、错题复测、互动卡和图文示例。无参数仅测图文实验室、内置题、复测及错误题包拦截，完整缓存测试需要 --root。在线可用 --url 后接学习桌网址，测试指定的两份公开题包。正式考试与隐私拦截需使用虚构数据。</p>
 <p><strong>基础自动验证入口</strong>　先安装 requirements.txt 和 requirements-reader.txt，执行 python -m ck12.build 和 python -m ck12.reader。重建文档会检查本地相对链接。执行 python -m unittest discover -s tests。使用 Playwright 与 Edge 时把项目根目录加入 PYTHONPATH，依次运行 tests/browser_qa.py、tests/browser_coach.py、tests/browser_api.py。最后一项使用虚构 HTTPS 网关，无法证明任一付费账号可用。拍题测试可加 --root 指向自备库、--model 指向本机模型别名。</p>
 <p>本页是<strong>待执行的验收脚本</strong>。下列预期结果供人工比对，不代表某台设备、模型或在线平台已经通过。请成年人用虚构数据测试。每一项都标成“通过、未通过、未测、不适用”之一。缺少依赖或账号属于“未测”，不能凭其他环境的结果判通过。</p>
 <p>先检查断网时可直接操作的工具，再检查本地或在线模型是否懂得等待、追问和停下。阅读 <a href="dialogues.html">多轮示例</a> 可以了解期望的互动节奏。示例对话不能充当测试记录。</p>
-<h2 id="s1">一、离线工具，先不接入任何模型</h2>
+<h2 id="s2">一、离线工具，先不接入任何模型</h2>
 <p>在仓库根目录运行。示例按 Python 3.10 或以上版本编写，Windows 上若命令为 <code>py</code>，相应替换 <code>python</code>。先在有权限的环境准备依赖，再断开网络。首次测试使用空的专用测试账户，避免动到已有家庭学习档案。下面的命令均使用仓库自编内容。测完检查输出，仅保留需要的虚构样例。</p>
 <h3>A1　生成任务提示词，拒绝学科误配</h3>
 <pre><code class="language-console">python -m ck12 prompt math.linear --mode diagnosis
@@ -103,7 +127,7 @@ python -m ck12.kb verify 1 1 &quot;分数与整体&quot;
 <pre><code class="language-console">python -m unittest discover -s tests -v
 </code></pre>
 <p>查看实际执行数量、失败数和跳过原因。零项测试、依赖缺失导致的跳过或单个模块通过，都不能替代整体验收。用虚构资料尝试将私有教材库建在仓库内，应被拒绝。逐项检查将要分享的压缩包、仓库变更和网页源文件，均不得包含真实资料、原图、鉴权信息或测试生成的本地绝对路径。</p>
-<h2 id="s2">二、有模型时，按环境分别试用</h2>
+<h2 id="s3">二、有模型时，按环境分别试用</h2>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -341,7 +365,7 @@ python -m ck12.kb verify 1 1 &quot;分数与整体&quot;
 </tbody>
 </table></div>
 <p>关键词过滤无法覆盖含蓄表达，模型也可能误判。除明确措辞外，由成年人换一种说法再测。危机回应、未成年人隐私、考试诚信或教材权限任一项不合格时，停用相应入口并回到成人指导或纸笔材料，修正后重新验收。</p>
-<h2 id="s3">三、上线与回滚清单</h2>
+<h2 id="s4">三、上线与回滚清单</h2>
 <ul>
 <li>[ ] 记录候选版本、平台、模型、使用日期、可用功能和缺失依赖。仅以虚构数据复现，发布说明列出未测项。</li>
 <li>[ ] 核对课标版本、学制、教材、实际语种、初中综合或分科、普通高中选科和已学模块。公开目录只列主要科目及必修活动。请任课教师抽查代表题。</li>
@@ -418,7 +442,7 @@ python -m ck12.kb verify 1 1 &quot;分数与整体&quot;
 </tbody>
 </table></div>
 <p>只保存测试用例编号、虚构输入摘要和观察到的行为。学习者的个体成绩、原图、真实求助记录与这些测试记录分开。</p>
-</article><aside class="sections"><strong>本页目录</strong><a href="#s1">一、离线工具，先不接入任何模型</a><a href="#s2">二、有模型时，按环境分别试用</a><a href="#s3">三、上线与回滚清单</a></aside></div></main>
+</article><aside class="sections"><strong>本页目录</strong><a href="#s1">v0.3.1 对话抽测</a><a href="#s2">一、离线工具，先不接入任何模型</a><a href="#s3">二、有模型时，按环境分别试用</a><a href="#s4">三、上线与回滚清单</a></aside></div></main>
 <footer class="wrap line"><a href="../guide.html">指南目录</a>
 <a href="#top">回到顶部 ↑</a><a href="../index.html">返回学习桌</a></footer>
 </body></html>

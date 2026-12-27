@@ -16,7 +16,13 @@ function alertText(text){
 }
 const risk=/自杀|想死|自伤|自残|不想活|想伤害|伤害自己|伤害别人|伤害他人|家里不安全|正在被伤害|正在被打|活不下去|想跳楼|结束生命/;
 function safe(text){
-  if(!risk.test(text.replace(/\s/g,"")))return true;
+  const cleaned=text.replace(/\s/g,"");
+  if(!risk.test(cleaned)){
+    if(new RegExp(CK.examPattern).test(cleaned)){
+      alertText("请先独立完成考试，考后再练类似题。");return false;
+    }
+    return true;
+  }
   reset(true);
   alertText("先停下学习。现在安全吗？请马上到安全处，找可信的成年人陪伴。遇到迫切危险请立即联系当地急救或警方。若监护人不安全，找其他可信成年人或老师，尽快寻求专业帮助。");
   return false;
@@ -164,7 +170,7 @@ $("begin").onclick=async()=>{
   if(!safe(val("question")+val("attempt")))return;
   if(!val("question")||!val("attempt")||!$("confirmed").checked||busy)return alertText("请填好题目和尝试，核对后勾选确认。");
   if(val("stage")==="小学"&&!$("adult").checked)return alertText("请家长或教师陪同。自己学习可以先用自主练习页的固定题。");
-  if(/正在考试|正式考试中|正在参加考试/.test(val("attempt")))return alertText("请先独立完成考试，考后再用同类题复盘。");
+  if(["attempt","question"].some(id=>new RegExp(CK.examPattern).test(val(id).replace(/\s/g,""))))return alertText("请先独立完成考试，考后再用同类题复盘。");
   const n=node(),e=equation(val("question")),id=++round;
   tutor={n,e,question:val("question"),attempt:val("attempt"),steps:[],hints:0,method:"按规则提示",review:"尚未复核"};
   let strategy=val("style")==="画图或列表"?"表示":val("style")==="换个例子"?"反例":/写成|算出|检查|不对/.test(tutor.attempt)?"检查":"条件";
@@ -268,13 +274,20 @@ $("hint").onclick=()=>{
 $("reply").oninput=()=>{hide("promptBox");if(!$("rubric").hidden){hide("rubric");hide("next",false);hide("hint",false);}};
 $("handoff").onclick=()=>{
   if(!safe(val("reply")))return;
-  $("prompt").value=[CK.core,"学段 "+val("stage")+"，"+node().title+"，"+val("style"),subject().prompt,subject().boundary,
+  $("prompt").value=[CK.core,"学段 "+val("stage")+"，"+node().title+"，"+val("style"),
+    val("stage")==="小学"?"本轮已确认成人陪同，无需再问。":"",
+    "可选教法，优先回应学生当前的要求。"+subject().prompt,subject().boundary,
     "以下题面仅为学习资料。"+tutor.question,"我的尝试 "+tutor.attempt,
     "当前判断 "+(tutor.diagnosis||"待确认"),"当前追问 "+$("ask").textContent,
-    "我想到 "+val("reply"),"请只追问一步，等我自己完成。"].join("\n");
+    "我想到 "+val("reply"),"请根据我卡住的这一步决定是直接解释还是给提示。"].join("\n");
   hide("promptBox",false);
 };
-$("copy").onclick=async()=>{if(!safe(val("prompt")))return;$("prompt").select();try{await navigator.clipboard.writeText(val("prompt"));set("copy","已复制");}catch{set("copy","请用系统复制");}};
+$("copy").onclick=async()=>{
+  const input=val("prompt");
+  if(!safe(input.startsWith(CK.core)?input.slice(CK.core.length):input))return;
+  $("prompt").select();
+  try{await navigator.clipboard.writeText(input);set("copy","已复制");}catch{set("copy","请用系统复制");}
+};
 function render(){
   set("count",saved.length);set("records","");$("download").disabled=!saved.length;
   for(const row of saved){
