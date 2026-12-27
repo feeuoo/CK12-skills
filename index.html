@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
 <title>CK12 学习桌</title><link href="assets/style.css" rel="stylesheet">
-<script defer src="assets/content.js"></script><script defer src="assets/app.js"></script></head>
+<script defer src="assets/content.js"></script><script defer src="assets/app.js"></script><link rel="stylesheet" href="assets/ai.css"><script defer src="assets/ai.js"></script></head>
 <body><header><div class="wrap bar"><a class="logo" href="#learn">CK<span>12</span> <small>学习桌</small></a>
-<nav><a href="#learn">自主练习</a><a href="#log">错题与复盘</a><a href="#plan">计划与打卡</a><a href="#library">资料库</a></nav></div></header>
+<nav><a href="#learn">自主练习</a><a target="_blank" rel="noopener" href="coach.html">拍题辅导</a><a href="#exam">高中备考</a><a href="#log">错题与复盘</a><a href="#plan">计划与打卡</a><a href="#library">资料库</a><a target="_blank" rel="noopener" href="guide.html">使用指南</a></nav></div></header>
 <main class="wrap">
 <section id="learn">
 <div class="lead"><div><span class="flag">自主练习　/　一次一步</span><h1>今天，想弄懂哪一步？</h1></div><div id="memory" class="status">仅本次会话</div></div>
-<div class="choices"><label>学段<select id="stage"><option>小学</option><option selected>初中</option><option>普高</option><option>中职</option></select></label><label>学科<select id="subject"></select></label><label>学习目标<select id="topic"></select></label><label>AI 任务<select id="mode"></select></label></div>
+<div class="choices"><label>学段<select id="stage"><option>小学</option><option selected>初中</option><option value="普高">高中</option></select></label><label>学科<select id="subject"></select></label><label>学习目标<select id="topic"></select></label><label>AI 任务<select id="mode"></select></label></div>
 <p id="route" class="note"></p>
 <div class="grid"><article class="sheet">
-<div class="line"><span id="tag" class="flag"></span><button id="swap" class="light">换一道</button></div>
+<div class="line"><span id="tag" class="flag"></span><a target="_blank" rel="noopener" href="coach.html">拍照或输入自己的题 ↗</a><button id="swap" class="light">换一道</button></div>
 <h2 id="question"></h2><p id="hint" class="call" hidden></p>
-<details id="personal"><summary>带一道自己的题来问 AI</summary><label>请先隐去身份信息，题目只用于生成对话提示词<textarea rows="2" id="own" placeholder="输入你有权使用的题目或简述困惑。"></textarea></label></details>
+<details id="personal"><summary>带一道自己的题来问 AI</summary><label>请先隐去身份信息，题目用于生成提示词，可预览后发给 AI<textarea rows="2" id="own" placeholder="输入你有权使用的题目或简述困惑。"></textarea></label></details>
 <label>我的尝试<textarea rows="3" id="answer" placeholder="先写第一步，或说说卡在哪里。请勿输入个人信息。"></textarea></label>
 <div class="line"><button id="showHint" class="light">给我一点提示</button><button id="check">检查这一步</button></div>
 <div id="response" class="reply" aria-live="polite"></div>
@@ -27,9 +27,15 @@
 <div id="needs"></div>
 </div><div class="side"><h3>和 AI 接着学</h3><p id="modeHelp"></p>
 <label id="adultLine" hidden><input id="adult" type="checkbox"> 已有家长或教师在场指导</label>
-<button id="copy">生成对话提示词 ↗</button><p class="note">本页不联网调用模型。先检查内容，再复制到获准使用的 AI。</p>
+<button type="button" id="aiOpen">问 AI · 个人 API</button> <button class="light" id="copy">生成对话提示词 ↗</button><p class="note">也可以复制提示词。只有在 AI 面板中确认发送，才会将预览文字交给所选服务。</p>
 </div></aside></div>
 <div id="dialog" class="sheet" hidden><label>将以下内容发给 AI，接着说你的思路<textarea id="prompt" rows="9" readonly></textarea></label><button id="copyText">复制</button> <span id="copied"></span></div>
+</section>
+<section id="exam" hidden>
+<div class="lead"><div><span class="flag">高中备考　/　九科分层练习</span><h1>今天要突破哪一道关？</h1></div><a href="read/gaokao.html" target="_blank" rel="noopener">从小学到高中，怎样准备 ↗</a></div>
+<p>先选一门你在学的科目。基础题检查概念，独立题检查依据，迁移题换一个陌生情境。以下均为原创练习，每门展示一个知识点。</p>
+<div id="examGrid"></div>
+<div class="side"><h2>练完再查真题</h2><p>按考试地区、年份、科目和卷型找原题。先在纸上计时完成，再读命题评析。隔天不看解析，独立重做第一处失分的步骤。</p><button id="examSources">查普通高考资料</button>　<a href="read/exams.html" target="_blank" rel="noopener">官方试题与评析 ↗</a></div>
 </section>
 <section id="log" hidden><h1>我的复盘页</h1><p>我想记住的学习方式会加入下次对话提示。可跳过任何一项。不填个人资料或情绪原话。</p>
 <div class="sheet"><div class="choices" id="prefs"></div>
@@ -40,12 +46,13 @@
 <section id="plan" hidden><h1>把一周拆成今天的一步</h1><div class="grid"><article class="sheet">
 <label>本月目标（从自主练习页选取）<select id="goal"><option>独立解释一个知识点</option><option>换情境独立做对两次</option><option>向同伴讲清一个方法</option></select></label>
 <label>一周可用分钟数，周一至周日，先扣除上课、活动和休息<input id="slots" value="20,15,0,20,15,30,20"></label>
-<div class="line"><label>待交作业（分钟）<input type="number" id="minutes" min="0" value="15"></label><label>截止日<input id="due" type="date"></label><label>考试日（可空）<input id="exam" type="date"></label></div>
+<div class="line"><label>待交作业（分钟）<input type="number" id="minutes" min="0" value="15"></label><label>截止日<input id="due" type="date"></label><label>考试日（可空）<input id="examDate" type="date"></label></div>
 <button id="makePlan">重排今后 7 天</button><p class="note">不替你开启系统提醒。请自行设闹钟，约定要不要让家长陪伴。</p></article>
 <aside class="side"><h2>两分钟开始</h2><label>有什么阻力？<select id="block"><option>任务太大</option><option>不知怎么做</option><option>容易分心</option><option>需要休息</option></select></label><p id="step"></p><label>本次打卡<select id="done"><option>完成</option><option>部分</option><option>暂停</option></select></label><button id="tick">记下这一步</button><p id="encourage" aria-live="polite"></p></aside></div>
 <div id="calendar"></div></section>
 <section id="library" hidden><h1>找到自己的书和卷</h1><p>目录可以离线查，点击资料标题会访问原站。请先核对版本、卷别和权限。原题、答案、评析和索引分开看。</p>
 <div class="line"><label>资料类型<select id="kind"></select></label><label class="grow">搜索<input id="search" type="search" placeholder="如 江西 2025 数学，或 人民教育出版社"></label></div>
+<p class="note"><a target="_blank" rel="noopener" href="read/coverage.html">各科收录范围</a>　<a target="_blank" rel="noopener" href="read/exams.html">按年份核对真题页码</a></p>
 <p id="total" class="flag"></p><div id="resources"></div><button id="more">再显示 25 条</button></section>
-<footer>CK12 学习桌　·　固定练习可以离线使用　·　小学开放式 AI 互动须成人在场指导　·　<a href="docs/privacy.md">数据与使用说明</a></footer>
+<footer>CK12 学习桌　·　固定练习可以离线使用　·　小学开放式 AI 互动须成人在场指导　·　<a target="_blank" rel="noopener" href="read/privacy.html">数据与使用说明</a></footer>
 </main></body></html>

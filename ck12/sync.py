@@ -8,10 +8,12 @@ from . import ROOT
 
 ALLOWED = re.compile(
     r"(?:\.gitignore|\.gitattributes|README\.md|LICENSE|CHANGELOG\.md|CONTRIBUTING\.md|index\.html|"
-    r"requirements(?:-kb)?\.txt|ck12/[a-z_]+\.py|tests/[a-z_]+\.py|config/example\.json|"
-    r"assets/(?:style\.css|content\.js|app\.js|(?:desk|mobile|planner|library)\.png)|"
-    r"data/(?:subjects|bank|books|graph|modes|sources)\.json|docs/[a-z-]+\.md|"
-    r"skills/ck12/(?:SKILL\.md|agents/openai\.yaml|references/(?:graph\.json|index\.md|CK12-[a-z-]+\.md)))")
+    r"\.nojekyll|(?:guide|coach)\.html|read/(?:[a-z-]+|CK12-[a-z-]+|SKILL)\.html|"
+    r"requirements(?:-kb|-ocr|-reader|-windows)?\.txt|ck12/[a-z_]+\.py|tests/[a-z_]+\.py|config/example\.json|"
+    r"assets/(?:(?:style|reader|coach|ai)\.css|(?:content|app|coach|ai)\.js|(?:desk|mobile|planner|library)\.png)|"
+    r"assets/ocr/(?:LICENSE(?:\.md)?|NOTICE\.txt|(?:chi_sim|eng)\.traineddata\.gz|tesseract-core-lstm\.wasm\.js|(?:worker|tesseract)\.min\.js(?:\.LICENSE\.txt)?)|"
+    r"data/(?:subjects|bank|books|graph|modes|sources|textbooks|standards|exams)\.json|docs/[a-z-]+\.md|"
+    r"skills/ck12/(?:SKILL\.md|agents/openai\.yaml|references/(?:graph\.json|index\.md|learning\.md|gaokao\.md|CK12-[a-z-]+\.md)))")
 PUBLIC = "https://github.com/feeuoo/CK12-skills.git"
 
 

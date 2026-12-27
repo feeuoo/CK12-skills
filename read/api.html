@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>用自己的 AI 问下一步 · CK12 学习指南</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/reader.css"></head>
+<body id="top"><header><div class="wrap bar">
+<a class="logo" href="../index.html">CK<span>12</span> <small>学习桌</small></a>
+<nav aria-label="主导航"><a href="../index.html#learn">自主练习</a>
+<a href="../coach.html">拍题辅导</a><a href="../index.html#library">资料库</a>
+<a class="active" href="../guide.html">使用指南</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../guide.html">使用指南</a>　/　用自己的 AI 问下一步</p>
+<div class="reading"><article class="sheet"><h1>用自己的 AI 问下一步</h1>
+<p>打开 <a href="../index.html">自主练习</a> 或 <a href="../coach.html">拍题辅导</a>，点 <strong>问 AI · 个人 API</strong>。没有账号、网络或密钥时，可继续使用课程卡和固定提示。</p>
+<h2 id="s1">先选连接方式</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>适合谁</th>
+<th>密钥在哪儿</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>浏览器直连</td>
+<td>有获准使用的短时、限额凭证，接口允许浏览器跨域访问</td>
+<td>只在当前页面输入，学习桌不写入档案、网址或本地存储。共享电脑上不要输入长期密钥</td>
+</tr>
+<tr>
+<td>本机服务转发</td>
+<td>使用个人长期 API Key，或供应商不允许网页跨域访问</td>
+<td>启动时在本机终端隐藏输入。浏览器没有供应商密钥。题面文字仍会发往指定供应商</td>
+</tr>
+<tr>
+<td>本机离线模型</td>
+<td>已有在本机运行的兼容模型</td>
+<td>无需云端密钥。小模型从课程候选问题中选一句，固定练习也可独立使用</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">第一次连接</h2>
+<ol>
+<li>选择服务商，按自己账户可用的模型填写模型 ID。自定义接口使用兼容 OpenAI Chat Completions 的 HTTPS 根地址，通常以 /v1 结尾。若已填 /chat/completions 完整地址，学习桌不会重复追加。无需提供网页聊天账号和密码。</li>
+<li>核对地址。浏览器直连只输入短期受限凭证。点击「测试连接」，只发一条固定测试短句，正常会显示“连接成功”。测试与实际对话均可能产生费用。</li>
+<li>回到题目，写出自己的第一步。拍题先核对识别文字。选择希望得到的提示方式，打开面板检查文字，删除个人信息和不允许外发的内容。小学须家长或教师在场并确认。</li>
+<li>核对目的地并勾选同意后，点击「发送并追问一步」。继续回答时会附本题最近三轮对话，逐次确认。系统同时附学段、目标和提示偏好，不发送图片、整本资料、错题本或成绩记录。想发给另一家服务商时重新核对草稿。</li>
+<li>问完点击「清除设置与对话」。关闭面板仍会在本页保留，刷新后需重新设置。清除页面无法撤销已经发给供应商的请求。请核查其数据留存、地区、年龄和学校规定。</li>
+</ol>
+<h2 id="s3">服务商参考</h2>
+<ul>
+<li><a href="https://api-docs.deepseek.com/">DeepSeek</a> 使用 https://api.deepseek.com ，选择账号已开通的模型。</li>
+<li><a href="https://platform.kimi.com/docs/api/chat">Kimi</a> 中国站使用 https://api.moonshot.cn/v1 ，其他区域请核对实际地址。</li>
+<li><a href="https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope">阿里云百炼</a> 使用对应地域与工作空间的兼容接口根地址，包含 /compatible-mode/v1。</li>
+<li><a href="https://platform.openai.com/docs/api-reference/chat">OpenAI</a> 使用 https://api.openai.com/v1 。遵循<a href="https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety">密钥安全指南</a>，长期凭证请走下方本机服务。</li>
+<li>其他兼容网关须支持 Bearer 认证、非流式文本和 messages 消息格式。只使用可信地址，勿将密钥交给公共转发站。服务商可能限制跨域或特定模型的参数，预设地址不代表已经实测你的账号。</li>
+</ul>
+<h2 id="s4">将长期密钥留在本机</h2>
+<p>在完整解压的项目目录打开终端。将示例中的模型名改为账号实际可用的名称，根地址也可以替换为其他服务商。不要把密钥粘贴到命令行参数、项目文件或聊天里。</p>
+<pre><code class="language-console">python -m ck12.desk --api-base https://api.deepseek.com --api-model deepseek-flash
+</code></pre>
+<p>根据提示在终端输入密钥。打开终端显示的本机网址，选择“本机服务”，核对实际域名和模型。关闭服务用 Ctrl+C。本机服务只监听 127.0.0.1，不要转发到公网。使用本机转发时，浏览器发往回环端口，终端再访问你设置的外部服务。</p>
+<p>若已有离线模型在 127.0.0.1 的 18923 端口运行，模型别名为 ck12-qwen，可以用以下命令。其他端口和别名请按实际情况修改。</p>
+<pre><code class="language-console">python -m ck12.desk --model ck12-qwen --model-port 18923
+</code></pre>
+<p>离线模式下，拍题页点「从这一步开始」会把确认后的题面和尝试交给本机模型选择提示方向。个人 API 面板的外部请求需要单独确认。AI 问答只协助思考，不代替教材、教师或评分标准。自动检查可以拦截部分直接答案和信息索取，不能保证问句正确。</p>
+<h2 id="s5">连接失败</h2>
+<ul>
+<li>401 或 403 通常需要核实凭证、模型权限、地域或余额。429 先检查频率和额度。</li>
+<li>若浏览器无法连接，核对地址、网络和跨域许可。可用本机转发，避免关闭浏览器安全设置。</li>
+<li>返回格式不符或问题夹带答案时，页面会提示重新尝试。可换一种提示方式，或回到固定题。</li>
+<li>如不慎公开密钥，应在供应商控制台撤销并更换，检查用量。清空浏览器记录不能使密钥失效。</li>
+</ul>
+<p>设置方式参考 <a href="https://github.com/linshenkx/prompt-optimizer">Prompt Optimizer</a> 的模型选择、测试与桌面连接思路。CK12 独立实现，未内置任何账户或公共密钥。</p>
+</article><aside class="sections"><strong>本页目录</strong><a href="#s1">先选连接方式</a><a href="#s2">第一次连接</a><a href="#s3">服务商参考</a><a href="#s4">将长期密钥留在本机</a><a href="#s5">连接失败</a></aside></div></main>
+<footer class="wrap line"><a href="../guide.html">指南目录</a>
+<a href="#top">回到顶部 ↑</a><a href="../index.html">返回学习桌</a></footer>
+</body></html>

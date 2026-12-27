@@ -1,8 +1,10 @@
 # CK12-skills　先让我试一步
 
-**一个面向中国小学、初中、普通高中和中职学生的自主学习与 AI 交互工具。**
+**[打开在线学习桌](https://feeuoo.github.io/CK12-skills/?lang=zh)**　·　**[拍题辅导](https://feeuoo.github.io/CK12-skills/coach.html)**　·　[个人 API 设置](https://feeuoo.github.io/CK12-skills/read/api.html)　·　[查书与真题](https://feeuoo.github.io/CK12-skills/#library)　·　[在线指南](https://feeuoo.github.io/CK12-skills/guide.html)
 
-![状态](https://img.shields.io/badge/状态-试用版_0.1.0-14604C)
+**小学打基础，初中查漏补缺，高中面向高考练独立推理和迁移。** [进入高中九科专项](https://feeuoo.github.io/CK12-skills/#exam)，按自己的实际选科练习。
+
+![状态](https://img.shields.io/badge/状态-试用版_0.2.0-14604C)
 ![课程](https://img.shields.io/badge/课程-中国国家课程导航-175456)
 ![部署](https://img.shields.io/badge/部署-离线练习与在线对话-B35527)
 [![许可](https://img.shields.io/badge/许可-查看权利说明-6D644C)](LICENSE)
@@ -53,7 +55,7 @@ flowchart LR
 |技术与实践|[CK12-it 信息科技／信息技术](skills/ck12/references/CK12-it.md)、[CK12-tech 技术与工程](skills/ck12/references/CK12-tech.md)、[CK12-labor 劳动](skills/ck12/references/CK12-labor.md)、[CK12-inquiry 综合实践活动](skills/ck12/references/CK12-inquiry.md)|列约束、做任务、检验方案|
 |体育与艺术|[CK12-pe 体育与健康](skills/ck12/references/CK12-pe.md)、[CK12-art 艺术](skills/ck12/references/CK12-art.md)|观察示范、说出标准、欣赏和表达|
 
-[课程地图](docs/curriculum.md)给出 50 个有效学段与学科组合及版本依据。以学校课表为准。中职理化只在相关专业按需使用。课程活动单独标示，不加入非主要选修课。当前专门外语卡限英语。
+[课程地图](docs/curriculum.md)给出 40 个有效学段与学科组合及版本依据。以学校课表为准。课程活动单独标示，不加入非主要选修课。当前专门外语卡限英语。
 
 ### 任务卡
 
@@ -80,11 +82,13 @@ flowchart LR
 | [CK12-eng-write](skills/ck12/references/CK12-eng-write.md) | 英文写作辅导 | 任务核对、错误标注、自改句 |
 | [CK12-math-step](skills/ck12/references/CK12-math-step.md) | 数学难题分步 | 条件表、下一小步与检验动作 |
 
-[完整路由表](skills/ck12/references/index.md)　·　[知识点与先修关系](data/graph.json)　·　[配置示例](config/example.json)
+[完整路由表](skills/ck12/references/index.md)　·　[知识点与先修关系](https://feeuoo.github.io/CK12-skills/read/graph.html)　·　[配置示例](config/example.json)
 
 ## 快速开始
 
-**只想现在练一题**　[下载](https://github.com/feeuoo/CK12-skills/archive/refs/heads/main.zip)后完整解压，双击 `index.html`。不需要账号、模型或 Python。先选学段、学科和目标，再尝试、看提示或换题。学习页没有内置聊天模型。原站资料需要联网。
+**想直接问 AI**　进入学习桌或拍题页，点「问 AI · 个人 API」，选择服务商和账户可用的模型，测试连接。核对将发送的文字，确认后追问。公网站点不预置密钥。长期凭证推荐使用[本机服务](https://feeuoo.github.io/CK12-skills/read/api.html)。
+
+**只想现在练一题**　[下载](https://github.com/feeuoo/CK12-skills/archive/refs/heads/main.zip)后完整解压，双击 `index.html`。不需要账号、模型或 Python。先选学段、学科和目标，再尝试、看提示或换题。固定练习不调用外部服务。原站资料需要联网。
 
 **想与 AI 一起学**　展开「带一道自己的题来问 AI」，写下脱敏题目和尝试，选择任务，点「生成对话提示词」。核对后粘贴到获准使用的对话工具。小学使用开放式生成须有家长或教师在场指导。也可以在支持技能的客户端安装整个 [skills/ck12](skills/ck12) 文件夹。
 
@@ -111,9 +115,13 @@ python -m ck12 paper eng.past --count 3
 
 ## 资料与学友
 
-可立即试读 [两页原创分数讲义](examples/fractions.pdf)，或下载[数学课时任务单](examples/CK12%20课时任务单%20·%20一元一次方程.html)后用浏览器打开。
+可立即试读 [两页原创分数讲义](examples/fractions.pdf)，或直接在线打开[数学课时任务单](https://feeuoo.github.io/CK12-skills/examples/CK12%20课时任务单%20·%20一元一次方程.html)。
 
-学习桌的「资料库」可离线搜索 **484 条记录**。包括 [200 条教材系列书目](data/books.json)和 [284 条来源](data/sources.json)，后者包括 68 条教材入口、185 条真题相关链接、10 项目录、9 项课程、5 项评析及 7 项案例。书目按原目录系列统计，真题按链接统计。**不包含全国所有教材和历年真题全文。** 未确认再分发许可的资料留在原站，个人获授权的 PDF 可在本地导入。
+学习桌可离线搜索 **648 条资料记录**，含 270 条书目、97 个教材入口、197 条真题相关记录和 28 条评析。按来源编号合并，入口和合订本不等于单册、单卷或单题。首批个人建库验证使用 58 份 PDF、4,984 页，其中 18 份为中考试卷。只公开题录、授权线索、文件指纹和定位信息。
+
+[各学段各科收录范围](https://feeuoo.github.io/CK12-skills/read/coverage.html)　·　[按学科查原卷页码](https://feeuoo.github.io/CK12-skills/read/exams.html)　·　[选教材](https://feeuoo.github.io/CK12-skills/read/textbooks.html)　·　[订正与分散复测](https://feeuoo.github.io/CK12-skills/read/learning.html)
+
+**尚未覆盖全部教材全文、小学历年卷和全国普通高考整卷。** 课标、教学指南、补充读物与教材分别统计。原站提供阅读不等于可以复制或再发布。
 
 ![检索五年级数学教材出版单位](assets/library.png)
 
@@ -127,11 +135,11 @@ python -m ck12 paper eng.past --count 3
 
 ## 常见问题
 
-**所有题都可以自动判分吗？**　184 个原创诊断探针和 117 条先修关系用于定位问题。其中 4 个知识点另配 29 道原创练习，27 道填空有参考键值，2 道表达题附量表。其他题目先自评再请成人复核。AI 辅助意见需核实。
+**所有题都可以自动判分吗？**　153 个原创诊断探针和 97 条先修关系用于定位问题。其中 13 个知识点另配 56 道原创练习，41 道填空有参考键值，15 道表达题附量表。其他题目先自评再请成人复核。AI 辅助意见需核实。
 
 **能直接把学校试卷发给 AI 吗？**　先核对学校规定、平台权限与资料使用许可。遮挡个人信息，优先只描述卡住的一步。正式考试不提供作答帮助。
 
-**需要把整套安装到每个平台吗？**　只用网页无需安装技能。普通对话可复制文字。命令行工具、OCR 和本机推理服务需要单独准备。
+**需要把整套安装到每个平台吗？**　只用网页无需安装技能。普通对话可复制文字。浏览器拍题页自带中英文字库，首次识别需下载资源。本机 PDF 识别与离线推理服务需要另行准备。
 
 ## 验收与风险
 

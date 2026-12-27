@@ -1,0 +1,4 @@
+-r requirements-kb.txt
+Pillow>=10
+pypdfium2>=4
+rapidocr-onnxruntime==1.4.4

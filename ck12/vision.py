@@ -68,23 +68,28 @@ def main(argv=None):
     parser.add_argument("image", nargs="?", type=Path, help="单张 JPEG、PNG 或 WebP")
     parser.add_argument("--confirmed", action="store_true", help="成人已确认授权、裁剪和遮挡个人信息")
     parser.add_argument("--manual", action="store_true", help="手工录入，无需图片和识别工具")
+    parser.add_argument("--rapid", action="store_true", help="使用本机 RapidOCR 识别中文")
     parser.add_argument("--rotate", type=int, choices=(0, 90, 180, 270), default=0,
                         help="校正照片方向后再顺时针旋转的角度")
     args = parser.parse_args(argv)
     if not args.confirmed:
         print("请先由成人确认已获许可并遮挡个人信息，再加 --confirmed。", file=sys.stderr)
         return 1
-    if args.manual == bool(args.image) or (args.manual and args.rotate):
+    if args.manual == bool(args.image) or (args.manual and (args.rotate or args.rapid)):
         print("请选择一张图片，或只用 --manual 手工录入。", file=sys.stderr)
         return 1
     try:
-        raw = manual_entry() if args.manual else recognize(args.image, args.rotate)
+        if args.rapid:
+            from .recognition import image
+            raw = image(args.image, args.rotate)
+        else:
+            raw = manual_entry() if args.manual else recognize(args.image, args.rotate)
         text = "".join(c for c in raw if c in "\n\t" or not unicodedata.category(c).startswith("C")).strip()
         if not text:
             raise ValueError("未得到可核对的文字")
     except (ImportError, OSError, ValueError, SyntaxError, subprocess.SubprocessError) as exc:
         if isinstance(exc, ImportError):
-            reason = "请安装 Pillow"
+            reason = "请安装 requirements-ocr.txt 中的识别依赖"
         elif isinstance(exc, ValueError) and not isinstance(exc, UnicodeError):
             reason = str(exc)
         else:

@@ -29,7 +29,9 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(routes,{(n["subject"],n["stage"]) for n in nodes})
 
     def test_build_and_prompts(self):
-        files=[ROOT/"assets/content.js",*list((SKILL/"references").glob("*"))]
+        files=[ROOT/"assets/content.js",*(SKILL/"references").glob("CK12-*.md"),
+               SKILL/"references/index.md",SKILL/"references/graph.json"]
+        self.assertIn("必要条件",(SKILL/"references/learning.md").read_text(encoding="utf-8"))
         before=[p.read_bytes() for p in files]
         with TemporaryDirectory() as tmp,patch("ck12.build.ROOT", Path(tmp)),patch("ck12.build.REF",Path(tmp)/"skills/ck12/references"):
             (Path(tmp)/"data").mkdir()

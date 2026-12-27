@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self' https: blob: data:; worker-src 'self' blob:; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<title>拍题与辅导 · CK12</title>
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/coach.css">
+<script src="assets/content.js" defer></script><script src="assets/coach.js" defer></script><link rel="stylesheet" href="assets/ai.css"><script defer src="assets/ai.js"></script></head>
+<body><header><div class="wrap bar"><a class="logo" href="index.html">CK<span>12</span> <small>学习桌</small></a>
+<nav><a target="_blank" rel="noopener" href="index.html#learn">自主练习</a><a class="active" href="coach.html">拍题辅导</a><a target="_blank" rel="noopener" href="index.html#library">资料库</a><a target="_blank" rel="noopener" href="guide.html">使用指南</a></nav></div></header>
+<main class="wrap">
+<div class="lead"><div><span class="flag">从自己的一道题开始</span><h1>卡在哪一步？</h1></div><span class="status" id="connection">可用固定提示，也可接入个人 AI</span></div>
+<div class="choices">
+<label>学段<select id="stage"><option>小学</option><option selected>初中</option><option value="普高">高中</option></select></label>
+<label>学科<select id="subject"></select></label><label>要检查的知识点<select id="node"></select></label>
+<label>我偏好的提示<select id="style"><option>一步一问</option><option>画图或列表</option><option>换个例子</option></select></label></div>
+<p id="objective" class="note"></p>
+<div class="line"><button type="button" id="aiOpen">问 AI · 个人 API</button><span class="note">先核对题面，再打开面板。只发你确认过的文字。</span></div>
+<div class="grid">
+<div>
+<article class="sheet" id="intake">
+<div class="line"><span class="flag">01　拍照或输入题目</span><button class="light" id="example">用一道示例题</button></div>
+<p>只拍一道题，遮挡姓名、学校、人脸和条码。请勿上传正在进行的考试内容。</p>
+<label class="permission"><input type="checkbox" id="consent"> 成人已确认有权处理图片，已遮挡个人信息</label>
+<label class="upload" id="uploader">选择题图或用相机拍摄<input id="photo" type="file" accept="image/jpeg,image/png,image/webp" disabled></label>
+<img id="preview" hidden alt="本机题图预览"><p class="note" id="ocrInfo" aria-live="polite">图片留在本设备。首次识别需从本站加载约 9 MB 的识别程序与字库。</p>
+<label>题面与必要的图示说明<textarea id="question" rows="3" maxlength="1600" placeholder="可在此手动输入。对照题图改正符号、数字和单位，把自己的答案移到下一栏。"></textarea></label>
+<label>我的第一步或困惑<textarea id="attempt" rows="2" maxlength="700" placeholder="说说自己试到了哪里，也可以写“我不知道怎样开始”。"></textarea></label>
+<label id="adultBox" hidden><input type="checkbox" id="adult"> 家长或教师在场指导</label>
+<label><input type="checkbox" id="confirmed"> 我已核对题目、学段和知识点，可以开始</label>
+<div class="line"><button id="begin">从这一步开始</button><button id="reset" class="light">清除本题</button></div></article>
+<article class="sheet" id="practice" hidden>
+<div class="line"><span class="flag" id="phase"></span><button id="again" class="light">换题或重新核对</button></div>
+<p id="original"></p><div class="note" id="strategy"></div>
+<h2 id="ask"></h2><p class="call" id="comment" aria-live="polite"></p>
+<label id="replyLabel"><span id="replyTitle">我的回应</span><textarea id="reply" rows="3" maxlength="700"></textarea></label>
+<div class="line"><button id="next">提交这一步</button><button id="hint" class="light">再提示一点</button></div>
+<div id="rubric" hidden><p id="rubricText"></p><button id="pass">已核对，能说明理由</button> <button id="unsure" class="light">仍不确定</button></div>
+<div id="error" hidden><h3>记录我的错因</h3><label>第一个没有依据的动作<select id="cause"><option>读错条件</option><option>概念混淆</option><option>方法选择</option><option>符号或运算</option><option>解释不完整</option><option>待复核</option></select></label>
+<label>我以后会怎样检查<input id="reflection" maxlength="180" placeholder="例如，移项后代回原式检查"></label><button id="save">保存到本页错题本</button></div>
+<p><button id="handoff" class="light">生成给 AI 的下一轮问题</button></p>
+<div id="promptBox" hidden><label>请先删去不适合分享的信息<textarea id="prompt" rows="6"></textarea></label><button id="copy">复制给获准使用的 AI</button></div>
+</article>
+<div id="alert" role="alert" hidden class="call"></div>
+</div>
+<aside><div class="side"><span class="flag">学习进度</span><ol id="road"><li>核对题面</li><li>试一步，检查依据</li><li>用新题确认卡点</li><li>独立订正，换情境</li><li>复盘和再测</li></ol><p id="diagnosis">先让自己试一次。一次错误还不足以说明哪个知识点薄弱。</p></div>
+<div class="side"><h3>找一页依据</h3><p id="kbLabel">线上可查资料索引。电脑上的私人教材库不会传到网站。</p>
+<label>检索词<input id="term" maxlength="45" placeholder="学科或短语"></label><button class="light" id="search">查资料</button><div id="matches"></div></div>
+<div class="side"><h3>本次错题本 <span id="count">0</span></h3><div id="records"></div><button id="download" class="light" disabled>导出私有错题本</button> <button id="forget" class="light">清空</button><p class="note">关页即失效。导出的文件由你保管，不要放入公开仓库。</p></div></aside></div>
+<footer>小学开放式 AI 互动须成人在场指导。识别和自评需要人工核对。遇到压力可以暂停。　<a target="_blank" rel="noopener" href="guide.html">查看部署和隐私说明</a></footer>
+</main></body></html>

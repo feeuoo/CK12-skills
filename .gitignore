@@ -30,3 +30,10 @@ dist/
 Thumbs.db
 *.log
 !examples/fractions.pdf
+*.gguf
+*.onnx
+*.tgz
+*.part
+*.sqlite3
+*.exe
+*.dll

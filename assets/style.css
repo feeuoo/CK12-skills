@@ -20,3 +20,7 @@ article.sheet{border-top:5px solid var(--green)}#question{font-size:clamp(21px,2
 @media(max-width:800px){.grid{grid-template-columns:1fr;gap:0}.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lead{margin:22px 0 16px}.bar{gap:4px}nav{gap:12px;font-size:14px}.status{font-size:12px}select{padding:10px 5px;font-size:15px}.line{gap:5px}label{max-width:100%}.side{padding:20px}#question{margin:15px 0}.sheet{padding:18px}button{padding:9px 12px}}
 #needs{display:flex;gap:6px;flex-wrap:wrap}details{margin-bottom:16px}summary{color:var(--green);cursor:pointer;font-size:15px}
 @media print{header,button,footer{display:none}.grid{display:block}.side{break-inside:avoid}}
+#examGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(305px,100%),1fr));gap:15px;margin:22px 0}
+#examGrid .sheet{margin:0;padding:20px 22px}
+#examGrid .line{gap:6px}
+#examGrid button{flex:1;padding:9px 6px}

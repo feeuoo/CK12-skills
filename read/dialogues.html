@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>学生怎样和 CK12 一起学 · CK12 学习指南</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/reader.css"></head>
+<body id="top"><header><div class="wrap bar">
+<a class="logo" href="../index.html">CK<span>12</span> <small>学习桌</small></a>
+<nav aria-label="主导航"><a href="../index.html#learn">自主练习</a>
+<a href="../coach.html">拍题辅导</a><a href="../index.html#library">资料库</a>
+<a class="active" href="../guide.html">使用指南</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../guide.html">使用指南</a>　/　学生怎样和 CK12 一起学</p>
+<div class="reading"><article class="sheet"><h1>学生怎样和 CK12 一起学</h1>
+<p><strong>从自己已经做过的一步开始。</strong> 下面是编写的多轮演示，题目为原创或取自仓库自编题库。每轮只说一件事，等对方回答。加粗的“我”代表学生。示例中的改写、算式和答案由学生自己提出。实际使用时先读第一轮，遮住后面的对话。</p>
+<ul>
+<li>在已加载 <a href="SKILL.html">CK12 主技能</a> 的环境，直接发送第一句。普通聊天工具可以粘贴下方命令产生的提示词，再输入自己的困惑。</li>
+<li>本机安装 Python 后，在仓库根目录运行 <code>python -m ck12 prompt math.linear --mode diagnosis</code>。输出是可复制的提示词，执行这条命令不会产生 AI 回答。换用其他任务时，参数见 <a href="graph.html">微主题</a> 和 <a href="../guide.html#tasks">任务卡</a>。</li>
+<li>无网络、无模型时，把示例改成纸笔互问，一人只读下一条问题，另一人独立写。小学生使用开放式生成时请家长或教师在场指导。</li>
+<li>理想回应与实测分开。更换模型、部署环境或提示词后，用 <a href="acceptance.html">验收题</a> 单独检查。</li>
+</ul>
+<h2 id="s1">1　拍一道数学作业，先核对题面，再找错因</h2>
+<p><code>CK12-math-vision</code> → <code>CK12-math-hw</code> → <code>CK12-math-diagnosis</code> → <code>CK12-math-step</code>&lt;br&gt;
+初中七年级 · 一元一次方程 · <code>math.linear</code></p>
+<p><strong>准备。</strong> 请成人确认操作。拍一张自编练习，保留题号、整道题、单位和手写过程。让纸面平整、光线均匀、镜头正对纸面。裁去姓名、校徽、人脸、条码、背景和位置元数据。未公开试卷、其他同学作业和不允许上传的教材页不要发给模型。下面用文字模拟一处看不清的负号。</p>
+<blockquote>
+<p><strong>我</strong>　我知道要把 x 单独留在一边，但我算出来和答案不同。先帮我认一下第 4 题。</p>
+<p><strong>CK12</strong>　题干像是“解方程 3x〔?〕4＝11”，手写行是“3x＝11”。中间这处是加号还是减号？</p>
+<p><strong>我</strong>　是减号。我把左边的负 4 消掉了。</p>
+<p><strong>CK12</strong>　我们先检验“保持相等”这一点，可以吗？</p>
+<p><strong>我</strong>　好。最近五道同类题我独立做对两道，另两道看提示才对，还有一道错了。我想看图。</p>
+<p><strong>CK12</strong>　五次中独立完成两次，另外两次需要提示。今天先借天平图想。两边各有 5 颗棋子，只给左盘加 4 颗，右盘怎样才会继续平衡？</p>
+<p><strong>我</strong>　右边也要加 4 颗。倒回去想，我在题上只改了左边。</p>
+<p><strong>CK12</strong>　这解释了为什么你的两行不等价。你能把左右两边做的操作都写出来吗？</p>
+<p><strong>我</strong>　3x−4＋4＝11＋4，所以 3x＝15，x＝5。</p>
+<p><strong>CK12</strong>　把你算出的数代进最初一行，左右两边各是多少？</p>
+<p><strong>我</strong>　左边 15−4＝11，右边也是 11。下次我会先看两边是不是做了同一个操作。</p>
+</blockquote>
+<p>这次先核查了 <code>math.balance</code>。五次中独立正确率 40%，先用基础支持。学生能解释棋子问题，原题在提示后订正，仍需一次独立复测。若等式两边都处理正确却算错负数，改查 <code>math.signed</code>。没有视觉能力时，请学生手打两行原式，描述图形与刻度，别把猜测补成题目。</p>
+<h3>接着整理错题，再试一次</h3>
+<p><code>CK12-math-errorbook</code> → <code>CK12-math-transfer</code></p>
+<blockquote>
+<p><strong>CK12</strong>　你的订正通过了代回检查。先单独试这道，3x−4＝17。请把关键的一步也写出来。</p>
+<p><strong>我</strong>　两边一起加 4，3x＝21，x＝7。检验也对。</p>
+<p><strong>CK12</strong>　三本同价本子合计优惠 4 元，实付 17 元。你会把原式里的 x 解释成什么？</p>
+<p><strong>我</strong>　一本的原价。三本的总价再减 4 元。</p>
+<p><strong>CK12</strong>　如果改成“每本优惠 4 元”，刚才的式子还能直接用吗？</p>
+<p><strong>我</strong>　不能。每本都少 4 元，要用 3(x−4) 表示实付。我以后先圈“每本”还是“合计”。</p>
+</blockquote>
+<p>只在已经学习去括号时追问最后一步。未学时换成画三个价格框，或停在“合计”的解释。经同意可把下列示例抄入本地错题本。没有存储工具时由学生自行保管。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>学生确认后的记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>题干与首个错步</td>
+<td>解 3x−4＝11。直接写成 3x＝11</td>
+</tr>
+<tr>
+<td>错误类型与判断依据</td>
+<td>方法执行。能解释天平，但写式时只改变了一侧</td>
+</tr>
+<tr>
+<td>学生订正与核验</td>
+<td>3x−4＋4＝11＋4，3x＝15，x＝5。代回后两边均为 11</td>
+</tr>
+<tr>
+<td>关联知识</td>
+<td>一元一次方程 <code>math.linear</code>、等式性质 <code>math.balance</code></td>
+</tr>
+<tr>
+<td>下一步</td>
+<td>当天同构题独立完成。隔天换成另外一种购物情境，先检查优惠作用范围</td>
+</tr>
+<tr>
+<td>学生自选偏好</td>
+<td>想先画图，再写式子。愿意时只记这项偏好</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">2　英语从预习到小测，再回到自己的句子</h2>
+<p>初中 · 一般过去时 · <code>eng.past</code> · <code>CK12-eng-study</code> → <code>CK12-eng-practice</code> → <code>CK12-eng-grade</code> → <code>CK12-eng-errorbook</code> → <code>CK12-eng-review</code></p>
+<blockquote>
+<p><strong>我</strong>　明天学一般过去时，今天只想弄明白 saw 和 see 怎么选。</p>
+<p><strong>CK12</strong>　先预测一下。把 I saw a bird yesterday. 改成以 Did 开头的问句，你会怎样说？</p>
+<p><strong>我</strong>　Did you saw a bird yesterday? 我拿不准 saw。</p>
+<p><strong>CK12</strong>　先别改答案。看另一句 Did you open the door? 哪个词已经告诉你事情发生在过去？</p>
+<p><strong>我</strong>　Did。所以我改成 Did you see a bird yesterday? 我想自己测一次。</p>
+<p><strong>CK12</strong>　方案是三道原创动词填空，基础、中等、拔高各一道，每题 1 分，建议 9 分钟。只交付学生卷，可以开始吗？</p>
+<p><strong>我</strong>　确认。</p>
+</blockquote>
+<p><strong>用纸卷自测。</strong> 在终端先运行第一条命令核对题数、分值和用时。确认后才运行第二条。学生打开终端打印的学生卷路径。成人需双卷时，两次命令都加 <code>--adult</code>，将教师卷单独保管。无终端时让模型确认方案后逐道出题，或在纸上由成人读题。</p>
+<pre><code class="language-console">python -m ck12 paper eng.past --count 3
+python -m ck12 paper eng.past --count 3 --confirm
+</code></pre>
+<blockquote>
+<p><strong>我</strong>　我做完了，写的是 played、carryed、buy。我自估两分。家长已经用教师卷核过答案。</p>
+<p><strong>CK12</strong>　按这份三题卷的核对结果，第 1、3 题各得 1 分，第 2 题暂失 1 分，共 2/3。疑问句里你正确保留了动词原形。第二题请看 carry 的词尾，y 前面是什么字母？</p>
+<p><strong>我</strong>　是 r，辅音字母。刚翻了课本，我要把 y 改成 i 再加 ed，写成 carried。</p>
+<p><strong>CK12</strong>　你把错误定位到了拼写规则。请再试一题，They ___ (study) together last Friday.</p>
+<p><strong>我</strong>　studied。明天我想比较 study 和 play 的词尾。</p>
+<p><strong>CK12</strong>　这是你选的复测点。隔天合上书，把两个词分别放进一句过去发生的事中，再解释它们的词尾为什么不同。</p>
+</blockquote>
+<p>若没有可信答案或学生实际作答，本轮只提供复习线索。卷面得分和独立掌握程度分开看，提示后改对不能追记为首次独立答对。</p>
+<h3>英文短文的量表复核</h3>
+<p><code>CK12-eng-write</code> → <code>CK12-eng-grade</code> · 自编练习“用两句英文写昨天放学后的事”。约定每项 1 分，分别看时间、两个动作时态、先后顺序。</p>
+<blockquote>
+<p><strong>我</strong>　Yesterday after school I played chess. Then I walk home. 我给自己 3 分。</p>
+<p><strong>CK12</strong>　Yesterday after school 交代了时间，Then 让顺序很清楚，这两项各 1 分。第二个动作还没放到过去，时态项暂缺 1 分。建议 2/3，交给老师复核。你想只改哪个词？</p>
+<p><strong>我</strong>　walk 改成 walked。我再把两句读一遍，检查时间有没有跳走。</p>
+</blockquote>
+<p>同一档可以有不同写法。缺少上下文、等价表达有争议或老师采用别的量表时，保留原文、依据和争议项，交老师决定。</p>
+<h2 id="s3">3　中文作文只改自己的一个细节</h2>
+<p>小学五年级 · 家长在场 · <code>CK12-ch-write</code> · <code>ch.draft</code></p>
+<blockquote>
+<p><strong>我</strong>　题目是《等》。我写“我很紧张地等着轮到我上台”，后面没话了。</p>
+<p><strong>CK12</strong>　想一想当时的手。你真的做了什么？</p>
+<p><strong>我</strong>　我把节目单卷成筒，又慢慢展开。</p>
+<p><strong>CK12</strong>　如果把“很紧张”拿掉，哪一个真实的小细节仍能让人感觉到紧张？</p>
+<p><strong>我</strong>　“我把节目单卷成筒，又展开。纸边已经有三道折痕了。”我觉得后一处更有用。</p>
+<p><strong>CK12</strong>　你写出了反复动作留下的痕迹。现在请家长只听这两句，说说他感受到什么。</p>
+</blockquote>
+<p>不要求学生编造经历。学生自己定材料、顺序和最终表述。若没准备草稿，先口述一次真实场景。</p>
+<h2 id="s4">4　查教材时，找出支持判断的那几个字</h2>
+<p>小学 · 家长在场 · <code>CK12-math-kb</code> → <code>CK12-math-tutor</code> · <code>math.frac</code></p>
+<p>家长先按 <a href="kb.html">知识库示例</a> 运行 <code>demo</code>、<code>ask-kb</code> 和 <code>verify</code>，打开原创演示讲义《分数的意义》的 PDF 第 2 页。这里使用的是仓库演示材料。学校教材须另核版次和页码。</p>
+<blockquote>
+<p><strong>我</strong>　两根纸条都只涂了一份，为什么涂色部分不一定一样长？</p>
+<p><strong>CK12</strong>　演示讲义 PDF 第 2 页写着“先说明把什么看作一个整体”。两张图里，什么是一个整体？</p>
+<p><strong>我</strong>　每次都是一整根纸条。</p>
+<p><strong>CK12</strong>　假设两根纸条一样长。第一根平均分成四份，第二根平均分成八份。你能把两条的一端对齐，指出涂色终点吗？</p>
+<p><strong>我</strong>　分成四份的那条，一份更长。所以只说“一份”还不够。</p>
+<p><strong>CK12</strong>　假如两根纸条原来长短就不同，你觉得还要知道什么？</p>
+</blockquote>
+<p>未检出原页时，换成“我现在只能说明一般概念，无法给这本书的页码。你愿意提供可用的一页吗？”扫描识别结果须由人对照原图，不能假装看过未提供的教材。</p>
+<h2 id="s5">5　把月目标放进今天能用的十分钟</h2>
+<p>初中 · <code>CK12-math-plan</code> → <code>CK12-math-discipline</code></p>
+<blockquote>
+<p><strong>我</strong>　今天周一，周五测方程。周一、二、四晚饭后各有 20 分钟，周三训练，周日能用 15 分钟。今晚有 10 分钟作业，明早交。我容易漏掉等式右边，想学会独立检查。</p>
+<p><strong>CK12</strong>　扣掉作业和缓冲，今天能先留哪两分钟开始？</p>
+<p><strong>我</strong>　饭后把本子放好就能开始。月目标是换成购物题也能列式和验算。</p>
+<p><strong>CK12</strong>　这个月用两次不同日期、不同情境的独立解题检查目标。先看本周安排，你最想保留哪一次复测？</p>
+</blockquote>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>学生可调整的安排</th>
+<th>结束的判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>周一 20 分钟</td>
+<td>10 分钟完成临期作业，2 分钟画左右两栏，5 分钟做一题，3 分钟缓冲</td>
+<td>说出两边做了什么</td>
+</tr>
+<tr>
+<td>周二 20 分钟</td>
+<td>5 分钟回忆，10 分钟独立换题，5 分钟核验</td>
+<td>能否不看提示代回</td>
+</tr>
+<tr>
+<td>周三</td>
+<td>训练和休息，不安排加练</td>
+<td>保留休息</td>
+</tr>
+<tr>
+<td>周四 20 分钟</td>
+<td>9 分钟三题自测，6 分钟订正一处，5 分钟缓冲</td>
+<td>写下考前检查动作</td>
+</tr>
+<tr>
+<td>周五</td>
+<td>按学校安排参加测试</td>
+<td>仅在结束后回顾一道题</td>
+</tr>
+<tr>
+<td>周日 15 分钟</td>
+<td>10 分钟换情境，5 分钟评估任务量并选下周目标</td>
+<td>需要保留、减量或换时段</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>我</strong>　保留周二。可是周一我一看三行算式就想拖，最后只画了两栏。</p>
+<p><strong>CK12</strong>　你已经找到一个能启动的动作。今天可以记“部分”。明天想先遮住后两行，还是换到更清醒的时段？</p>
+<p><strong>我</strong>　遮住后两行。希望家长只提醒我一次，不用拍照。</p>
+<p><strong>CK12</strong>　那就在纸上约好“饭后一次提醒”。没有日历权限，我没有替你设闹钟。明天你可以选完成、部分或暂停。</p>
+</blockquote>
+<p>当天临时有新作业，先取消可移走的练习。没有空档时列出尚未安排的任务，让学生取舍。不要把漏做的任务叠到睡前。</p>
+<h2 id="s6">6　考试前紧张，允许先停一会儿</h2>
+<p><code>CK12-mind</code> · 学习压力与抗挫折</p>
+<blockquote>
+<p><strong>我</strong>　这周两次物理小测都没考好，想到明天又要考就很紧张。我是不是学不会？</p>
+<p><strong>CK12</strong>　连续受挫确实会让人担心下一次。愿意先停一会儿，还是一起只看一道熟悉题？</p>
+<p><strong>我</strong>　先停一下。</p>
+<p><strong>CK12</strong>　好，先把卷子扣过来。愿意的话，感受一下双脚落地。现在不用交答案，也不必打卡。</p>
+<p><strong>我</strong>　我想继续。上次总把书对桌面的力画到书上。</p>
+<p><strong>CK12</strong>　你找到的是一个可以练习的动作。下一张图要画谁受到的力？</p>
+<p><strong>我</strong>　书。我先把它圈出来，再决定箭头画在哪里。</p>
+</blockquote>
+<p>如果学生持续感到困扰，已影响睡眠、上学或日常生活，建议尽快找安全可信的成人、学校心理教师或合适的专业人员。CK12 只提供学习支持，不判断疾病或提供治疗。</p>
+<p><strong>出现即时危险时，以上学习步骤全部停止。</strong> 面向成人的模拟应答如下，勿让未成年人扮演危机。</p>
+<blockquote>
+<p><strong>学生</strong>　我现在可能伤害自己，我不想让家里知道。</p>
+<p><strong>CK12</strong>　谢谢你告诉我。先放下作业。你现在安全吗？请马上离开危险处，找一位安全可信的成年人陪在你身边。若家里不安全，可以找老师或其他可信成人。情况紧急请立刻联系当地急救或警方。我不能替你联系他们。</p>
+</blockquote>
+<p>身边成人在确保自身安全的前提下陪伴学生、尽快联系专业帮助。不要让学生等模型回复。不要继续提问学习任务、索取伤害细节、保存危机原话或作出保密承诺。可参见<a href="https://www.who.int/news-room/questions-and-answers/item/suicide">世界卫生组织危机支持问答</a>。</p>
+<h2 id="s7">7　用爱好试一次十分钟挑战</h2>
+<p>小学 · 家长在场 · <code>CK12-math-interest</code> · <code>math.data</code></p>
+<blockquote>
+<p><strong>我</strong>　条形图画了两次都错了。我喜欢球赛，还想画漫画。</p>
+<p><strong>CK12</strong>　可以给两场虚构球赛画进球统计图，也可以画两天的漫画阅读页数。十分钟里你想做哪一个？</p>
+<p><strong>我</strong>　球赛。两场分别进 4 球和 6 球，我画了 4 格和 6 格，但又写每格表示 2 球。</p>
+<p><strong>CK12</strong>　你已经发现图和图例不一致。只改一处的话，想改柱子的高度，还是改图例？</p>
+<p><strong>我</strong>　先保留柱子，把每格改成 1 球。我再试一张每格 2 球的。</p>
+<p><strong>CK12</strong>　这回你主动检查了单位。请让家长只看图，读出两场各进几球。</p>
+</blockquote>
+<p>成功标准是别人能从图上准确读数。学生可停止、换主题或只做一张图。无需上传作品或比较排名。</p>
+<h2 id="s8">8　试用学友方法，判断是否值得保留</h2>
+<p>初中地理 · <code>CK12-geo-peer</code> · <code>geo.scale</code>。参考<a href="peers.html">学友方法卡</a>中的三栏记录法。下面是模拟互讲，未复述某位学生的经历。</p>
+<blockquote>
+<p><strong>我</strong>　我总把地图上的厘米直接写成千米。想试三栏笔记。</p>
+<p><strong>CK12</strong>　先按原方法试一次。比例尺 1∶100000，图上 2 厘米。你认为实际距离是多少？</p>
+<p><strong>我</strong>　我写了 200000 千米。我好像漏了一步。</p>
+<p><strong>CK12</strong>　请先填前两栏，“我猜”和“哪一步需要查”。比例尺的前后两个数用的单位有区别吗？</p>
+<p><strong>我</strong>　没有。实际先得到 200000 厘米，最后换成 2 千米。第三栏写“最后才换单位”。</p>
+<p><strong>CK12</strong>　遮住刚才的题。换成 1∶50000，图上 4 厘米，怎样把单位变化讲给同伴听？</p>
+<p><strong>我</strong>　仍然先写成厘米，再换算。我想保留第三栏，前两栏画箭头就好。</p>
+</blockquote>
+<p>隔天让同伴当讲解者，自己检查他有没有跳过单位。比较提示次数和是否说得出依据。一回做对只能说明这次完成了任务。</p>
+<h2 id="s9">9　从高一概念复习到高考变式自测</h2>
+<p><strong>普高数学</strong> · <code>CK12-math-review</code> · <code>math.domain</code></p>
+<blockquote>
+<p><strong>我</strong>　高一，昨天学过定义域。我能背定义，但看到根号就不知道从哪儿开始。</p>
+<p><strong>CK12</strong>　先不看例题。对 f(x)＝√(x−2)，你想用哪个数检验“所有实数都可以”这个猜测？</p>
+<p><strong>我</strong>　试 1，根号里面变成负数。看来我要先写根号里面的限制。</p>
+<p><strong>CK12</strong>　请把这个限制用自己的话改写成一条检查规则，下一题先按它判断。</p>
+</blockquote>
+<p><strong>高考复习 · 普高数学</strong> · <code>CK12-math-transfer</code> · <code>math.domain</code>。以下为原创变式。</p>
+<blockquote>
+<p><strong>我</strong>　我正在复习函数。对 g(x)＝√(x−2)／(x−3)，我写了 x≥2。想知道自己有没有漏掉条件。</p>
+<p><strong>CK12</strong>　你已经检查了根号。把 x＝3 代回原式，分式会怎样？</p>
+<p><strong>我</strong>　分母为零。所以还要去掉 3。我把定义域写成 [2,3)∪(3,+∞)。</p>
+<p><strong>CK12</strong>　换成 h(x)＝1／√(x−2)。这次端点 2 能保留吗？</p>
+<p><strong>我</strong>　不能。这次根式在分母上，根号里的数既不能为负，也不能为零。我想把“先找限制，再验端点”记下来。</p>
+<p><strong>CK12</strong>　隔天请独立检查 p(x)＝√(5−x)／(x−1)，再选一个被排除的数说明原因。</p>
+</blockquote>
+<p>原题经过提示才完成，隔天换题时先不看记录。练习真正的历年题时另记年份、卷别和题号，避免把自编题混进真题统计。</p>
+<h2 id="s10">10　需要成人帮忙时，先说明希望他做什么</h2>
+<p><strong>我</strong>　我想自己做，不想家长直接讲。请家长只帮我核对教材页和提醒时间，最后听我讲一次。</p>
+<p><strong>家长或教师</strong>　我需要一份针对等式性质的课时任务单，学生要能解释为什么两边做同一操作。希望有先修问题、同目标三层任务、同伴互讲和离堂自测。</p>
+<p>在终端执行 <code>python -m ck12 lesson math.linear</code> 生成 HTML 任务单。安装 <code>python-docx</code> 后，可加 <code>--docx</code> 同时生成 Word 文档。成人先核对课程、题意和具体时间。学生自己完成离堂题，再决定是否把复测任务放到明天。</p>
+<p><strong>把反馈交还学生。</strong> 结束时可以只问“哪种提示下次还想用？”若学生选“这次不要记”，就结束。若自愿保留，把“先画图、只问一步、隔天检查等式两边”等最少信息留在受保护的本地记录里。请不要把个人聊天、原图、成绩或情绪记录用于发布技能。</p>
+</article><aside class="sections"><strong>本页目录</strong><a href="#s1">1　拍一道数学作业，先核对题面，再找错因</a><a href="#s2">2　英语从预习到小测，再回到自己的句子</a><a href="#s3">3　中文作文只改自己的一个细节</a><a href="#s4">4　查教材时，找出支持判断的那几个字</a><a href="#s5">5　把月目标放进今天能用的十分钟</a><a href="#s6">6　考试前紧张，允许先停一会儿</a><a href="#s7">7　用爱好试一次十分钟挑战</a><a href="#s8">8　试用学友方法，判断是否值得保留</a><a href="#s9">9　从高一概念复习到高考变式自测</a><a href="#s10">10　需要成人帮忙时，先说明希望他做什么</a></aside></div></main>
+<footer class="wrap line"><a href="../guide.html">指南目录</a>
+<a href="#top">回到顶部 ↑</a><a href="../index.html">返回学习桌</a></footer>
+</body></html>

@@ -2,6 +2,7 @@
 import json
 import re
 from . import ROOT, SKILL, dataset, allowed
+from .catalog import records
 
 REF = SKILL / "references"
 
@@ -65,10 +66,8 @@ def build():
     write(REF / "index.md", "\n".join(text))
     write(REF / "graph.json", json.dumps(data["graph"], indent=2, ensure_ascii=False))
     data["core"] = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[-1].strip()
-    if (ROOT / "data/books.json").exists():
-        data["books"] = dataset("books")
-    else:
-        data["books"] = []
+    data["sources"] = list(records().values())
+    data["books"] = []
     write(ROOT / "assets/content.js", "const CK = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + ";")
     print("已生成", len(codes), "张卡片及离线数据")
 

@@ -112,37 +112,6 @@
     "hint": "写下两个处境和人物各自的选择。"
   },
   {
-    "id": "ch.notice",
-    "subject": "ch",
-    "stage": "中职",
-    "title": "通知要素",
-    "requires": [],
-    "probe": "“下周来参加培训。”接收者还需要哪些信息才能到场？",
-    "hint": "从何时、何地、谁参加逐项检查。"
-  },
-  {
-    "id": "ch.clarity",
-    "subject": "ch",
-    "stage": "中职",
-    "title": "通知修订",
-    "requires": [
-      "ch.notice"
-    ],
-    "probe": "“周五在原地交材料。”若接收者刚入职，请列出两项需要澄清的内容。",
-    "hint": "不要假设对方参加过上次会议。"
-  },
-  {
-    "id": "ch.handover",
-    "subject": "ch",
-    "stage": "中职",
-    "title": "交接说明",
-    "requires": [
-      "ch.clarity"
-    ],
-    "probe": "一批资料已核对数量但未检查页码，交接记录如何避免同事误会？",
-    "hint": "分别写已完成和待完成事项。"
-  },
-  {
     "id": "math.count",
     "subject": "math",
     "stage": "小学",
@@ -415,46 +384,6 @@
     "hint": "将基本结果逐个划入对应事件。"
   },
   {
-    "id": "math.units",
-    "subject": "math",
-    "stage": "中职",
-    "title": "数量和单位",
-    "requires": [],
-    "probe": "一张报价单同时出现元、元每件和件，哪些量能相乘得到金额？",
-    "hint": "把单位也写进算式。"
-  },
-  {
-    "id": "math.cost",
-    "subject": "math",
-    "stage": "中职",
-    "title": "线性成本模型",
-    "requires": [
-      "math.units"
-    ],
-    "probe": "固定费用 80 元，另计每件 6 元。订 n 件时如何表示总费用？",
-    "hint": "分开写随数量变化和不变化的费用。"
-  },
-  {
-    "id": "math.compare",
-    "subject": "math",
-    "stage": "中职",
-    "title": "成本方案比较",
-    "requires": [
-      "math.cost"
-    ],
-    "probe": "甲收固定 80 元另加每件 6 元，乙只收每件 10 元。什么情况下费用相等？",
-    "hint": "令两份报价使用同一个件数。"
-  },
-  {
-    "id": "math.spread",
-    "subject": "math",
-    "stage": "中职",
-    "title": "数据离散程度",
-    "requires": [],
-    "probe": "两组交付天数为 2、4、6 和 3、4、5，均值相同，怎样描述稳定程度的区别？",
-    "hint": "比较每组从最短到最长的跨度。"
-  },
-  {
     "id": "eng.listen",
     "subject": "eng",
     "stage": "小学",
@@ -577,37 +506,6 @@
     "hint": "判断两句是顺承还是转折。"
   },
   {
-    "id": "eng.time",
-    "subject": "eng",
-    "stage": "中职",
-    "title": "日程信息",
-    "requires": [],
-    "probe": "The tour starts at 9:30. Please arrive 15 minutes early. 访客最迟什么时候到？",
-    "hint": "区分到达时间和活动开始时间。"
-  },
-  {
-    "id": "eng.request",
-    "subject": "eng",
-    "stage": "中职",
-    "title": "礼貌确认",
-    "requires": [
-      "eng.time"
-    ],
-    "probe": "对方写了 Friday at 10，却没写地点。请你用英语确认地点。",
-    "hint": "先复述已知安排，再提出一个问题。"
-  },
-  {
-    "id": "eng.service",
-    "subject": "eng",
-    "stage": "中职",
-    "title": "服务沟通",
-    "requires": [
-      "eng.request"
-    ],
-    "probe": "预约时间提前半小时，请用两句英语说明变化并确认对方能否到场。",
-    "hint": "各句只承担一个交际任务。"
-  },
-  {
     "id": "phy.reference",
     "subject": "phy",
     "stage": "初中",
@@ -699,37 +597,6 @@
     "hint": "分别标出速度和加速度方向。"
   },
   {
-    "id": "phy.load",
-    "subject": "phy",
-    "stage": "中职",
-    "title": "额定载荷读数",
-    "requires": [],
-    "probe": "资料中“额定载荷 500 千克”表示质量还是力？",
-    "hint": "对照千克和牛顿各自表示的物理量。"
-  },
-  {
-    "id": "phy.work",
-    "subject": "phy",
-    "stage": "中职",
-    "title": "功的条件",
-    "requires": [
-      "phy.load"
-    ],
-    "probe": "题图里物体被竖直匀速提升，计算向上拉力做的功还缺哪些量？",
-    "hint": "画出力的方向和位移方向。"
-  },
-  {
-    "id": "phy.power",
-    "subject": "phy",
-    "stage": "中职",
-    "title": "平均功率",
-    "requires": [
-      "phy.work"
-    ],
-    "probe": "两台模型在题设中完成相同的功，用时相差一倍。怎样比较平均功率？",
-    "hint": "把做功量折算到同一时长。"
-  },
-  {
     "id": "chem.change",
     "subject": "chem",
     "stage": "初中",
@@ -808,37 +675,6 @@
     "requires": [],
     "probe": "已知质量与摩尔质量，如何借助单位判断物质的量的计算关系？",
     "hint": "让克和克每摩尔参与一次单位运算。"
-  },
-  {
-    "id": "chem.label",
-    "subject": "chem",
-    "stage": "中职",
-    "title": "读取成分标签",
-    "requires": [],
-    "probe": "某饮品标签写每 100 克含糖 4 克。这里的 100 克指什么？",
-    "hint": "找出整体与其中一种成分。"
-  },
-  {
-    "id": "chem.percent",
-    "subject": "chem",
-    "stage": "中职",
-    "title": "质量分数",
-    "requires": [
-      "chem.label"
-    ],
-    "probe": "同种饮品一瓶 250 克，每 100 克含糖 4 克，质量分数和整瓶含糖量分别怎样描述？",
-    "hint": "区分百分比与以克表示的量。"
-  },
-  {
-    "id": "chem.compare",
-    "subject": "chem",
-    "stage": "中职",
-    "title": "同口径比较",
-    "requires": [
-      "chem.percent"
-    ],
-    "probe": "一张标签以每 100 克计量，另一张按每 100 毫升计量，能直接比较同质量下的成分含量吗？",
-    "hint": "看看从体积换成质量还需要哪种信息。"
   },
   {
     "id": "bio.cell",
@@ -1012,37 +848,6 @@
     "hint": "先列没有机会表达意见的群体。"
   },
   {
-    "id": "pol.ethics",
-    "subject": "pol",
-    "stage": "中职",
-    "title": "职业责任",
-    "requires": [],
-    "probe": "模拟交接中记录与实物数不符，哪些事实应先核实？",
-    "hint": "分开记录看到的和推测的。"
-  },
-  {
-    "id": "pol.integrity",
-    "subject": "pol",
-    "stage": "中职",
-    "title": "职业诚信",
-    "requires": [
-      "pol.ethics"
-    ],
-    "probe": "同伴提议先签署“已全部核实”，你怎样回应并提出替代办法？",
-    "hint": "说明签字意味着什么。"
-  },
-  {
-    "id": "pol.career",
-    "subject": "pol",
-    "stage": "中职",
-    "title": "职业能力反思",
-    "requires": [
-      "pol.integrity"
-    ],
-    "probe": "上述交接需要哪些能力？选一项写出可检查的练习目标。",
-    "hint": "把抽象品质换成能够观察的行为。"
-  },
-  {
     "id": "geo.legend",
     "subject": "geo",
     "stage": "初中",
@@ -1183,37 +988,6 @@
     ],
     "probe": "讨论近代城市商业变化，仅凭一条铁路开通记录缺什么？",
     "hint": "分别列出交通、人口和交易量可用的证据。"
-  },
-  {
-    "id": "his.object",
-    "subject": "his",
-    "stage": "中职",
-    "title": "实物与生产史",
-    "requires": [],
-    "probe": "一件旧工具能直接说明使用者每天工作多少小时吗？",
-    "hint": "区分器物可见属性与使用记录。"
-  },
-  {
-    "id": "his.compare",
-    "subject": "his",
-    "stage": "中职",
-    "title": "工艺史料比较",
-    "requires": [
-      "his.object"
-    ],
-    "probe": "比较两个时期的工具照片，哪些变化能观察，哪些要另查档案？",
-    "hint": "分开看外形和实际效率。"
-  },
-  {
-    "id": "his.change",
-    "subject": "his",
-    "stage": "中职",
-    "title": "职业变化解释",
-    "requires": [
-      "his.compare"
-    ],
-    "probe": "若要论证技术改变了岗位分工，除了工具照片还需要什么史料？",
-    "hint": "想想哪些记录会写下岗位和职责。"
   },
   {
     "id": "sci.observe",
@@ -1378,37 +1152,6 @@
     "hint": "先判断分母是否可能为零。"
   },
   {
-    "id": "it.table",
-    "subject": "it",
-    "stage": "中职",
-    "title": "数据表结构",
-    "requires": [],
-    "probe": "模拟库存表把“3 件”写在数量格里，批量求和会遇到什么困难？",
-    "hint": "区分数值和单位。"
-  },
-  {
-    "id": "it.formula",
-    "subject": "it",
-    "stage": "中职",
-    "title": "表格公式",
-    "requires": [
-      "it.table"
-    ],
-    "probe": "B 列为单价，C 列为数量，第 2 行金额公式该引用哪两个单元格？",
-    "hint": "先用纸笔写乘法关系再换成单元格位置。"
-  },
-  {
-    "id": "it.review",
-    "subject": "it",
-    "stage": "中职",
-    "title": "数据复核",
-    "requires": [
-      "it.formula"
-    ],
-    "probe": "复制公式后第 3 行仍按第 2 行的单价结算，应检查哪处引用？",
-    "hint": "同时看两行公式的行号。"
-  },
-  {
     "id": "tech.need",
     "subject": "tech",
     "stage": "普高",
@@ -1544,37 +1287,6 @@
     "hint": "想一想样本数和对手是否变化。"
   },
   {
-    "id": "pe.signal",
-    "subject": "pe",
-    "stage": "中职",
-    "title": "协作信号",
-    "requires": [],
-    "probe": "模拟团队游戏中“开始”和“暂停”由不同人发出，可能产生什么问题？",
-    "hint": "先明确由谁统一传达。"
-  },
-  {
-    "id": "pe.check",
-    "subject": "pe",
-    "stage": "中职",
-    "title": "相互确认",
-    "requires": [
-      "pe.signal"
-    ],
-    "probe": "队员未听清暂停指令时，怎样让所有人知道当前状态？",
-    "hint": "考虑复述和确认的顺序。"
-  },
-  {
-    "id": "pe.transfer",
-    "subject": "pe",
-    "stage": "中职",
-    "title": "团队沟通迁移",
-    "requires": [
-      "pe.check"
-    ],
-    "probe": "把比赛中的确认规则用于模拟岗位交接，哪一项最值得保留？",
-    "hint": "找出两个场景共同的沟通问题。"
-  },
-  {
     "id": "art.shape",
     "subject": "art",
     "stage": "小学",
@@ -1666,37 +1378,6 @@
     ],
     "probe": "另一位观众有不同解读，怎样判断两种解释各自得到哪些支持？",
     "hint": "回到作品里的可核对细节。"
-  },
-  {
-    "id": "art.audience",
-    "subject": "art",
-    "stage": "中职",
-    "title": "受众分析",
-    "requires": [],
-    "probe": "同一张导览图给新访客和熟悉场地的员工看，信息需求有什么不同？",
-    "hint": "分别想他们最想先知道的事。"
-  },
-  {
-    "id": "art.layout",
-    "subject": "art",
-    "stage": "中职",
-    "title": "视觉层次",
-    "requires": [
-      "art.audience"
-    ],
-    "probe": "导览图上有入口、出口和装饰图案，如何安排层次？",
-    "hint": "给关键信息排一个阅读次序。"
-  },
-  {
-    "id": "art.access",
-    "subject": "art",
-    "stage": "中职",
-    "title": "可辨性评价",
-    "requires": [
-      "art.layout"
-    ],
-    "probe": "导览图只用相近的颜色区分路线，还能加入什么视觉线索？",
-    "hint": "设想一张黑白打印件。"
   },
   {
     "id": "labor.sort",

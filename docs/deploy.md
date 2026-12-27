@@ -1,5 +1,7 @@
 # 家长第一次设置 CK12
 
+**直接使用**　打开[学习桌](../index.html) 或 [拍题辅导](../coach.html)，点击「问 AI · 个人 API」。见 [个人 API 设置](api.md)。主页和拍题页是独立会话，使用完毕请先导出需要的记录。公开站不保存个人配置。固定题可完全离线使用。
+
 ## 先盘点能用什么
 
 先下载并完整解压 [仓库 ZIP](https://github.com/feeuoo/CK12-skills/archive/refs/heads/main.zip)。保留 index.html 旁的 assets 文件夹。只想做固定练习，双击 index.html 即可。需要 AI 再往下选。
@@ -8,7 +10,7 @@
 |---|---|---|---|
 |课程卡、自测、计划、复盘|浏览器读本地数据，能选题、部分核对、排 7 天、打卡、导出|粘贴提示词按轮完成，跨会话不保证记忆|核实年级、课表、学制和教材，约定是否保留记录|
 |持续 AI 交互|另装本机推理服务和权重，否则用同伴问答|需有合规账号且允许使用，支持粘贴即可|确认服务的年龄和学校要求，小学由成人当面指导|
-|读文件与图像|本地 PDF 库和可选 OCR。浏览器学习页不读取相册|需平台支持上传和视觉；否则手打|先遮挡个人信息并核查使用权，绝不提交密码、整本受限教材或其他学生作业|
+|读文件与图像|本地 PDF 库和可选 OCR。拍题页只处理你手动选择的图|需平台支持上传和视觉；否则手打|先遮挡个人信息并核查使用权，绝不提交密码、整本受限教材或其他学生作业|
 |联网与知识库|浏览器可离线搜目录；原站访问需网络。自备 PDF 可断网检索|无联网或文件工具时用允许分享的短摘录|选正确版本，核对印刷页与 PDF 页|
 |运行代码与导出|安装 Python 可导出 HTML、可选 Word|无法运行代码就输出 Markdown，复制进 Word 或 WPS|区分学生卷与成人卷，打印前复核|
 |提醒、兴趣和情绪支持|计划页提供剩余作业、打卡选项；纸质日历也可用|不会默认调用日历、联系人或外部记忆|由学生选择陪伴方式；成人可手动设闹钟、一起复盘，严重情绪问题请及时求助|
@@ -65,7 +67,7 @@ python -m ck12.kb ask-kb 分数 --book-id ck12-demo
 
 断网前在同系统、架构和 Python 版本的联网机运行 `python -m pip download -r requirements.txt -d ../wheels`，带走 wheels 后用 `python -m pip install --no-index --find-links ../wheels -r requirements.txt`。本地预设只允许 action、node、mode、count、docx，不能提前填写成人确认、授权或密钥。
 
-已有 [Ollama 本机对话接口](https://docs.ollama.com/api/chat) 时，家长先确认模型许可、硬件和实际安装的模型标签，确保本地推理服务禁用云端或断开外网。本程序只把文字发给 127.0.0.1 的 11434 端口，不启动服务、不下载模型。将示例中的“本机模型名”替换后执行。
+已有 [Ollama 本机对话接口](https://docs.ollama.com/api/chat) 时，家长先确认模型许可、硬件和实际安装的模型标签，确保本地推理服务禁用云端或断开外网。此处的 chat 命令只把文字发给 127.0.0.1 的 11434 端口，不启动服务、不下载模型。将示例中的“本机模型名”替换后执行。
 
 ```console
 python -m ck12 chat math.linear --mode diagnosis --model 本机模型名
@@ -85,7 +87,7 @@ python -m ck12 paper eng.past --count 3 --adult --confirm --docx
 
 输出默认在用户主目录下的 `.ck12/out/时间戳`。可用 `--out` 指定新目录。去掉 `--docx` 只生成 HTML。组卷去掉 `--adult` 只出学生卷。请单独发学生卷。成人标记只是操作人声明，离线软件本身不提供账号隔离。
 
-- 184 个节点均支持课时任务单。自动组卷从 [原创题库](../data/bank.json) 按基础、中等、拔高轮取，`math.frac` 和 `math.linear` 各 9 题，`eng.past` 10 题，`ch.detail` 1 题。其他主题可让 AI 先出蓝图，再用 [CK12-practice](../skills/ck12/references/CK12-practice.md) 补编并人工审题。严禁把生成题标为真题。
+- 153 个节点均支持课时任务单。自动组卷从 [原创题库](../data/bank.json) 按基础、中等、拔高轮取，`math.frac` 和 `math.linear` 各 9 题，`eng.past` 10 题，`ch.detail` 1 题。其他主题可让 AI 先出蓝图，再用 [CK12-practice](../skills/ck12/references/CK12-practice.md) 补编并人工审题。严禁把生成题标为真题。
 - 英语先用 CK12-eng-study 对照课本标题预测语境，标出时间线索。小测前确认题量，完成后用 CK12-eng-grade 区分时间判断和动词形式。用 CK12-eng-errorbook 自己订正，再用 CK12-eng-transfer 换成疑问句或真实经历。隔天合书复述，第三、七天按结果调整。
 - 主观题逐项自评，交给获准的 AI 时附上量表和已脱敏作答，请它逐点引用证据、列扣分、标争议，再由成人复核。离线页不会假装理解自由文本或自动判作文分。
 

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>单张拍题识别与人工核对 · CK12 学习指南</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/reader.css"></head>
+<body id="top"><header><div class="wrap bar">
+<a class="logo" href="../index.html">CK<span>12</span> <small>学习桌</small></a>
+<nav aria-label="主导航"><a href="../index.html#learn">自主练习</a>
+<a href="../coach.html">拍题辅导</a><a href="../index.html#library">资料库</a>
+<a class="active" href="../guide.html">使用指南</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../guide.html">使用指南</a>　/　单张拍题识别与人工核对</p>
+<div class="reading"><article class="sheet"><h1>单张拍题识别与人工核对</h1>
+<h2 id="s1">用浏览器直接拍题</h2>
+<p>打开<a href="../coach.html">拍题辅导</a>，确认有权处理且已遮挡隐私，再拍摄或选一张 JPEG、PNG、WebP。网页上限 16 MiB、2,000 万像素。识别程序和中英文字库从本站加载，题图只在本机解码。打开本地文件时可手输文字，离线拍题请启动本机服务。识别失败可直接打字，输入后自动识别会停止。手写公式、几何图和上下标须自己核对。</p>
+<p>例如选择初中数学的一元一次方程，尝试 3x−4＝11。核对后先说理由，系统另给一题确认卡点，必要时回看等式性质，再订正原题、做购物情境迁移、选填错因并导出复测卡。网页可核对部分整数解的一元一次方程。其他自带题需用可靠依据自评。需要多轮追问时可打开<a href="api.html">个人 API</a>，逐次核对要发出的文字。</p>
+<h2 id="s2">命令行识别</h2>
+<p>这一步只把一张题图转成待核对的文字。CK12 不会自动判分，也不把结果传给在线模型或写进错题本。没有 OCR 工具时可直接用下方的手工录入。</p>
+<h2 id="s3">拍摄前后</h2>
+<ol>
+<li>成人先确认拥有处理这张图片的权限，并和学生确认用途。避开人脸、姓名、考号、班级、校徽、条码和背景中的联系方式。只截取一道题，保留图例、单位、题号、选项和要核对的作答。遮挡后要导出扁平化的副本，目视确认敏感文字已经不可见。</li>
+<li>把文件放在仓库外的私人本机目录。使用中性文件名，如 <code>question.jpg</code>。正对纸面，避开反光、模糊和阴影，别拍整页缩略图。接受单帧 JPEG、PNG、WebP，上限 24 MiB、1600 万像素，长边不超过 12000 像素。超限时先裁剪，无法裁剪再缩小。</li>
+<li>即使工具去掉 EXIF，原图仍可能留有定位和其他信息，像素里的姓名也不会自动消失。<code>--confirmed</code> 表示成人已经完成前两步。</li>
+</ol>
+<h2 id="s4">离线 OCR</h2>
+<p>家长先准备 Python、Pillow 和本机 Tesseract，确认 <code>tesseract --list-langs</code> 能看到 <code>chi_sim</code> 和 <code>eng</code>。安装 Python 图像库可用 <code>python -m pip install Pillow</code>。完全离线时提前备好安装文件，参见<a href="kb.html">教材库离线部署</a>。不必安装语言模型，也不需要平台账号。</p>
+<p>在仓库根目录运行。第一条命令按照片自带的方向信息自动转正。若观察原图发现仍需额外顺时针旋转 90 度，改用第二条。</p>
+<pre><code class="language-console">python -m ck12.vision &quot;../题图/question.jpg&quot; --confirmed
+python -m ck12.vision &quot;../题图/question.jpg&quot; --confirmed --rotate 90
+</code></pre>
+<p>处理仅在本机内存中进行。脚本读取原图、校正方向、在白底合并透明像素，再将不含原始元数据的 PNG 从标准输入送给本机 Tesseract。原图不被修改，单次引擎调用限时 60 秒。识别结果只显示在终端。终端回滚、屏幕录制、重定向、系统备份和第三方命令记录可能保留内容，请使用私人设备并关闭日志。CK12 不负责删除原图。</p>
+<h2 id="s5">没有引擎或识别有误</h2>
+<p>未装工具、图片损坏、结果为空或识别超时，均可切换到下列命令。它只读手工键入的文字，不读取原图，不依赖 Pillow 或 Tesseract。逐行输入，空行结束。请勿把学生原文作为命令行参数。</p>
+<pre><code class="language-console">python -m ck12.vision --manual --confirmed
+</code></pre>
+<p>例如，图片上印着一题一元一次方程，横线被识别成减号。可输入以下内容。</p>
+<pre><code class="language-text">题号 3
+题干 2x〔?〕5 = 11
+作答 第一行写了 2x = 6
+待核 5 前面是加号还是减号
+</code></pre>
+<p>先请学生对照原题回答“5 前面是什么符号？”不要从学生作答倒推出题干。确认后再手动把修正后的题干和学生当前步骤交给 <code>CK12-math-hw</code>，请它只问“你对等式两边做了相同的什么操作？”如果仍有疑问，保留 <code>〔?〕</code>，重新拍摄该处或请老师核对。</p>
+<p><strong>能力边界</strong>　这条命令提供普通文字识别。它没有图像理解模型，不能可靠区分印刷体和学生手写、还原公式结构、识别几何关系或解读涂改意图。题干、选项、图表和笔迹需由人分区核对。不能凭识别稿直接判断正误。无需上传这些图片或转写内容到 GitHub。</p>
+</article><aside class="sections"><strong>本页目录</strong><a href="#s1">用浏览器直接拍题</a><a href="#s2">命令行识别</a><a href="#s3">拍摄前后</a><a href="#s4">离线 OCR</a><a href="#s5">没有引擎或识别有误</a></aside></div></main>
+<footer class="wrap line"><a href="../guide.html">指南目录</a>
+<a href="#top">回到顶部 ↑</a><a href="../index.html">返回学习桌</a></footer>
+</body></html>

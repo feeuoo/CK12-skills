@@ -37,7 +37,10 @@ CREATE TABLE IF NOT EXISTS pages(
 
 
 def sources(path=None):
-    paths = [path] if path else [PROJECT / "data" / name for name in ("sources.json", "books.json")]
+    if path is None:
+        from .catalog import records as read_catalog
+        return read_catalog()
+    paths = [path]
     records = []
     for source in paths:
         records.extend(json.loads(source.read_text(encoding="utf-8-sig")))
@@ -243,12 +246,18 @@ def index_asset(db, root, sha, ocr):
     missing = 0
     with db:
         for num, page in enumerate(reader.pages, 1):
-            text = page.extract_text().strip()
+            text = clean_text(page.extract_text())
             method = "文字层"
             if ocr and len(text) < 12:
-                extracted = ocr_page(path, num - 1)
+                if ocr == "windows":
+                    from .winocr import page as read_page
+                elif ocr == "rapid":
+                    from .recognition import page as read_page
+                else:
+                    read_page = ocr_page
+                extracted = read_page(path, num - 1)
                 if len(extracted) > len(text):
-                    text, method = extracted, "OCR"
+                    text, method = extracted, {"rapid":"RapidOCR","windows":"WindowsOCR"}.get(ocr, "OCR")
             if len(text) < 12:
                 missing += 1
             db.execute("INSERT OR REPLACE INTO pages VALUES(?,?,?,?)", (sha, num, text, method))
@@ -261,11 +270,11 @@ def build(db, args):
     if args.ocr and not shutil.which("tesseract"):
         raise ValueError("请先安装 Tesseract 与 chi_sim、eng 语言包，并设置 PATH")
     assets = db.execute("SELECT * FROM assets WHERE count IS NULL OR (missing>0 AND ?) OR ?",
-                        (args.ocr, args.rebuild)).fetchall()
+                        (bool(args.ocr or args.rapid or args.windows), args.rebuild)).fetchall()
     failed = 0
     for row in assets:
         try:
-            index_asset(db, args.root, row["sha"], args.ocr)
+            index_asset(db, args.root, row["sha"], "windows" if args.windows else "rapid" if args.rapid else args.ocr)
         except Exception as exc:
             # 单本异常回滚本书的页记录，其余已授权文件继续。
             print(f"{row['sha'][:12]} 索引失败，{exc}", file=sys.stderr)
@@ -288,18 +297,29 @@ def catalog(db):
             print("  " * level + f"PDF {page}  {name}")
 
 
+def clean_text(text):
+    """部分数学字体被拆成 UTF-16 代理项，保留完整字符，标出孤立代理项。"""
+    return text.encode("utf-16-le", "surrogatepass").decode("utf-16-le", "replace").strip()
+
+
 def confirmed_text(path, row):
     """对照原书重新抽取，不把本地索引本身当成引用依据。"""
+    if row["method"] == "WindowsOCR":
+        from .winocr import page
+        return page(path, row["page"] - 1)
+    if row["method"] == "RapidOCR":
+        from .recognition import page
+        return page(path, row["page"] - 1)
     if row["method"] == "OCR":
         return ocr_page(path, row["page"] - 1)
-    return reader_for(path).pages[row["page"] - 1].extract_text().strip()
+    return clean_text(reader_for(path).pages[row["page"] - 1].extract_text())
 
 
 def label(db, row):
     page = row["page"]
     first = row["first"]
     printed = f"，印刷约第 {page-first+1} 页" if first and page >= first else ""
-    status = "OCR 转写待人工核图" if row["method"] == "OCR" else "文字层复核通过"
+    status = "OCR 转写待人工核图" if row["method"].endswith("OCR") else "文字层复核通过"
     toc = db.execute("SELECT toc FROM assets WHERE sha=?", (row["sha"],)).fetchone()[0]
     section = ""
     for _, num, heading in json.loads(toc):
@@ -438,7 +458,10 @@ def parser():
     fetch_cmd.add_argument("--edition", default="版次待核")
     fetch_cmd.add_argument("--printed-first", type=int, default=0, help="印刷第一页对应的 PDF 页序")
     build_cmd = commands.add_parser("pdf-to-kb", help="建立或增量更新索引")
-    build_cmd.add_argument("--ocr", action="store_true", help="对少于 12 字符的页面尝试离线识别")
+    engines = build_cmd.add_mutually_exclusive_group()
+    engines.add_argument("--ocr", action="store_true", help="对少于 12 字符的页面尝试 Tesseract")
+    engines.add_argument("--rapid", action="store_true", help="对少于 12 字符的页面使用 RapidOCR")
+    engines.add_argument("--windows", action="store_true", help="使用本机 Windows 中文识别包")
     build_cmd.add_argument("--rebuild", action="store_true", help="重建所有索引")
     commands.add_parser("catalog", help="查看版本、来源、书签与文件名")
     ask_cmd = commands.add_parser("ask-kb", help="检索并复核页码和证据片段")

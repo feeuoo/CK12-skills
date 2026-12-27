@@ -54,8 +54,10 @@ with sync_playwright() as pw:
     p.reload()
     assert p.input_value("#pref讲解")=="先画图"
     p.click('a[href="#plan"]')
+    p.fill("#examDate",p.evaluate("day(3)"))
     p.click("#makePlan")
     assert "本月" in p.inner_text("#calendar")
+    assert "考试日" in p.inner_text("#calendar")
     p.click("#tick")
     snap("planner")
     p.click('a[href="#library"]')
@@ -97,9 +99,32 @@ with sync_playwright() as pw:
     p.set_viewport_size({"width":390,"height":844})
     p.evaluate("window.scrollTo(0,0)")
     snap("mobile")
-    for tab in ("learn","log","plan","library"):
+    for tab in ("learn","log","plan","library","exam"):
         p.click('nav a[href="#'+tab+'"]')
         assert p.evaluate("document.body.scrollWidth<=innerWidth"),tab
+    assert p.locator("#examGrid article").count()==9
+    assert p.locator("#examGrid button").count()==27
+    assert p.locator("#stage option").all_text_contents()==["小学","初中","高中"]
+    for question in p.locator("#examGrid button").evaluate_all("buttons=>buttons.map(b=>b.dataset.question)"):
+        p.click('[data-question="'+question+'"]')
+        p.wait_for_selector("#learn:visible")
+        assert p.input_value("#stage")=="普高" and p.evaluate("current.id")==question
+        if p.evaluate("current.answers.length"):
+            p.fill("#answer","99999")
+            p.click("#check")
+            assert p.is_visible("#fix")
+            p.click("#redo")
+            p.fill("#answer",p.evaluate("current.answers[0]"))
+            p.click("#check")
+            assert "订正通过" in p.inner_text("#response")
+        else:
+            p.fill("#answer","用证据解释")
+            p.click("#check")
+            assert p.locator("#marks input").count()==3
+        p.click('nav a[href="#exam"]')
+    p.click("#examSources")
+    assert p.input_value("#kind")=="真题"
+    assert "普高" in p.inner_text("#resources")
     p.click('nav a[href="#log"]')
     p.click("#erase")
     p.wait_for_load_state()

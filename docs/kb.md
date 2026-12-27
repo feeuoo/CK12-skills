@@ -1,5 +1,29 @@
 # 教材与真题怎样查到原页
 
+## 批量建库和学习桌
+
+先查看 [学段覆盖](coverage.md) 和各项许可说明。公开站只提供资料目录。个人原件、提取文字和本机模型均需在本人设备另行准备。下列命令在解压后的项目根目录运行。只预览时无需声明授权。
+
+```console
+python -m pip install -r requirements-kb.txt
+python -m ck12.batch --sources data/exams.json
+python -m ck12.batch --sources data/textbooks.json
+python -m ck12.batch --sources data/standards.json
+```
+
+核过条目和个人使用许可后，按编号将 PDF 存在仓库外，例如 ../my-pdf/guide-cn-it-5.pdf。下例依次示范本地批量导入、按明确指定的公开直链下载和启动学习桌。两种导入方式任选一种。使用 Windows OCR 需已安装简体中文识别语言包。
+
+```console
+python -m pip install -r requirements-windows.txt
+python -m ck12.batch --folder ../my-pdf --ids guide-cn-it-4 guide-cn-it-5 --engine windows --jobs 2 --authorized
+python -m ck12.batch --ids guide-cn-it-5 --engine windows --authorized
+python -m ck12.desk
+```
+
+其他系统可安装 requirements-ocr.txt 并用 --engine rapid，或只取文字层。--refresh 从输入重新处理，校验失败要先核实文件版本。首次下载需联网，站方限制不可绕过。私有库默认在用户主目录 .ck12/library。指定其他位置时，批处理、检索和服务都要加同一个 --root 参数。
+
+在本机拍题页「找一页依据」输入“判断选择用分支”，核对五年级教学指南 PDF 第 36 页。命中页会重新比对文件指纹与提取结果。引文仍需人工对照。已登记真题的摘要限定在已标注的试题页。打开整份原始 PDF 仍可能看到答案，遇到混排页先请成人协助截出题目。
+
 孩子问“为什么要先看整体”，先找到**这一本、这一版、这一页**。家长对照图表，再请孩子指给自己看。这个工具可以在断网时生成两页原创数学讲义，核验引文并查找自己的教材。它只在手动输入已获授权的 HTTPS 直链时联网。安装依赖需要联网或提前准备离线安装包。
 
 ```mermaid
@@ -33,7 +57,7 @@ python -m ck12.kb verify 1 2 "分数与整体"
 
 ## 从官方目录到家用资料
 
-1. **先找版本。** 用 [资源清单](../data/sources.json) 和 [教材书目](../data/books.json) 筛选或按 [资源说明](resources.md) 去官网查。`discover` 默认同时筛两个本地目录，多个词必须同时匹配。平台入口、可浏览电子书、评析、可下载原卷分别处理。
+1. **先找版本。** 用 [资源清单](../data/sources.json) 和 [教材书目](../data/books.json) 筛选或按 [资源说明](resources.md) 去官网查。`discover` 默认筛选合并目录，多个词必须同时匹配。平台入口、可浏览电子书、评析、可下载原卷分别处理。
 2. **家长核准用途。** 核对学校学制、年级册次、出版社、地区、年份、卷别和适用许可。需要登录时由家长在正规页面操作。只允许阅读的内容留链接，不导入。不得把账号、Cookie、儿童答卷、准考证号、网盘临时签名、付费受限资源交给脚本。
 3. **导入前单独建文件夹。** 只放有权保存和本地索引的资料。`--authorized` 记录的是操作者对本次导入的确认，工具不替你核验版权。不要递归选择整个下载目录或云盘根目录。
 4. **查询后核对。** 文字层也可能丢失负号、分式、上下标。图形题对照原图，选择题核准选项，真题与答案册分别登记。遇到乱码或缺页时停止引用，手工核查。

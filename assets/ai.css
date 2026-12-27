@@ -1,0 +1,16 @@
+#aiPanel{box-sizing:border-box;width:min(740px,96vw);border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:clamp(15px,3vw,30px);box-shadow:0 22px 70px #122e2e38}
+#aiPanel::backdrop{background:#0f292bd1}
+#aiPanel h2{margin:0}
+#aiPanel .aiFields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#aiPanel details{background:#f1f5ed;padding:13px 16px;border-radius:12px;margin:15px 0}
+#aiHistory{max-height:240px;overflow:auto}
+#aiHistory p{white-space:pre-wrap;overflow-wrap:anywhere;background:#e7f1eb;padding:11px 14px;border-radius:12px;margin:9px 0}
+#aiHistory .student{margin-left:8%;background:#fff2e0}
+#aiPanel :is(p,label){margin:10px 0;overflow-wrap:anywhere}
+#aiStatus{font-weight:600;color:var(--rust);font-size:15px}
+#aiPanel .note{font-size:14px}
+#aiPanel button{margin:2px 0}
+#aiPanel #aiDraft{font-size:16px}
+#aiPanel summary{cursor:pointer}
+#aiOpen{margin-bottom:6px}
+@media(max-width:600px){#aiPanel .aiFields{grid-template-columns:1fr;gap:0}#aiPanel{max-height:96dvh}#aiPanel .line{gap:6px}}

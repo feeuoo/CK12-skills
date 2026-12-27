@@ -26,19 +26,6 @@
     "source": "https://jyj.shenyang.gov.cn/jyyw/202608/t20260813_5071854.html"
   },
   {
-    "id": "smart-voc",
-    "kind": "课程",
-    "title": "国家职业教育智慧教育平台",
-    "stage": "中职",
-    "subject": "综合",
-    "year": "动态",
-    "region": "全国",
-    "url": "https://vocational.smartedu.cn/",
-    "rights": "仅索引，按原站授权使用",
-    "note": "限定中职层次，核对公共基础课程、教材版本和学校进度。",
-    "source": "https://vocational.smartedu.cn/helpCenter"
-  },
-  {
     "id": "pep",
     "kind": "教材",
     "title": "人民教育出版社 · 中小学教材电子版",
@@ -909,30 +896,6 @@
     "source": "https://www.pep.com.cn/"
   },
   {
-    "id": "hep-m1",
-    "kind": "课程",
-    "title": "高教社 · 数学基础模块上册（修订版）",
-    "stage": "中职",
-    "subject": "数学",
-    "year": "2023",
-    "region": "全国",
-    "url": "https://abook.hep.com.cn/loadShowHome.action?courseInfoId=5000005482",
-    "rights": "仅索引，按原站授权使用",
-    "note": "纸书配套数字课程，ISBN 978-7-04-060723-9，先核对学校用书与激活权限。"
-  },
-  {
-    "id": "hep-m2",
-    "kind": "课程",
-    "title": "高教社 · 数学基础模块下册（修订版）",
-    "stage": "中职",
-    "subject": "数学",
-    "year": "2023",
-    "region": "全国",
-    "url": "https://abook.hep.com.cn/60722",
-    "rights": "仅索引，按原站授权使用",
-    "note": "纸书配套数字课程，ISBN 978-7-04-060722-2，先核对学校用书与激活权限。"
-  },
-  {
     "id": "moe23",
     "kind": "目录",
     "title": "教育部 · 中小学教学用书目录",
@@ -969,30 +932,6 @@
     "note": "用于核对起始年级换版情况。"
   },
   {
-    "id": "voc3",
-    "kind": "目录",
-    "title": "中职统编教材三科使用说明",
-    "stage": "中职",
-    "subject": "综合",
-    "year": "2023",
-    "region": "全国",
-    "url": "https://fx.xwapp.moe.gov.cn/article/202309/64f847ca3ad1d8118c6f09ee.html",
-    "rights": "仅索引，按原站授权使用",
-    "note": "核对语文、思想政治、历史统编教材。"
-  },
-  {
-    "id": "voc-select",
-    "kind": "目录",
-    "title": "教育部 · 中职公共基础课程教材使用通知",
-    "stage": "中职",
-    "subject": "综合",
-    "year": "2021",
-    "region": "全国",
-    "url": "https://www.moe.gov.cn/srcsite/A07/moe_953/202108/t20210813_551016.html",
-    "rights": "仅索引，按原站授权使用",
-    "note": "历史选用政策与书目线索，另查当年最新目录。"
-  },
-  {
     "id": "sh26",
     "kind": "目录",
     "title": "上海市教委 · 秋季中小学教学用书目录",
@@ -1027,18 +966,6 @@
     "url": "https://www.yantai.gov.cn/col/col82039/art/2026/art_9b21b199542b4f31a414d30aef14a76c.html",
     "rights": "仅索引，按原站授权使用",
     "note": "五四学制实例，目录中六年级属于初中，注意区分教辅。"
-  },
-  {
-    "id": "voc26",
-    "kind": "目录",
-    "title": "连山职校 · 2026 学年第一学期学校用书",
-    "stage": "中职",
-    "subject": "综合",
-    "year": "2026",
-    "region": "广东连山",
-    "url": "https://www.gdls.gov.cn/zwgk/tzgg/content/post_2162572.html",
-    "rights": "仅索引，按原站授权使用",
-    "note": "仅参考公共基础科目，校本选用不外推。"
   },
   {
     "id": "jx25-0",
@@ -1307,42 +1234,6 @@
     "note": "从弱点选择练习，积累语文素材。"
   },
   {
-    "id": "case-yn",
-    "kind": "案例",
-    "title": "云南 · 中职升学与基础题训练",
-    "stage": "中职",
-    "subject": "数学",
-    "year": "2025",
-    "region": "云南",
-    "url": "https://yntzy.edu.cn/main/grb/5704.html",
-    "rights": "仅索引，按原站授权使用",
-    "note": "中专生的补基础经历，重视错题回看。"
-  },
-  {
-    "id": "hep-physics",
-    "kind": "课程",
-    "title": "高教社 · 物理（化工农医类）（修订版）",
-    "stage": "中职",
-    "subject": "物理",
-    "year": "2023",
-    "region": "全国",
-    "url": "https://abook.hep.com.cn/60682",
-    "rights": "仅索引，按原站授权使用",
-    "note": "仅在相关专业必修时启用，按学校教材和模块选择。"
-  },
-  {
-    "id": "hep-it",
-    "kind": "课程",
-    "title": "高教社 · 信息技术基础模块（修订版）",
-    "stage": "中职",
-    "subject": "信息技术",
-    "year": "2023",
-    "region": "全国",
-    "url": "https://abook.hep.com.cn/60531",
-    "rights": "仅索引，按原站授权使用",
-    "note": "纸书配套数字课程，注册和书码可能必需。"
-  },
-  {
     "id": "essay20",
     "kind": "真题",
     "title": "浙江省政协 · 高考作文题汇编",
@@ -1402,18 +1293,6 @@
     "rights": "仅索引，按原站授权使用",
     "note": "按市教委通知，部分教材配套音视频可查看。",
     "source": "https://edu.sh.gov.cn/xxgk2_zdgz_jcjy_04/20260810/339e915d906842caaf98736d562df96a.html"
-  },
-  {
-    "id": "smart-voc-hn",
-    "kind": "课程",
-    "title": "湖南职业教育智慧教育平台",
-    "stage": "中职",
-    "subject": "综合",
-    "year": "动态",
-    "region": "湖南",
-    "url": "https://vocational.hunan.smartedu.cn/",
-    "rights": "仅索引，按原站授权使用",
-    "note": "筛选中职层次及公共基础课程。"
   },
   {
     "id": "eol-2743228",

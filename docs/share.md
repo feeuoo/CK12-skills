@@ -1,6 +1,6 @@
 # CK12 分享素材
 
-[项目首页](https://github.com/feeuoo/CK12-skills)　[下载 ZIP](https://github.com/feeuoo/CK12-skills/archive/refs/heads/main.zip)　[试用脚本](dialogues.md)
+[在线学习桌](../index.html)　[项目仓库](https://github.com/feeuoo/CK12-skills)　[下载 ZIP](https://github.com/feeuoo/CK12-skills/archive/refs/heads/main.zip)　[试用脚本](dialogues.md)
 
 ## 面向不同读者的短文
 
@@ -41,6 +41,6 @@ flowchart LR
 
 仅使用新建临时浏览器、公开示例和原创题。检查截图像素、页签、通知和元数据。替换预留文件后再添加相对图片链接。没有实际连接模型时必须标明“交互示例”。不要传播真实聊天、真实试卷全文或声称覆盖全国全部教材。
 
-**检索词**　中国课标、学生自主学习、AI 启发式辅导、学段路由、小学科学、中职公共基础课、分层练习、错题本、学习计划、教材页码检索、学友互教。
+**检索词**　中国课标、学生自主学习、AI 启发式辅导、小学科学、初中中考复习、普通高中选科、高考真题复盘、分层练习、错题本、学习计划、教材页码检索、学友互教。
 
 **GitHub Topics**　`k12` `china` `education` `agent-skills` `self-learning` `ai-tutor` `chinese` `offline-first` `study-planner` `formative-assessment`。欢迎在实际试用后收藏或分享项目链接。
